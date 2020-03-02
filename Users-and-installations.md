@@ -1,0 +1,235 @@
+## Table of contents
+
+- [Terminology](#terminology)
+- [Installation](#installation)
+  * [Enabling/disabling push registration](#enablingdisabling-push-registration)
+  * [Setting installation as primary](#setting-installation-as-primary)
+  * [Custom attributes](#custom-attributes)
+- [User](#user)
+  * [Personalization: phone numbers, emails and external user ID](#personalization-phone-numbers-emails-and-external-user-id)
+    + [External User ID](#external-user-id)
+    + [Depersonalization](#depersonalization)
+    + [Personalize with force depersonalization](#personalize-with-force-depersonalization)
+  * [Standard attributes](#standard-attributes)
+  * [Custom attributes](#custom-attributes-1)
+  * [Tags](#tags)
+
+## Terminology
+
+Mobile Messaging SDK employs specific terms in order to address different type of information that you can synchronize towards Infobip Platform. You will see `User` and `Installation` terms in the SDK similarly to what you can see at [People section](https://portal.infobip.com/people/people) at Infobip Portal.
+
+<center><img src="images/UserAndInstallation.png" alt="Seaching for user profile"></center>
+
+* `Installation` is a specific installation of your application. You can see it as a `Push` destination under "Destinations" tab of a user profile. A single user can have zero or more installations of different applications. You can change some specific settings of each installation of a user, add `Custom attributes` to it or do a remote `Logout` of a specific installation.
+* `User` represents a single person profile with has `Standard attributes`, `Custom attributes` and `Tags` which you can set via the SDK.
+
+Both user and installation objects being initialized once Mobile Messaging SDK successfuly started.
+
+## Installation
+
+`Installation` is a specific installation (or instance) of your application on a user's device. One user can have multiple installations.
+
+You can get current installation details from server using function `MobileMessaging.fetchInstallation(callback, errorCallback)`:
+
+```javascript
+mobileMessaging.fetchInstallation(function(installation) {
+    // Here you can use the installation object
+});
+```
+
+Moreover all current user installations are available under user profile.
+
+```javascript
+var user = ...;
+
+var installations = user.installations;
+```
+
+### Enabling/disabling push registration
+
+SDK allows you to temporarily "disable" installation in order to not receive push notifications.
+
+```javascript
+mobileMessaging.saveInstallation({ isPushRegistrationEnabled: false }, function(installation) {
+    // Here you can use updated installation
+});
+```
+
+### Setting installation as primary
+
+Since a single user profile on Infobip Portal can have one or more mobile devices with the application installed,y ou might want to mark one of such devices as a primary device and send push messages only to this device (i.e. receive bank authorization codes only on one device). For this particular use-case and other similar use-cases you can use APIs provided by Mobile Messaging SDK.
+
+```javascript
+mobileMessaging.saveInstallation({ isPrimaryDevice: true }, function(installation) {
+    // Here you can use updated installation
+});
+```
+
+You can set/reset primary setting for any other installation of a current user:
+
+```javascript
+var pushRegId = '< Push Registration ID of another installation >';
+mobileMessaging.setInstallationAsPrimary(pushRegId, true, function() {
+    // Success callback
+});
+```
+
+### Custom attributes
+
+An `Installation` can have custom attributes the same way as `User` does, so that you would be able to reach only specific installation of a user.
+
+```javascript
+mobileMessaging.saveInstallation({ customAttributes: { OneTimePasswords: true } }, function(installation) {
+    // Here you can use updated installation
+});
+```
+
+These custom attributes can be seen under push destination on portal:
+
+<center><img src="images/InstallationCustomAttributes.png" alt="Custom attributes of an installation"/></center>
+
+## User
+
+You can provide additional user's data to the server, so that you will be able to send personalised targeted messages to exact user and have other nice features. Library supports a set of predefined attributes as well as custom ones.
+
+```javascript
+mobileMessaging.fetchUser(function(user) {
+    // Here you can use fetched user instance
+});
+```
+
+### Personalization: phone numbers, emails and external user ID
+
+Each user can have `Phone numbers`, `Emails` and `External user ID`. These fields are unique identifiers of a user profile on Infobip platform and provide capability to **personalize** any app installation with a user profile. The platform provides data grouping functions based on these parameters. For example, if two installations of a particular app will try to save the same `Phone number`, then both of them will be collected under a single user. `Phone number`, `Email` and `External user ID` are also widely used when targeting users with messages across different channels via Infobip platform.
+
+Following restrictions apply:
+
+* Phone number: string, https://en.wikipedia.org/wiki/E.164, i.e. `"79210000000"`)
+* Email: string, format described in https://tools.ietf.org/html/rfc2822, i.e. `"user@mail.com"`)
+* External User Id: any string, except any form of "null", "Null", "NULL" etc are not supported and would be considered as JSON ```null```
+
+```javascript
+var user = {
+    phones: ["79210000000"],
+    emails: ["john.doe@infobip.com"],
+    externalUserId: "ExternalId",
+};
+
+mobileMessaging.saveUser(user, function(user) {
+    // Here you can use updated instance of the user
+});
+```
+
+Please note that saving user with personal data that already belongs to another user (e.g. saving phone when another user is already saved with this phone) will result in an `USER_MERGE_INTERRUPTED` error. If you really want personalize current app installation with another existing user (e.g during relogin or login operation) please use our Personalize API.
+
+```javascript
+var userIdentity = {
+    phones: ["79210000000"],
+    emails: ["john.doe@infobip.com"],
+    externalUserId: "ExternalId",
+};
+
+mobileMessaging.personalize({ userIdentity: userIdentity }, function() {
+    // Success callback
+});
+```
+
+#### External User ID
+
+You can use External User ID to uniquely target your user. External User ID is meant to be an ID of a user in an external (non-Infobip) service. It can be any string and can be shared across different instances of your app, so that a user with multiple devices can still be targeted as a single user of your app. **Notice:** for ```externalUserId``` any string values such as "null", "Null" or "NULL" are not supported and would be considered as JSON ```null```.
+
+#### Depersonalization
+
+You can `depersonalize` current installation to detach it from current user profile so that the user won't receive messages when targeted by any person attribute.
+
+```javascript
+mobileMessaging.depersonalize(function() {
+    // Success callback
+});
+```
+
+You also can depersonalize any installation that is personalized with the current user (perform remote logout).
+
+```javascript
+var pushRegId = '< push reg id of another installation of user >';
+mobileMessaging.depersonalizeInstallation(pushRegId, function() {
+    // Success callback
+});
+```
+
+**Q: When should I log out my users?**
+**A: Application users can (and probably should) be logged out if the app meets all the following conditions:**
+* you leverage user attributes functionality
+* your application has "log out"/"sign out" feature
+* you don't want a newly logged in (signed up) user to be targeted by other user's data (such as phone numbers, first name, custom attributes etc.) and receive personalized messages
+* you want logged out (signed out) user to still receive broadcast notifications (if not, you need to [disable push registration](#enablingdisabling-push-registration))
+
+#### Personalize with force depersonalization
+
+If you want previous personalization to be reset, in other words, you want current users other installations to depersonalized, SDK allows you to do this by providing a special argument: `forceDepersonalize`.
+
+```java
+var userIdentity = {
+    phones: ["79210000000"],
+    emails: ["john.doe@infobip.com"],
+    externalUserId: "ExternalId",
+};
+mobileMessaging.personalize({ userIdentity: userIdentity, forceDepersonalize: true }, function() {
+    // Success callback
+});
+```
+
+### Standard attributes
+
+You can set different standard attributes of a user, such as `First name`, `Last name`, `Birthday` etc.:
+
+```javascript
+var user = {
+    firstName = "John",
+    lastName = "Doe",
+    gender = "Male",
+    birthday = "1968-02-10",
+};
+mobileMessaging.saveUser(user, function(user) {
+    // Here you can use updated user instance
+});
+```
+
+### Custom attributes
+
+Apart from a list of standard attributes, each `User` can have a set of custom ones. These are commonly used to cover any use-cases about targeting and segmentation, which are not covered by the platform out of the box. Custom attributes are key (`string`) and value (`string`, `number`, `boolean` or `date`) pairs. SDK allows both getting and setting these custom attributes.
+
+```javascript
+var user = {
+    customAttributes: {
+        favoriteMeal: "pizza",
+        bootSize: 9,
+        installationDate: "2019-01-01",
+        isSubscribed: true,
+        height: null
+    }
+};
+MobileMessaging.saveUser(user, function(user) {
+
+});
+```
+
+With this data, you can segment users by using [Segments](https://portal.infobip.com/people/segments) and target them by their custom attribute values:
+<center><img src="images/TargetSubscriptions.png" alt="Create a Segment"/></center>
+
+### Tags
+
+You can add or remove `Tags` from users based on their preferences or interests. Using `Tags` you can easily segment users which are interested in any specific topic and send messages only to such users.
+
+```javascript
+var user = {
+    tags: ["Promotions", "Transactions"]
+};
+MobileMessaging.saveUser(user, function(user) {
+    // Here you can use updated user instance
+});
+```
+
+Afterwards you will see these tags in a user profile and will be able to segment such users when sending targeted messages or campaigns.
+
+<center><img src="images/BroadcastByTag.png" alt="Broadcast by tag"/></center>
