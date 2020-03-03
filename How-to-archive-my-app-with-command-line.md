@@ -1,9 +1,9 @@
 Run following command line to build your app with xcode:
 ```
 xcodebuild build `
-    ` -project "platforms/ios/MyApp.xcodeproj"`
+    ` -project "ios/MyApp.xcodeproj"`
     ` -scheme "MyApp"`
-    ` -archivePath "platforms/ios/MyApp.xcarchive"`
+    ` -archivePath "ios/MyApp.xcarchive"`
     ` -destination "generic/platform=iOS"`
     ` -target="MyApp"`
     ` ENABLE_BITCODE=NO`
