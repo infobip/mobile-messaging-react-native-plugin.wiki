@@ -14,7 +14,6 @@ Mobile Messaging SDK is designed and developed to easily enable push notificatio
   - [Interactive notifications](Interactive-notifications)
   - [In-app notifications](In-app-notifications)
 * [Privacy settings](Privacy-settings)
-* [Troubleshooting](Troubleshooting)
 
 ## FAQ
 

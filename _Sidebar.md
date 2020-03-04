@@ -10,6 +10,5 @@
   - [Interactive notifications](Interactive-notifications)
   - [In-app notifications](In-app-notifications)
 * [Privacy settings](Privacy-settings)
-* [Troubleshooting](Troubleshooting)
 
 #### [FAQ](https://github.com/infobip/mobile-messaging-cordova-plugin/wiki#faq)
