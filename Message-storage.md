@@ -15,7 +15,7 @@ mobileMessaging.init({
         console.log('Mobile Messaging started');
     },
     error => {
-        console.log('Init error: ' + error.description);
+        console.log('Init error', JSON.stringify(error));
     },
 );
 ...
@@ -53,7 +53,7 @@ mobileMessaging.defaultMessageStorage().delete('existing-message-id', function()
  > Default message storage is a simple wrapper implementation over Core Data on iOS and SQLite on Android and is currently not designed to support large numbers of received messages. Note that performance of default message storage may decrease with the increasing number of messages stored inside. It is recommended to use [external message storage](#external-message-storage) to have full control over received messages.
 
 ### External message storage
-Mobile Messaging SDK for Cordova can be initialized with a custom external implementation of message storage. In this case the plugin will use the supplied message storage to save all the received messages. This option is recommended because in this case developer has full control over how and where messages are stored and which procedures apply. External message storage has to comply with the interface below in order to be used with Mobile Messaging SDK for Cordova.
+Mobile Messaging SDK for React Native can be initialized with a custom external implementation of message storage. In this case the plugin will use the supplied message storage to save all the received messages. This option is recommended because in this case developer has full control over how and where messages are stored and which procedures apply. External message storage has to comply with the interface below in order to be used with Mobile Messaging SDK for React Native.
 
 ```javascript
 var myStorageImplementation = {
@@ -101,7 +101,7 @@ var myStorageImplementation = {
 }
 
 ```
-Then an external message storage has to be supplied with [initialization configuration](https://github.com/infobip/mobile-messaging-cordova-plugin#initialization-configuration) so that SDK will be able to use it to store received messages.
+Then an external message storage has to be supplied with [initialization configuration](https://github.com/infobip/mobile-messaging-react-native-plugin#initialization-configuration) so that SDK will be able to use it to store received messages.
 
 ```javascript
 mobileMessaging.init({
@@ -115,64 +115,71 @@ mobileMessaging.init({
         console.log('MobileMessaging started');
     },
     error => {
-        console.log('Init error: ' + error.description);
+        console.log('Init error', JSON.stringify(error));
     },
 );
 ```
 
 ### External message storage implementation with local storage
-This section covers an example implementation of external message storage with the key-value local storage of the underlying web view provided by cordova.
+This section covers an example implementation of external message storage with the key-value `AsyncStorage` implemented in `@react-native-comunity/async-storage`.
 
 ```javascript
-var localStorage = {
+import AsyncStorage from '@react-native-community/async-storage';
 
+myMessageStorage = {
     save: function(messages) {
-        console.log('Saving messages: ' + JSON.stringify(messages));
-        for (var i = 0; i < messages.length; i++) {
-            window.localStorage.setItem(messages[i].messageId, JSON.stringify(messages[i]));
-        }
+      for (const [index, message] of messages.entries()) {
+        AsyncStorage.setItem(message.messageId, JSON.stringify(message));
+      }
+      console.log(
+        '[CustomStorage] Saving messages: ' + JSON.stringify(messages),
+      );
     },
 
-    find: function(messageId, callback) {
-        console.log('Find message: ' + messageId);
-        var message = window.localStorage.getItem(messageId);
-        if (message) {
-            console.log('Found message: ' + message);
-            callback(JSON.parse(message));
-        } else {
-            callback({});
-        }
+    find: async function(messageId, callback) {
+      console.log('[CustomStorage] Find message: ' + messageId);
+      let message = await AsyncStorage.getItem(messageId);
+      if (message) {
+        console.log('[CustomStorage] Found message: ' + message);
+        callback(JSON.parse(message));
+      } else {
+        callback({});
+      }
     },
 
     findAll: function(callback) {
-        console.log('Find all');
-        this.findAllByKeys(0, [], function(messages) {
-            console.log('Found ' + messages.length + ' messages');
-            callback(messages);
-        });
+      console.log('[CustomStorage] Find all');
+      this.getAllMessages(values => {
+        console.log(
+          '[CustomStorage] Find all messages result: ',
+          values.toString(),
+        );
+        callback(values);
+      });
     },
 
     start: function() {
-        console.log('Start');
+      console.log('[CustomStorage] Start');
     },
-
+    
     stop: function() {
-        console.log('Stop');
+      console.log('[CustomStorage] Stop');
     },
 
-    findAllByKeys: function(ind, foundMessages, callback) {
-        if (ind >= window.localStorage.length) {
-            callback(foundMessages);
-            return;
-        }
-        this.find(window.localStorage.key(ind), function(message) {
-            if (message) {
-                foundMessages.push(message);
-            }
-            storage.findAllByKeys(ind + 1, foundMessages, callback);
-        })
-    }
-}
+    getAllMessages(callback) {
+      try {
+        AsyncStorage.getAllKeys().then(keys => {
+          console.log('Then AllKeys: ', keys);
+          AsyncStorage.multiGet(keys).then(values => {
+            console.log('Then AllValues: ', values);
+            callback(values);
+          });
+        });
+      } catch (error) {
+        console.log('[CustomStorage] Error: ', error);
+      }
+    },
+  };
 ```
 
 And Mobile Messaging can be initialized to use this storage as below:
@@ -189,7 +196,7 @@ mobileMessaging.init({
         console.log('MobileMessaging started');
     },
     error => {
-        console.log('Init error: ' + error.description);
+        console.log('Init error', JSON.stringify(error));
     },
 );
 ```

@@ -6,10 +6,9 @@
 * Messages and notifications management
   - [Message seen status](Message-seen-status)
   - [Message storage](Message-storage)
-  - [Delivery improvements and rich content notifications](Delivery-improvements-and-rich-content-notifications) [//]: # TODO: iOS Extension docs?
+  - [Delivery improvements and rich content notifications](Delivery-improvements-and-rich-content-notifications)
   - [Interactive notifications](Interactive-notifications)
   - [In-app notifications](In-app-notifications)
-* [Geofencing](Geofencing)
 * [Privacy settings](Privacy-settings)
 * [Troubleshooting](Troubleshooting)
 

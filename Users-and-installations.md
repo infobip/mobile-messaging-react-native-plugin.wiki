@@ -32,9 +32,11 @@ Both user and installation objects being initialized once Mobile Messaging SDK s
 You can get current installation details from server using function `MobileMessaging.fetchInstallation(callback, errorCallback)`:
 
 ```javascript
-mobileMessaging.fetchInstallation(function(installation) {
-    // Here you can use the installation object
-});
+mobileMessaging.fetchInstallation(
+    installation => {
+        // Here you can use the installation object
+    }
+);
 ```
 
 Moreover all current user installations are available under user profile.
@@ -50,9 +52,12 @@ var installations = user.installations;
 SDK allows you to temporarily "disable" installation in order to not receive push notifications.
 
 ```javascript
-mobileMessaging.saveInstallation({ isPushRegistrationEnabled: false }, function(installation) {
-    // Here you can use updated installation
-});
+mobileMessaging.saveInstallation(
+    { isPushRegistrationEnabled: false },
+    installation => {
+        // Here you can use updated installation
+    }
+);
 ```
 
 ### Setting installation as primary
@@ -60,18 +65,25 @@ mobileMessaging.saveInstallation({ isPushRegistrationEnabled: false }, function(
 Since a single user profile on Infobip Portal can have one or more mobile devices with the application installed,y ou might want to mark one of such devices as a primary device and send push messages only to this device (i.e. receive bank authorization codes only on one device). For this particular use-case and other similar use-cases you can use APIs provided by Mobile Messaging SDK.
 
 ```javascript
-mobileMessaging.saveInstallation({ isPrimaryDevice: true }, function(installation) {
-    // Here you can use updated installation
-});
+mobileMessaging.saveInstallation(
+    { isPrimaryDevice: true },
+    installation => {
+        // Here you can use updated installation
+    }
+);
 ```
 
 You can set/reset primary setting for any other installation of a current user:
 
 ```javascript
 var pushRegId = '< Push Registration ID of another installation >';
-mobileMessaging.setInstallationAsPrimary(pushRegId, true, function() {
-    // Success callback
-});
+mobileMessaging.setInstallationAsPrimary(
+    pushRegId,
+    true,
+    () => {
+        // Success callback
+    }
+);
 ```
 
 ### Custom attributes
@@ -79,9 +91,12 @@ mobileMessaging.setInstallationAsPrimary(pushRegId, true, function() {
 An `Installation` can have custom attributes the same way as `User` does, so that you would be able to reach only specific installation of a user.
 
 ```javascript
-mobileMessaging.saveInstallation({ customAttributes: { OneTimePasswords: true } }, function(installation) {
-    // Here you can use updated installation
-});
+mobileMessaging.saveInstallation(
+    { customAttributes: { OneTimePasswords: true } },
+    installation => {
+        // Here you can use updated installation
+    }
+);
 ```
 
 These custom attributes can be seen under push destination on portal:
@@ -93,9 +108,11 @@ These custom attributes can be seen under push destination on portal:
 You can provide additional user's data to the server, so that you will be able to send personalised targeted messages to exact user and have other nice features. Library supports a set of predefined attributes as well as custom ones.
 
 ```javascript
-mobileMessaging.fetchUser(function(user) {
-    // Here you can use fetched user instance
-});
+mobileMessaging.fetchUser(
+    user => {
+        // Here you can use fetched user instance
+    }
+);
 ```
 
 ### Personalization: phone numbers, emails and external user ID
@@ -115,9 +132,12 @@ var user = {
     externalUserId: "ExternalId",
 };
 
-mobileMessaging.saveUser(user, function(user) {
-    // Here you can use updated instance of the user
-});
+mobileMessaging.saveUser(
+    user,
+    user => {
+        // Here you can use updated instance of the user
+    }
+);
 ```
 
 Please note that saving user with personal data that already belongs to another user (e.g. saving phone when another user is already saved with this phone) will result in an `USER_MERGE_INTERRUPTED` error. If you really want personalize current app installation with another existing user (e.g during relogin or login operation) please use our Personalize API.
@@ -129,9 +149,12 @@ var userIdentity = {
     externalUserId: "ExternalId",
 };
 
-mobileMessaging.personalize({ userIdentity: userIdentity }, function() {
-    // Success callback
-});
+mobileMessaging.personalize(
+    { userIdentity: userIdentity },
+    () => {
+        // Success callback
+    }
+);
 ```
 
 #### External User ID
@@ -143,18 +166,23 @@ You can use External User ID to uniquely target your user. External User ID is m
 You can `depersonalize` current installation to detach it from current user profile so that the user won't receive messages when targeted by any person attribute.
 
 ```javascript
-mobileMessaging.depersonalize(function() {
-    // Success callback
-});
+mobileMessaging.depersonalize(
+    () => {
+        // Success callback
+    }
+);
 ```
 
 You also can depersonalize any installation that is personalized with the current user (perform remote logout).
 
 ```javascript
 var pushRegId = '< push reg id of another installation of user >';
-mobileMessaging.depersonalizeInstallation(pushRegId, function() {
-    // Success callback
-});
+mobileMessaging.depersonalizeInstallation(
+    pushRegId,
+    () => {
+        // Success callback
+    }
+);
 ```
 
 **Q: When should I log out my users?**
@@ -168,15 +196,19 @@ mobileMessaging.depersonalizeInstallation(pushRegId, function() {
 
 If you want previous personalization to be reset, in other words, you want current users other installations to depersonalized, SDK allows you to do this by providing a special argument: `forceDepersonalize`.
 
-```java
+```javascript
 var userIdentity = {
     phones: ["79210000000"],
     emails: ["john.doe@infobip.com"],
     externalUserId: "ExternalId",
 };
-mobileMessaging.personalize({ userIdentity: userIdentity, forceDepersonalize: true }, function() {
-    // Success callback
-});
+
+mobileMessaging.personalize(
+    { userIdentity: userIdentity, forceDepersonalize: true },
+    () => {
+        // Success callback
+    }
+);
 ```
 
 ### Standard attributes
@@ -190,9 +222,13 @@ var user = {
     gender = "Male",
     birthday = "1968-02-10",
 };
-mobileMessaging.saveUser(user, function(user) {
-    // Here you can use updated user instance
-});
+
+mobileMessaging.saveUser(
+    user,
+    user => {
+        // Here you can use updated user instance
+    }
+);
 ```
 
 ### Custom attributes
@@ -209,9 +245,13 @@ var user = {
         height: null
     }
 };
-MobileMessaging.saveUser(user, function(user) {
 
-});
+mobileMessaging.saveUser(
+    user,
+    user => {
+        // Here you can use updated user instance
+    }
+);
 ```
 
 With this data, you can segment users by using [Segments](https://portal.infobip.com/people/segments) and target them by their custom attribute values:
@@ -225,9 +265,13 @@ You can add or remove `Tags` from users based on their preferences or interests.
 var user = {
     tags: ["Promotions", "Transactions"]
 };
-MobileMessaging.saveUser(user, function(user) {
-    // Here you can use updated user instance
-});
+
+mobileMessaging.saveUser(
+    user,
+    user => {
+        // Here you can use updated user instance
+    }
+);
 ```
 
 Afterwards you will see these tags in a user profile and will be able to segment such users when sending targeted messages or campaigns.

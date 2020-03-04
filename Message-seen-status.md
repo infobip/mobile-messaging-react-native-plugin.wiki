@@ -6,10 +6,10 @@ var message = ...;
 mobileMessaging.markMessagesSeen(
     [message.messageId],
     messageIds => {
-        console.log("message ids marked as seen: " + messageIds);
+        console.log('Message ids marked as seen', messageIds);
     },
     error => {
-        console.log(error.description);
+        console.log(JSON.stringify(error));
     }
 );
 ```

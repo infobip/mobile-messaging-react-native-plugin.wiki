@@ -7,7 +7,7 @@ var user = {
     emails: ["john.doe@infobip.com"]
 }
 
-mobileMessaging.saveUser(user, function(user) {
+mobileMessaging.saveUser(user, user => {
     // Here you can use updated user instance
 });
 ```

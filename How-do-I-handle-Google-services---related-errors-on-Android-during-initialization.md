@@ -7,7 +7,7 @@ mobileMessaging.init({
         console.log('Init success');
     },
     error => {
-        console.log('Init error: ' + error.description);
+        console.log('Init error', JSON.stringify(error));
         if (error.code) {
             displayErrorDialog(error.code);
         }
@@ -19,11 +19,10 @@ function displayErrorDialog(errorCode) {
         errorCode,
         () => {
           console.log("The issue was resolved by user");
-
           // re-init SDK
         },
         error => {
-          console.log("User failed to resolve the issue: " + error.description);
+          console.log('User failed to resolve the issue', JSON.stringify(error));
         }
     );
 }

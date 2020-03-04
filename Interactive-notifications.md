@@ -50,7 +50,7 @@ mobileMessaging.init({
         console.log('MobileMessaging started');
     },
     error => {
-        console.log('Init error: ' + error.description);
+        console.log('Init error', JSON.stringify(error));
     },
 );
 ...
