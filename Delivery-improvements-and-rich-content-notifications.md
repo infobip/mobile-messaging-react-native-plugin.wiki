@@ -1,21 +1,78 @@
+- [Setting up iOS part](#setting-up-ios-part)
+  - [Requirements](#requirements)
+  - [Setting up App Group ID for an App ID](#setting-up-app-group-id-for-an-app-id)
+  - [Setting up Xcode project](#setting-up-xcode-project)
+  - [Troubleshooting](#troubleshooting)
+- [Sending content](#Sending-content)
+- [Receiving on Android](#Receiving-on-Android)
+- [Receiving on iOS](#Receiving-on-iOS)
+
+## Setting up iOS part
+
 With the new iOS 10 you can attach a static or animated (GIF) image (see [Rich Notifications](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Rich-notifications) for more details), or even a video to push notifications as well as modify the notification content prior to show it to the user. But what is more important for us is that with the Notification Service Extensions we can run arbitrary code in background even if your main application is killed by the user. This feature gives us an opportunity to improve message handling and delivery reporting. In this tutorial you will learn how to integrate the Notification Service Extension with your existing application.
 
-## Setting up App Group ID for an App ID
+## Requirements
+
+* Ruby 2.3.8 to run "mmine" command.
+* iOS deployment target not lower than 10.0
+
+### Setting up App Group ID for an App ID
 
 As a prerequisite, you need to register a new App Group with a unique **App Group Id** on this site: https://developer.apple.com/account/ios/identifier/applicationGroup. The App Group is needed for your application and notification extension to exchange important data via shared data container, remember this ID for further integration steps.
 
-## Enabling notification extension in iOS for rich content and reliable delivery
+### Setting up Xcode project
 
-[Integrate Notification Service Extension](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Notification-Service-Extension-for-Rich-Notifications-and-better-delivery-reporting-on-iOS-10) into your app in order to obtain:
-            - more accurate processing of messages and delivery stats
-            - support of rich notifications on the lock screen
+1. Install and run Ruby Gem [mmine](https://rubygems.org/gems/mmine/versions/0.12.0), passing appropriate parameters:
+    
+    ```bash
+    $ sudo gem install mmine
+    $ mmine integrate \
+    --application-code <your Push Application Code from Infobip portal> \
+    --project <absolute path to your Xcode project (.xcodeproj file)> \
+    --app-group <your App Group Id from previous section> \
+    --target <name of your projects main target> \
+    --static-linkage \
+    --react-native
+    ```
+    This tool will automatically integrate Mobile Messaging Notification Extension into your Xcode project. Your Application Code will be automatically injected into `NotificationService.swift` source file as a hardcoded string parameter for `MobileMessagingNotificationServiceExtension.startWithApplicationCode(_)` method call.
+
+> ### Notice
+> Linking of the MobileMessaging static library is supported starting from [6.2.0 version of the plugin](https://github.com/infobip/mobile-messaging-react-native-plugin/releases/tag/6.2.0), for the lower plugin versions `--static-linkage` parameter shouldn't be provided into the `mmine integrate` command and `use_frameworks!` should be added to the `Podfile` 
+
+2. Add settings for `MobileMessagingNotificationExtension` target to your Podfile as follows:
+
+    > ### Notice 
+    > - Further steps applicable if you use Cocoapods to integrate MobileMessaging SDK.
+    > If you use Carthage, next steps are on [Integration via Carthage](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Integration-via-Carthage) page.
+    > - It's strongly recommended to have the latest version of CocoaPods.
+
+    ```ruby
+    target 'YourProjectsMainTarget' do
+        ...
+         
+        target 'MobileMessagingNotificationExtension' do
+            inherit! :search_paths
+        end
+    end
+    ```
+
+3. Run `pod update` from Terminal, from the `ios` folder
+
+### Troubleshooting
+ * Check article for native platform - [Notification Service Extension for Rich Notifications and better delivery reporting on iOS 10](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Notification-Service-Extension-for-Rich-Notifications-and-better-delivery-reporting-on-iOS-10)
 
 ## Sending content
 
 In order to receive media content through Push messages, you need to create a new campaign on Customer portal or [send a message](https://www.infobip.com/docs/mobile-app-messaging/send-mobile-app-messages-over-api) through Push HTTP API
 with `contentUrl` parameter.
 
-<center><img src="https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Images/RichNotifCUP.png?raw=true" alt="Rich notification - CUP"/></center>
+<table class="rich_notif">
+<tr>
+<td><img src="https://github.com/infobip/mobile-messaging-sdk-android/wiki/images/RichNotifCUP.png?raw=true" alt="Rich notification - CUP - step 1"/></td>
+<td><img src="https://github.com/infobip/mobile-messaging-sdk-android/wiki/images/RichNotifCUP2.png?raw=true" alt="Rich notification - CUP - step 2"/></td>
+<td><img src="https://github.com/infobip/mobile-messaging-sdk-android/wiki/images/RichNotifCUP3.png?raw=true" alt="Rich notification - CUP - step 3"/></td>
+</tr>
+</table>
 
 ## Receiving on Android
 

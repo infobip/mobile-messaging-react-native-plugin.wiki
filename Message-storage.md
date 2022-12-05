@@ -187,7 +187,7 @@ And Mobile Messaging can be initialized to use this storage as below:
 ```javascript
 mobileMessaging.init({
         applicationCode: '<your_application_code>',
-        messageStorage: localStorage,
+        messageStorage: myMessageStorage,
         ios: {
             notificationTypes: ['alert', 'badge', 'sound']
         }

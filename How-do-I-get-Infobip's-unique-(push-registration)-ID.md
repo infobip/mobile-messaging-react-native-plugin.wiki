@@ -1,7 +1,7 @@
 In order to get Infobip's unique push registration identifier issued by the server you need to implement the following code:
 
 ```javascript
-mobileMessaging.fetchInstallation(
+mobileMessaging.getInstallation(
     installation => {
         // Here you can get pushRegistrationId with installation.pushRegistrationId
     }

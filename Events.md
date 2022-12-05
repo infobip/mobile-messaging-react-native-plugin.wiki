@@ -1,50 +1,60 @@
-Events can be subscribed on using the following code snippet:
+The new "Events" feature has been released in Mobile Messaging React Native plugin version 1.3.0. 
+Events are an integration point for our "Moments" engagement platform. They allow you to track arbitrary user actions and collect arbitrary contextual information represented by event key-value properties. The event data collected on our servers migh be later used to:
+* build segments of recipients for the Flow message campaigns;
+* get insights about user behaviour.
 
+Find more info on [Infobip docs](https://www.infobip.com/docs/flow/events).
+
+## Standard events
+Standard events are enabled for all the Moments users who have React Native plugin implemented in their mobile app, and you don’t need to perform any additional actions to be able to track them. 
+List of standard events:
+1. Personalize
+2. Depersonalize
+3. Install
+4. Uninstall
+5. App Launch
+
+## Custom events
+Custom events are those that you have defined yourself and want to track via Mobile SDK React Native plugin.
+
+### Create event definition
+The Event needs to be first defined on the [Portal](https://portal.infobip.com/people/events/definitions). Once defined on Portal side, it can be accepted by the plugin integrated within your mobile app.
+<center><img src="https://raw.githubusercontent.com/wiki/infobip/mobile-messaging-sdk-android/images/EventDefinitionPage.png" alt="Event Definition page on Portal"/></center>
+
+### Submit event
+According to this event definition, the resulting event can be initialized within your app as follows:
 ```javascript
-import { mobileMessaging } from 'infobip-mobile-messaging-react-native-plugin';
-
-mobileMessaging.register(
-    '<event name>',
-    eventData => {
-        console.log('Event received', eventData);
-    }
-);
+let event = {
+        "definitionId": "EventExample",
+        "properties": {
+          "stringAttribute": "string",
+          "numberAttribute": 1,
+          "dateAttribute": "2020-02-26T09:41:57Z",
+          "booleanAttribute": true
+        }
+      }
 ```
+In order to send the event to the server, you have two options to choose from:
 
-where `<event name>` is the name of event listed in the table.
+1. Using `submitEventImmediately` API with a callback argument in case you need to immediately send an event to the server:
+    ```javascript
+    mobileMessaging.submitEventImmediately(
+        event,
+        function() { /* will be called on success */ },
+        function(error) { /* handle error if it's present */ },
+    );
+    ```
+    in this case you have to handle possible connection or server errors, do retries yourself.
 
-| Event name | Event data | Description |
-| --- | --- | --- |
-| `messageReceived` | message object | Occurs when new message arrives, see separate section for all available message fields |
-| `notificationTapped` | message object | Occurs when notification is tapped. |
-| `tokenReceived` | Cloud token | Occurs when an APNs device token is received. Contains device token - a hex-encoded string received from APNS. Returns device token as hex-encoded string.|
-| `registrationUpdated` | Infobip internal ID | Occurs when the registration is updated on backend server. Returns internalId - string for the registered user.|
-| `actionTapped` | message, actionId, text | Occurs when user taps on action inside notification or enters text as part of the notification response. |
-| `installationUpdated` | installation | Occurs when save request to the server is successfully sent. |
-| `userUpdated` | user | Occurs when save request to the server is successfully sent. |
-| `personalized` | | Occurs when request for personalization is successfully sent to the server. |
-| `depersonalized` | | Occurs when request for depersonalization is successfully sent to the server. |
+2. Using `submitEvent` API without the callback argument:
+    ```javascript
+    mobileMessaging.submitEvent(event)
+    ```
 
+    in this case the Mobile Messaging React Native plugin will eventually send the event to the server, it will also handle possible errors and do retries for you.
 
-Supported `message` object fields are described below:
-```
-message: {
-    messageId: <unique message id>,
-    title: <title>,
-    body: <message text>,
-    sound: <notification sound>,
-    vibrate: <true/false, notification vibration setting (Android only)>,
-    icon: <notification icon, optional (Android only)>,
-    silent: <true/false, disables notification for message>,
-    category: <notification category (Android only)>,
-    receivedTimestamp: <absolute timestamp in milliseconds that indicates when the message was received>,
-    customPayload: <any custom data provided with message>,
-    originalPayload: <original payload of message (iOS only)>,
-    contentUrl: <media content url if media provided>,
-    seen: <true/false, was message seen or not>,
-    seenDate: <absolute timestamp in milliseconds that indicates when the message was seen>,
-    geo: <true/false, indicates was message triggered by geo event or not>
-}
-```
+After the succesfull submission, the new event will appear in the Person screen, under the Events tab:
+<center><img src="https://raw.githubusercontent.com/wiki/infobip/mobile-messaging-sdk-android/images/EventTabPerson.png" alt="Person events"/></center>
 
-In this wiki you can also find support for [users and installations](Users-and-installations) objects
+> ### Notice
+> Please note the "App Launch" and "Install" events on the screenshot above - these events are not custom ones but our **internal standard** events, the Mobile Messaging React Native Plugin submits them automatically for you. Full list of standard events is: "App Launch", "Install", "Uninstall", "Personalize", "Depersonalize".

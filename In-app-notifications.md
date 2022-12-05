@@ -1,5 +1,4 @@
-In-app notifications are alerts shown in foreground when user opens the app. [Modal](#modal) supported since 0.7.0. [Banner](#banner) supported since 1.0.0.
-
+In-app notifications are alerts shown in foreground when user opens the app.
 ## Usage
 ### Send message
 After you integrated Mobile Messaging SDK into your app, you just need to send a message using [Push HTTP](https://www.infobip.com/docs/mobile-app-messaging/send-mobile-app-messages-over-api) or [OMNI](https://www.infobip.com/docs/mobile-app-messaging/send-push-over-omni-api) API providing the desired `inAppStyle` notification option - either `MODAL` or `BANNER`. The Mobile Messaging SDK will automatically display the message with appropriate style.
@@ -32,6 +31,27 @@ For [interactive notifications](Interactive-notifications), actions defined for 
 | Android | iOS |
 | --- | --- |
 |<img src="https://github.com/infobip/mobile-messaging-sdk-android/wiki/images/InAppPredefinedActionsAndroid.png?raw=true" alt="In app dialog with predefined actions (interactive) in Android" height="220px"/> | <img src="https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Images/InAppPredefinedActionsIos.png?raw=true" alt="In app dialog with predefined actions (interactive) in iOS" height="220px"/> |
+
+### Customize button text color
+
+#### Android
+Button text color on in-app dialog is managed by global style attribute `colorAccent`, such as:
+```xml
+<style name="AppTheme" parent="Theme.AppCompat.Light.DarkActionBar">
+    <item name="colorAccent">@color/colorAccent</item>
+</style>
+```
+
+#### iOS
+For iOS In-app notification button text color is taken from app global tint color. You can customize it with `MMInteractiveMessageAlertSettings.tintColor` parameter in AppDelegate, such as:
+
+```swift
+//Swift
+func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplicationLaunchOptionsKey: Any]?) -> Bool {
+    MMInteractiveMessageAlertSettings.tintColor = UIColor.blue
+    return true
+}
+```
 
 ## Banner
 Temporary banners will simply appear at the top of your screen and then disappear after few seconds. When `inAppStyle` notification option is set to `BANNER` for API call or in Portal campaign settings, the in-app notification will be shown up in the following cases:

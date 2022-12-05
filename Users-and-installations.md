@@ -20,10 +20,10 @@ Mobile Messaging SDK employs specific terms in order to address different type o
 
 <center><img src="images/UserAndInstallation.png" alt="Seaching for user profile"></center>
 
-* `Installation` is a specific installation of your application. You can see it as a `Push` destination under "Destinations" tab of a user profile. A single user can have zero or more installations of different applications. You can change some specific settings of each installation of a user, add `Custom attributes` to it or do a remote `Logout` of a specific installation.
-* `User` represents a single person profile with has `Standard attributes`, `Custom attributes` and `Tags` which you can set via the SDK.
+* `Installation` is a specific installation of your application. You can see it as `Mobile App Messaging (Push Notifications)` destination under "Contact Information" tab of a user profile. A single user can have zero or more installations of different applications. You can change some specific settings of each installation of a user, add `Custom attributes` to it or do a remote `Logout` of a specific installation.
+* `User` represents a single person profile with `Standard attributes`, `Custom attributes` and `Tags` which you can set via the SDK.
 
-Both user and installation objects being initialized once Mobile Messaging SDK successfuly started.
+Both user and installation objects are initialized once Mobile Messaging SDK is successfully started.
 
 ## Installation
 
@@ -52,25 +52,29 @@ var installations = user.installations;
 SDK allows you to temporarily "disable" installation in order to not receive push notifications.
 
 ```javascript
-mobileMessaging.saveInstallation(
-    { isPushRegistrationEnabled: false },
-    installation => {
-        // Here you can use updated installation
-    }
-);
+mobileMessaging.getInstallation(installation => {
+	installation.isPushRegistrationEnabled = false;
+	mobileMessaging.saveInstallation(installation,
+	    updatedInstallation => {
+	        // Here you can use updated installation
+	    }
+	);
+});
 ```
 
 ### Setting installation as primary
 
-Since a single user profile on Infobip Portal can have one or more mobile devices with the application installed,y ou might want to mark one of such devices as a primary device and send push messages only to this device (i.e. receive bank authorization codes only on one device). For this particular use-case and other similar use-cases you can use APIs provided by Mobile Messaging SDK.
+Since a single user profile on Infobip Portal can have one or more mobile devices with the application installed, you might want to mark one of such devices as a primary device and send push messages only to this device (i.e. receive bank authorization codes only on one device). For this particular use-case and other similar use-cases you can use APIs provided by Mobile Messaging SDK.
 
 ```javascript
-mobileMessaging.saveInstallation(
-    { isPrimaryDevice: true },
-    installation => {
-        // Here you can use updated installation
-    }
-);
+mobileMessaging.getInstallation(installation => {
+	installation.isPrimaryDevice = true;
+	mobileMessaging.saveInstallation(installation,
+	    updatedInstallation => {
+	        // Here you can use updated installation
+	    }
+	);
+});
 ```
 
 You can set/reset primary setting for any other installation of a current user:
@@ -91,12 +95,14 @@ mobileMessaging.setInstallationAsPrimary(
 An `Installation` can have custom attributes the same way as `User` does, so that you would be able to reach only specific installation of a user.
 
 ```javascript
-mobileMessaging.saveInstallation(
-    { customAttributes: { OneTimePasswords: true } },
-    installation => {
-        // Here you can use updated installation
-    }
-);
+mobileMessaging.getInstallation(installation => {
+	installation.customAttributes = { OneTimePasswords: true };
+	mobileMessaging.saveInstallation(installation,
+	    updatedInstallation => {
+	        // Here you can use updated installation
+	    }
+	);
+});
 ```
 
 These custom attributes can be seen under push destination on portal:
@@ -233,7 +239,9 @@ mobileMessaging.saveUser(
 
 ### Custom attributes
 
-Apart from a list of standard attributes, each `User` can have a set of custom ones. These are commonly used to cover any use-cases about targeting and segmentation, which are not covered by the platform out of the box. Custom attributes are key (`string`) and value (`string`, `number`, `boolean` or `date`) pairs. SDK allows both getting and setting these custom attributes.
+Apart from a list of standard attributes, each `User` can have a set of custom ones. These are commonly used to cover any use-cases about targeting and segmentation, which are not covered by the platform out of the box. Custom attributes are key-value pairs. Keys are of `string` type, values can be of `string`, `number` (converted all to `Decimal number` type), `boolean`, `date`, `datetime` or `list of objects` data type. SDK allows both getting and setting these custom attributes.
+
+Difference between `date` and `datetime` types is that usage of `date` doesn't sync time to the server (e.g. "2020-11-30"), but with `datetime` we provide timestamp as well that can be visible on web. 
 
 ```javascript
 var user = {
@@ -241,21 +249,42 @@ var user = {
         favoriteMeal: "pizza",
         bootSize: 9,
         installationDate: "2019-01-01",
+        lastVisitDateTime: "2020-12-01T08:50:18Z",
         isSubscribed: true,
-        height: null
+        height: null,
+        favsList: [{
+            id: "1",
+            price: 99.99,
+            sale: true
+        },
+        {
+            id: "2",
+            price: 149.99,
+            sale: false
+        }]
     }
 };
 
 mobileMessaging.saveUser(
-    user,
-    user => {
+    user
+    , (user) => {
         // Here you can use updated user instance
-    }
-);
+        console.log('Success' + JSON.stringify(user));
+    }, (error) => {
+        console.log('Error' + JSON.stringify(error));
+    });
 ```
 
 With this data, you can segment users by using [Segments](https://portal.infobip.com/people/segments) and target them by their custom attribute values:
 <center><img src="images/TargetSubscriptions.png" alt="Create a Segment"/></center>
+
+#### List of objects
+Detailed description on what list of objects is, some common use cases and how to set it on web are provided [here](https://www.infobip.com/docs/people/lists). 
+Mobile implementation specifics:
+- as provided in the upper example of updating custom attributes, list of objects can be set as a custom attribute, but this type is more complex
+- list of objects needs to be created on web
+- it needs to have the same structure as on web when it's provided from SDK, otherwise error will be returned as an error response
+- supported types are: `string`, `number`, `boolean`, `date` and `datetime`
 
 ### Tags
 
