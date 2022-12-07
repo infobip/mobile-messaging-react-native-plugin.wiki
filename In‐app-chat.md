@@ -9,7 +9,9 @@
 - [Attachments preview](#attachments-preview)
 - [Supported attachment types](#supported-attachment-types)
 - [Unread chat push messages counter](#unread-chat-push-messages-counter)
+- [Changing localization](#changing-localization)
 - [Sending Contextual Data](#sending-contextual-data)
+- [Multiple chat threads](#multiple-chat-threads)
 
 # Intro
 To setup In-app chat for Mobile Messaging plugin, put `inAppChatEnabled: true` in configuration:
@@ -165,3 +167,19 @@ mobilemessaging.sendContextualData(
   (error) => console.log(error)
 ); 
 ```
+
+# Multiple chat threads
+
+Default [LiveChat widget](https://portal.infobip.com/apps/livechat/widgets) works with single chat thread, one customer can only have one single open conversation. But the [LiveChat widget settings page](https://www.infobip.com/docs/live-chat/getting-started#multithreading-web-widget) offers option to enable multiple chat threads.
+
+<center><img src="images/InAppChatMultithread.png" alt="Multithread setting" width="400"></center>
+
+When the setting above is enabled, the InAppChat UI will automatically offer in mobile:
+
+- A list (initially empty) of all the unsolved conversation threads the user has opened.
+- A button to "Start new chat" thread.
+- A navigation to each specific conversation thread, to open particular chat view tap on conversation thread in the list.
+
+<center><img src="images/InAppChatThreadsList.png" alt="Threads list" height="400"></center>
+
+The functionality for multiple chat threads works out of the box: there is no need for extra implementation in the mobile integrator's side.
