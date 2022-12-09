@@ -37,3 +37,4 @@ Mobile Messaging SDK is designed and developed to easily enable push notificatio
 * [How to request geo permissions for android automatically](https://github.com/infobip/mobile-messaging-react-native-plugin/wiki/Requesting-Geo-permissions-for-Android-automatically)
 * [Applying Firebase configuration in MobileMessaging plugin](https://github.com/infobip/mobile-messaging-react-native-plugin/wiki/Applying-Firebase-configuration-in-MobileMessaging-SDK)
 * [How to build application for Huawei with mobile messaging plugin](How-to-build-application-for-Huawei-with-mobile-messaging-plugin)
+* [Android 13 notification permission handling](Android-13-Notification-Permission-Handling.md)

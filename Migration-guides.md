@@ -1,7 +1,11 @@
+* [Migration from `6.x` to `7.x`](#migration-from-6x-to-7x)
 * [Migration from `6.1.0` to `6.2.0`, in case you are getting rid of `use_frameworks!` in the `Podfile`](#migration-from-610-to-620-in-case-you-are-getting-rid-of-use_frameworks-in-the-podfile)
 * [Migration from `5.x` to `6.x`](#migration-from-5x-to-6x)
 * [Migration from `4.x` to `5.x`](#migration-from-4x-to-5x)
 * [Migration from `3.x` to `4.x`](#migration-from-3x-to-4x)
+
+## Migration from `6.x` to `7.x`
+Added option to register to `POST_NOTIFICATIONS` [permission for Android 13](https://github.com/infobip/mobile-messaging-react-native-plugin/wiki/Android-13-Notification-Permission-Handling). Added [multi-threading feature](https://github.com/infobip/mobile-messaging-react-native-plugin/wiki/In%E2%80%90app-chat#multiple-chat-threads) for in-app chat.
 
 ## Migration from `6.1.0` to `6.2.0`, in case you are getting rid of `use_frameworks!` in the `Podfile`
 Starting from the [6.2.0]() plugin version it's not mandatory to have `use_frameworks!` in the `Podfile`. If you want to get rid of `use_frameworks!` you need to :
