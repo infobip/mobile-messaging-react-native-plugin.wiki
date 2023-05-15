@@ -4,6 +4,7 @@
 - [Display In-app chat view](#display-in-app-chat-view)
 - [Customize In-app chat view](#customize-in-app-chat-view)
 - [Handle notification taps](#handle-notification-taps)
+- [In-app chat events](#in-app-chat-events)
 - [In-app chat view usage as React component](#in-app-chat-view-usage-as-react-component)
 - [Sending attachments](#sending-attachments)
 - [Attachments preview](#attachments-preview)
@@ -68,15 +69,8 @@ mobileMessaging.setupiOSChatSettings({
 })
 ```
 ## Android
-You will need to add `IB_AppTheme.Chat` in `settings.xml`.
-```xml
-    <style name="IB_AppTheme.Chat">
-        <item name="colorPrimary">#FF0000</item> <!-- color of toolbar background and send chat button tint -->
-        <item name="colorPrimaryDark">#FF0000</item> <!-- color of status / notification bar -->
-        <item name="colorControlNormal">@android:color/white</item> <!-- color of navigation icon in toolbar -->
-        <item name="titleTextColor">@android:color/white</item> <!-- color of toolbar title text -->
-    </style>
-```
+You will need to add `IB_AppTheme.Chat` in app's `styles.xml`.
+* [More info about android customization options](https://github.com/infobip/mobile-messaging-sdk-android/wiki/In%E2%80%90app-chat#customize-in-app-chat)
 
 To customize title add `ib_chat_view_title` to `strings.xml`
 ```xml
@@ -96,6 +90,31 @@ mobileMessaging.register('notificationTapped', (eventData) => {
       }
 });
 ```
+
+## In-app chat events
+
+
+In-app chat library supports all [core SDK library events](https://github.com/infobip/mobile-messaging-react-native-plugin/wiki/Library-events) plus following chat specific events:
+
+| Event | Parameters | Description |
+| --- | --- | --- |
+| `inAppChat.availabilityUpdated` | boolean for isConfigurationSynced | Occurs when the connection has been established successfully and chat can be presented (Note: currently iOS only) |
+| `inAppChat.unreadMessageCounterUpdated` | Unread messages count | Triggered when number of unread messages is changed. |
+| `inAppChat.viewStateChanged` | InAppChat view name: `LOADING`, `THREAD_LIST`, `LOADING_THREAD`, `THREAD`, `CLOSED_THREAD`, `SINGLE_MODE_THREAD`, `UNKNOWN` | Triggered when when view in InAppChat is changed. |
+
+Library events can be subscribed on using the following code snippet:
+
+```javascript
+import { mobileMessaging } from 'infobip-mobile-messaging-react-native-plugin';
+
+mobileMessaging.subscribe(
+    '<event name>',
+    eventData => {
+        console.log('Event received', eventData);
+    }
+);
+```
+
 # In-app chat view usage as React component
 You can use `ChatView` from Mobile Messaging plugin like any other React component in your app. Using this approach, you have more flexibility for how in-app chat presented and displayed.
 In this approach top bar isn't managed by Mobile Messaging plugin, so you need to setup it by yourself. 
@@ -170,16 +189,37 @@ mobilemessaging.sendContextualData(
 
 # Multiple chat threads
 
-Default [LiveChat widget](https://portal.infobip.com/apps/livechat/widgets) works with single chat thread, one customer can only have one single open conversation. But the [LiveChat widget settings page](https://www.infobip.com/docs/live-chat/getting-started#multithreading-web-widget) offers option to enable multiple chat threads.
+Default LiveChat widget (name of the channel InAppChat uses in backend) works with single chat threads: one customer can only have one single open conversation. But the option to have multiple chat threads can be enabled in its backend setup.
 
 <center><img src="images/InAppChatMultithread.png" alt="Multithread setting" width="400"></center>
 
-When the setting above is enabled, the InAppChat UI will automatically offer in mobile:
+When the [setting](https://www.infobip.com/docs/live-chat/getting-started#multithreading-web-widget) above is enabled, the InAppChat UI will automatically offer in mobile:
 
 - A list (initially empty) of all the unsolved conversation threads the user has opened.
 - A button to "Start new chat" thread.
-- A navigation to each specific conversation thread, to open particular chat view tap on conversation thread in the list.
+- A navigation to each specific conversation thread. To open a particular chat view, user can tap on a conversation in the list.
 
-<center><img src="images/InAppChatThreadsList.png" alt="Threads list" height="400"></center>
+<center>
+<table class="image">
+<tr>
+<td width=50%><img src="images/InAppChatThreadsListAndroid.png" alt="Threads list" height="400"></td>
+<td width=50%><img src="images/InAppChatThreadsListIos.png" alt="Threads list" height="400"></td>
+</tr>
+<caption align="bottom"><b>Examples of android and iOS multiple chat threads</b></caption>
+</table>
+</center>
 
-The functionality for multiple chat threads works out of the box: there is no need for extra implementation in the mobile integrator's side.
+The functionality for multiple chat threads works out of the box: there is no need for extra implementation in the mobile integrator's side. But there is something you may need to consider regarding navigation bar and the back button:
+
+When multiple threads are in use, the SDK needs to take control over the back button to allow a return to the threads list. In other words: InAppChat will handle internal back navigation logic.
+On the other hand, if you [show InAppChat as React component](https://github.com/infobip/mobile-messaging-react-native-plugin/wiki/In%E2%80%90app-chat#in-app-chat-view-usage-as-react-component) 
+without navigation bar, you have to handle back navigation from thread into threads list. You can observe current chat view by [subscribing](https://github.com/infobip/mobile-messaging-react-native-plugin/wiki/In%E2%80%90app-chat#chat-events) to the `inAppChat.viewStateChanged` event and implement back navigation by yourself.
+
+```js
+let isNestedDestination = view === "THREAD" || view === "LOADING_THREAD" || view === "CLOSED_THREAD";
+if(isNestedDestination){
+  mobileMessaging.showThreadList();
+}
+```
+
+The demo "Example" app included in the SDK shows you how this is done in the screen under name "MultiThread".

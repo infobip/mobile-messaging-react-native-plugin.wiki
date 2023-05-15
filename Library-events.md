@@ -26,7 +26,6 @@ where `<event name>` is the name of event listed in the table.
 | `personalized` | | Occurs when request for personalization is successfully sent to the server. |
 | `depersonalized` | | Occurs when request for depersonalization is successfully sent to the server. |
 
-
 Supported `message` object fields are described below:
 ```
 message: {
