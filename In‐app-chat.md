@@ -13,6 +13,8 @@
 - [Changing localization](#changing-localization)
 - [Sending Contextual Data](#sending-contextual-data)
 - [Multiple chat threads](#multiple-chat-threads)
+- [Authenticated chat](#authenticated-chat)
+- [Example application](https://github.com/infobip/mobile-messaging-react-native-plugin/wiki/How-to-start-Example-app)
 
 # Intro
 To setup In-app chat for Mobile Messaging plugin, put `inAppChatEnabled: true` in configuration:
@@ -23,10 +25,10 @@ mobileMessaging.init({
         ...
 });
 ```
-Fully setup in-app chat you can find in Example app [How-to-start-Example-app](https://github.com/infobip/mobile-messaging-react-native-plugin/wiki/How-to-start-Example-app)
+Fully setup In-app chat you can find in Example app [How-to-start-Example-app](https://github.com/infobip/mobile-messaging-react-native-plugin/wiki/How-to-start-Example-app)
 
 # Display In-app chat view
-By default in-app chat screen will be displayed with toolbar and back button at the left corner for closing the screen.
+By default In-app chat screen will be displayed with toolbar and back button at the left corner for closing the screen.
 ```javascript
 MobileMessaging.showChat()
 ```
@@ -37,7 +39,7 @@ MobileMessaging.showChat()
 </tr>
 <caption align="bottom"><b>Examples of android and iOS in-app-chat</b></caption>
 </table>
-You can configure presenting options for iOS, so that in-app chat screen will be displayed with toolbar and x button for iOS.
+You can configure presenting options for iOS, so that In-app chat screen will be displayed with toolbar and x button for iOS.
 
 ```javascript
 MobileMessaging.showChat({
@@ -100,7 +102,7 @@ In-app chat library supports all [core SDK library events](https://github.com/in
 | --- | --- | --- |
 | `inAppChat.availabilityUpdated` | boolean for isConfigurationSynced | Occurs when the connection has been established successfully and chat can be presented (Note: currently iOS only) |
 | `inAppChat.unreadMessageCounterUpdated` | Unread messages count | Triggered when number of unread messages is changed. |
-| `inAppChat.viewStateChanged` | InAppChat view name: `LOADING`, `THREAD_LIST`, `LOADING_THREAD`, `THREAD`, `CLOSED_THREAD`, `SINGLE_MODE_THREAD`, `UNKNOWN` | Triggered when when view in InAppChat is changed. |
+| `inAppChat.viewStateChanged` | In-app chat view name: `LOADING`, `THREAD_LIST`, `LOADING_THREAD`, `THREAD`, `CLOSED_THREAD`, `SINGLE_MODE_THREAD`, `UNKNOWN` | Triggered when when view in InAppChat is changed. |
 
 Library events can be subscribed on using the following code snippet:
 
@@ -116,7 +118,7 @@ mobileMessaging.subscribe(
 ```
 
 # In-app chat view usage as React component
-You can use `ChatView` from Mobile Messaging plugin like any other React component in your app. Using this approach, you have more flexibility for how in-app chat presented and displayed.
+You can use `ChatView` from Mobile Messaging plugin like any other React component in your app. Using this approach, you have more flexibility for how In-app chat presented and displayed.
 In this approach top bar isn't managed by Mobile Messaging plugin, so you need to setup it by yourself. 
 `sendButtonColor` property can be customized (not supported for Android).
 ```javascript
@@ -189,11 +191,11 @@ mobilemessaging.sendContextualData(
 
 # Multiple chat threads
 
-Default LiveChat widget (name of the channel InAppChat uses in backend) works with single chat threads: one customer can only have one single open conversation. But the option to have multiple chat threads can be enabled in its backend setup.
+Default LiveChat widget (name of the channel In-app chat uses in backend) works with single chat threads: one customer can only have one single open conversation. But the option to have multiple chat threads can be enabled in its backend setup.
 
 <center><img src="images/InAppChatMultithread.png" alt="Multithread setting" width="400"></center>
 
-When the [setting](https://www.infobip.com/docs/live-chat/getting-started#multithreading-web-widget) above is enabled, the InAppChat UI will automatically offer in mobile:
+When the [setting](https://www.infobip.com/docs/live-chat/getting-started#multithreading-web-widget) above is enabled, the In-app chat UI will automatically offer in mobile:
 
 - A list (initially empty) of all the unsolved conversation threads the user has opened.
 - A button to "Start new chat" thread.
@@ -211,8 +213,8 @@ When the [setting](https://www.infobip.com/docs/live-chat/getting-started#multit
 
 The functionality for multiple chat threads works out of the box: there is no need for extra implementation in the mobile integrator's side. But there is something you may need to consider regarding navigation bar and the back button:
 
-When multiple threads are in use, the SDK needs to take control over the back button to allow a return to the threads list. In other words: InAppChat will handle internal back navigation logic.
-On the other hand, if you [show InAppChat as React component](https://github.com/infobip/mobile-messaging-react-native-plugin/wiki/In%E2%80%90app-chat#in-app-chat-view-usage-as-react-component) 
+When multiple threads are in use, the SDK needs to take control over the back button to allow a return to the threads list. In other words: In-app chat will handle internal back navigation logic.
+On the other hand, if you [show In-app chat as React component](https://github.com/infobip/mobile-messaging-react-native-plugin/wiki/In%E2%80%90app-chat#in-app-chat-view-usage-as-react-component) 
 without navigation bar, you have to handle back navigation from thread into threads list. You can observe current chat view by [subscribing](https://github.com/infobip/mobile-messaging-react-native-plugin/wiki/In%E2%80%90app-chat#chat-events) to the `inAppChat.viewStateChanged` event and implement back navigation by yourself.
 
 ```js
@@ -223,3 +225,27 @@ if(isNestedDestination){
 ```
 
 The demo "Example" app included in the SDK shows you how this is done in the screen under name "MultiThread".
+
+# Authenticated chat
+
+It is possible to authenticate a user before accessing the In-app chat, given you have enabled this feature in the LiveChat widget.
+<center><img src="images/InAppChatJwt.png" alt="Livechat widget JWT authentication setup" width="400"></center>
+
+The authentication is accomplished by combining the Mobile Messaging SDK [personalisation](https://github.com/infobip/mobile-messaging-react-native-plugin/wiki/Users-and-installations#personalization-phone-numbers-emails-and-external-user-id) method with a JWT (JSON Web Token). The token needs to be generated by your end (see instructions [here](https://www.infobip.com/docs/live-chat/user-types#personalization-token-generator-code-examples-enable-authenticated-customers)).
+
+The authentication will use a unique identifier for your user, that can be an email address, a phone number, or an external identifier. It is crucial for this identifier to be valid, and to match the identity defined in the `userIdentity` you passed in Mobile Messaging SDK [personalisation](https://github.com/infobip/mobile-messaging-react-native-plugin/wiki/Users-and-installations#personalization-phone-numbers-emails-and-external-user-id) call - there will be an authentication error otherwise.
+
+Mobile messaging provides `setJwtProvider()` method to give In-app chat the ability to authenticate users. In Android, the method's callback argument can be triggered multiple times during In-app chat lifetime, due to various events like screen orientation change, internet re-connection and others. If you can ensure JWT expiration time is more than In-app chat lifetime, you can return cached token, otherwise <b>it is important to provide fresh new token for each invocation.</b>
+```js
+/*
+1 - The customer authenticate in your system, and you recognise his/her unique identifier
+2 - You call personalise (mobileMessaging.personalize()) with this unique identifier (and optionally, with other attributes such as first name, second name, etc)
+3 - Now you can display the chat as an authenticated user by doing the following:
+*/
+
+mobileMessaging.setJwtProvider(() => {
+   //every invocation create and return fresh token
+   return 'your JWT';
+});
+mobileMessaging.showChat();
+```
