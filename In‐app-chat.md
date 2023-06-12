@@ -1,7 +1,9 @@
 **Find more info about Live chat product on [Infobip docs](https://www.infobip.com/docs/live-chat).**
 
 - [Intro](#intro)
+- [Example application](https://github.com/infobip/mobile-messaging-react-native-plugin/wiki/How-to-start-Example-app)
 - [Display In-app chat view](#display-in-app-chat-view)
+- [Customer's Chat History](#customers-chat-history)
 - [Customize In-app chat view](#customize-in-app-chat-view)
 - [Handle notification taps](#handle-notification-taps)
 - [In-app chat events](#in-app-chat-events)
@@ -14,10 +16,18 @@
 - [Sending Contextual Data](#sending-contextual-data)
 - [Multiple chat threads](#multiple-chat-threads)
 - [Authenticated chat](#authenticated-chat)
-- [Example application](https://github.com/infobip/mobile-messaging-react-native-plugin/wiki/How-to-start-Example-app)
 
 # Intro
-To setup In-app chat for Mobile Messaging plugin, put `inAppChatEnabled: true` in configuration:
+
+In-app chat is the mobile component for connecting and interacting with [Infobip's LiveChat](https://www.infobip.com/docs/live-chat) product. In-app chat is built on top of [Mobile Messaging SDK](https://github.com/infobip/mobile-messaging-react-native-plugin#mobile-messaging-sdk-plugin-for-react-native) and that's why Mobile Messaging should be included into your application and properly configured. In-app chat requires from you a careful setup, both in your mobile app and in Infobip's portal. The following steps must be prepared in order to ensure the chat communication:
+
+1. Include and setup [Mobile Messaging SDK](https://github.com/infobip/mobile-messaging-react-native-plugin#mobile-messaging-sdk-plugin-for-react-native) plugin in your application. If you haven't already, please follow its [Quick start guide](https://github.com/infobip/mobile-messaging-react-native-plugin#quick-start-guide) carefully. Only by being able to receive a [`pushRegistrationId`](https://github.com/infobip/mobile-messaging-react-native-plugin/wiki/How-do-I-get-Infobip's-unique-(push-registration)-ID) in your device, you'll be able to successfully connect to In-app chat in the next steps.
+
+
+2. Create a [LiveChat Widget](https://www.infobip.com/docs/live-chat/getting-started#web-widget) and [link](https://www.infobip.com/docs/live-chat/getting-started#installation-mobile-in-app-chat) [Mobile Messaging application profile](https://www.infobip.com/docs/mobile-app-messaging/getting-started#create-and-enable-a-mobile-application-profile) you created in step 1 to the widget configuration.
+
+
+3. Setup In-app chat for [Mobile Messaging SDK](https://github.com/infobip/mobile-messaging-react-native-plugin#mobile-messaging-sdk-plugin-for-react-native) plugin, put `inAppChatEnabled: true` in configuration:
 ```javascript
 mobileMessaging.init({
         ...
@@ -25,7 +35,6 @@ mobileMessaging.init({
         ...
 });
 ```
-Fully setup In-app chat you can find in Example app [How-to-start-Example-app](https://github.com/infobip/mobile-messaging-react-native-plugin/wiki/How-to-start-Example-app)
 
 # Display In-app chat view
 By default In-app chat screen will be displayed with toolbar and back button at the left corner for closing the screen.
@@ -48,6 +57,17 @@ MobileMessaging.showChat({
     }
 });
 ```
+
+# Customer's Chat History
+
+When your app is installed, it is assigned a set of ids for receiving push notifications and connecting to LiveChat. And also a "person" entity is created on Infobip side, automatically, and mostly empty, for that installation. There is separate page explaining [users and installations terminology](https://github.com/infobip/mobile-messaging-react-native-plugin/wiki/Users-and-installations).
+
+While having an anonymous customer/person fits some use cases, most likely you have an authenticated customer you can/want to identify (for example by his/her email, phone number, or some other unique id). Fortunately, you can use the [Personalize feature](https://github.com/infobip/mobile-messaging-react-native-plugin/wiki/Users-and-installations#personalization-phone-numbers-emails-and-external-user-id) of Mobile messaging SDK to not only to link your customer to your app installation, but also for recovering the chat history of that customer.
+
+Once your app has received the push registration, [personalize your customer](https://github.com/infobip/mobile-messaging-react-native-plugin/wiki/Users-and-installations#personalization-phone-numbers-emails-and-external-user-id) and, next time the chat is shown, previously sent messages will be presented, recovering the open conversation.
+
+There is also option to [depersonalize](https://github.com/infobip/mobile-messaging-react-native-plugin/wiki/Users-and-installations#depersonalization), that reverts the customer to its original, anonymous state, emptying the chat history. This is a common/suggested practice in log-out flows.
+
 
 # Customize In-app chat view
 
