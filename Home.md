@@ -22,6 +22,7 @@ Mobile Messaging SDK is designed and developed to easily enable push notificatio
 * [Geofencing](Geofencing)
 * [Privacy settings](Privacy-settings)
 * [In-app-Chat](In‐app-chat)
+* [WebRTC Calls and UI](webrtc-calls-and-ui)
 
 ## FAQ
 

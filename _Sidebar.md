@@ -13,6 +13,7 @@
 * [Geofencing](Geofencing)
 * [Privacy settings](Privacy-settings)
 * [In‐app chat](In‐app-chat)
+* [WebRTC Calls and UI](webrtc-calls-and-ui)
 * [Migration guides](Migration-guides)
 
 #### [FAQ](https://github.com/infobip/mobile-messaging-cordova-plugin/wiki#faq)
