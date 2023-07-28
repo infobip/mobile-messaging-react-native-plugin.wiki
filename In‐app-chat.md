@@ -15,6 +15,7 @@
 - [Changing localization](#changing-localization)
 - [Sending Contextual Data](#sending-contextual-data)
 - [Multiple chat threads](#multiple-chat-threads)
+- [Chat and push notifications](#chat-and-push-notifications)
 - [Authenticated chat](#authenticated-chat)
 
 # Intro
@@ -268,4 +269,24 @@ mobileMessaging.setJwtProvider(() => {
    return 'your JWT';
 });
 mobileMessaging.showChat();
+```
+
+# Chat and push notifications
+
+In-app chat decides automatically when to send push notifications for incoming messages events based on the following rules:
+* If In-app chat is not loaded/disconnected => push notifications will be sent.
+* If your app is in the background or a device is locked regardless of its connection status => push notifications will be sent.
+* If the app is in the foreground and In-app chat is loaded/connected => push notification will NOT be sent.
+
+In Android In-app chat connection is established and stopped based on component [lifecycle](https://developer.android.com/topic/libraries/architecture/lifecycle#lc). Chat connection is active only when [`Lifecycle.State`](https://developer.android.com/reference/androidx/lifecycle/Lifecycle.State) is at least [`Lifecycle.State.STARTED`](https://developer.android.com/reference/androidx/lifecycle/Lifecycle.State#STARTED). Chat connection is stopped when [`Lifecycle.State`](https://developer.android.com/reference/androidx/lifecycle/Lifecycle.State) is below [`Lifecycle.State.STARTED`](https://developer.android.com/reference/androidx/lifecycle/Lifecycle.State#STARTED).
+
+In iOS chat could be loaded/connected but your app may have it hidden (e.g. behind another view) we provide you with the flexibility to control its connection. You can still receive push notifications in the foreground with these methods: `stopConnection` and `restartConnection`. Usage example:
+
+```js
+mobileMessaging.showChat();
+// Hide the chat, e.g., by displaying a new modal on top of it
+mobileMessaging.stopConnection();
+// Push notifications for new message events will start coming to the device
+// When you detect that a chat is visible again to a user, you can reload the chat and stop push notifications by invoking: 
+mobileMessaging.restartConnection();
 ```
