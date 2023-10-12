@@ -56,3 +56,12 @@ In order to test the In-app chat in example application follow instructions in I
 
 Our In-app chat has different list of options, from the basic ways of presenting the In-app chat, to not forgetting the change of language for the UI, multiple threads feature, etc. We invite you to play with it and discover everything Livechat has to offer.
 
+### Running In-app chat example with WebRTC calls
+
+Within the example application we offer chat with calls for testing all calls features first-hand, and for comparing its source code with yours, in case you are facing any issue in 
+your implementation.
+
+In order to test the In-app chat with calls in example application follow instructions in [WebRTC Calls and UI](https://github.com/infobip/mobile-messaging-react-native-plugin/wiki/webrtc-calls-and-ui) section.
+
+Our calls UI has different list of options: ability to capture video through both, front and back camera, option to mute and use the speaker, ability to capture and share the screen of your mobile device, option to minimise the call UI in a picture-in-picture mode, and more. We invite you to 
+play with it and discover everything Livechat calls have to offer.

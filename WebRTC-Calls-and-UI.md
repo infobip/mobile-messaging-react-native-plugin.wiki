@@ -20,13 +20,13 @@ WebRTCUI takes care of everything: the registration of your device (in order to 
 
 2. In your application `android/build.gradle` add following boolean flag: 
 
-```groovy
-buildscript {
-   ext {
-      withWebRTCUI = true
-   }
-}
-```
+    ```groovy
+    buildscript {
+       ext {
+          withWebRTCUI = true
+       }
+    }
+    ```
 See [`Example/android/build.gradle`](https://github.com/infobip/mobile-messaging-react-native-plugin/blob/master/Example/android/build.gradle).
 
 # Quick start guide iOS
@@ -34,75 +34,90 @@ See [`Example/android/build.gradle`](https://github.com/infobip/mobile-messaging
 1. Make sure you have [setup the core of Mobile Messaging SDK](https://github.com/infobip/mobile-messaging-react-native-plugin/blob/master/README.md) and that you are able to successfully receive push registration ids (the console debug logs will give you a hint about it). 
 
 2. Enable, in your Xcode target, under "Signing & Capabilities", the background modes: "Voice over IP", "Background fetch" and "Remote notifications".
-    
-<img width="364" alt="backgroundModes" src="https://user-images.githubusercontent.com/11720218/205301005-7e8e69ec-f550-4a1e-a3f9-18b2ad5ae40c.png">
+
+    <img width="364" alt="backgroundModes" src="images/WebrtcuiIosBgModes.png">
 
 3. Then, you will need to add few lines in your `Podfile`. The first is to declare, within the definition of your Pod Target, a variable called `WebRTCUIEnabled`, needed for downloading the required dependencies when triggering pod install (or pod update):
     ```javascript
     $WebRTCUIEnabled = true
     ```
-The second change, as important, is to set a preprocessor macro/flag for all your pod targets, as seen below: 
-
-    ```javascript
-    if (target.name&.eql?('infobip-mobile-messaging-react-native-plugin'))
-          target.build_configurations.each do |config|
-            config.build_settings['GCC_PREPROCESSOR_DEFINITIONS'] = '$(inherited) COCOAPODS=1 WEBRTCUI_ENABLED=1'
-            config.build_settings['OTHER_SWIFT_FLAGS'] = '$(inherited) -D WEBRTCUI_ENABLED'
-          end
-    end
-    ```
+    
+The second change, as important, is to set a preprocessor macro/flag for all your pod targets, as seen below:
+```javascript
+if (target.name&.eql?('infobip-mobile-messaging-react-native-plugin'))
+      target.build_configurations.each do |config|
+        config.build_settings['GCC_PREPROCESSOR_DEFINITIONS'] = '$(inherited) COCOAPODS=1 WEBRTCUI_ENABLED=1'
+        config.build_settings['OTHER_SWIFT_FLAGS'] = '$(inherited) -D WEBRTCUI_ENABLED'
+      end
+end
+```
 
 We offer, within the app in `Example/ios`, a podfile example with all the needed changes in the proper place, as guidance.
 
 # Configuration Setup
 
-In a similar manner as MobileMessaging requires from you to set the `applicationCode` in the configuration, WebRTCUI requires a WebRTC `applicationId`. You will find both in the Customer Portal, as seen in the following pictures:
+In a similar manner as MobileMessaging requires from you to set the `applicationCode` in the configuration, WebRTCUI requires a WebRTC Push `configurationId`. You need to define your setup through our REST API as described below:
 
-<img width="600" alt="appsportal" src="https://user-images.githubusercontent.com/11720218/205301039-9b0f0c96-1f64-4fb2-a731-81485c923730.png">
+1. Create your WebRTC application entity with our [Platform API](https://www.infobip.com/docs/api/platform/application-entity/create-application). Some comments:
+    * Both the `applicationName` and the `applicationId` are entirely up to you, so choose values that you will be able to recognise in the future (for example, a name to identify mobile apps, or customers). The only requirement for the values (that can be equal) is for them to be URL encodable. Also note that two WebRTC applications cannot have the same name and id.
+    * Remember/copy the `applicationId` that you defined, as it will be needed in the next step.
 
-<img width="800" alt="Mobile Push Application Code" src="https://user-images.githubusercontent.com/11720218/205301054-b1511a6b-9760-482c-8504-922169c4e271.png">
+2. Create your WebRTC Push configuration with the [dedicated Rest API](https://www.infobip.com/docs/api/channels/webrtc-calls/webrtc/save-push-configuration). Some explanation on the body parameters:
+    * The `applicationId` needs to match the value you defined in the previous point. There is a pairing of 1 `applicationId` to 1 `configurationId`, so be careful when doing a POST over this API as you may overwrite existing values unknowingly.
+        * iOS only:
+            * `apnsCertificatePassword` is entirely optional, though it is recommended as it increases the security (e.g: if your Infobip credentials are compromised, the certificate's won't). 
+            * `apnsCertificateFileName` is for you to recognise the configuration in the future (for example, you can define it as _mySandboxCert.p12_ or _myProdCert.p12_, depending on your APNS certificate). This certificate filename has no other function but readability; it doesn't need to match your actual filename. 
+            * `apnsCertificateFileContent` is the string base64 value of your p12 certificate. There are many ways to convert from p12 to base64 formats, but one easy way on Mac OS, that would read your p12 file in the desktop, and write the base64 in a text file also in desktop, is:
+            ```swift
+              cat ~/Desktop/mySandboxCert.p12 | base64 > ~/Desktop/myCertTextfile
+            ``` 
+        * Android only:
+            * `fcmServerKey` you can obtain your Firebase Cloud Messaging server key by this [guide](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Firebase-Cloud-Messaging)
 
-<img width="800" alt="WebRTC Application Id" src="https://user-images.githubusercontent.com/11720218/205301060-c1a6bd35-a3e2-4dff-8af4-bec70ace8119.png">
-
-Each respective value needs to be included within the configuration, in your code, as seen below:
+3. Copy the `configurationId` you received in the steps above into your code, as seen here:
 
     ```javascript
     configuration = {
-        applicationCode: < your push profile application code >,
+        applicationCode: 'your mobile push profile application code',
         webRTCUI: {
-            applicationId: < your webrtc application id >
+            configurationId: 'your webrtc push configuration id'
         },
         ios: {
-        notificationTypes: ['alert', 'badge', 'sound'],
-        logging: true,
+            notificationTypes: ['alert', 'badge', 'sound'],
+            logging: true,
         },
-        loggingEnabled: true };
+        loggingEnabled: true
+    };
     ```
 
 # Enabling and disabling calls
 
-Once you are done with the quick start guide above, defined the configuration, and confirmed that you are getting push registration Ids, you are now ready to enable calls. 
+Once you are done with the quick start guide above, and have copied the `configurationId`, you are ready to enable calls. 
 
-This is easily achieved, by calling `webRTCUI.enableCalls` after MobileMessaging is initialised. You can use `mobileMessaging.init` success callback:
+This is easily achieved by calling `webRTCUI.enableChatCalls()` after MobileMessaging is initialised, if you want to combine Infobip's LiveChat will calls, or with `webRTCUI.enableCalls(identity)` if your use case provides an identity out of Infobip's LiveChat. You can use `mobileMessaging.init()` success callback as step for enabling calls as seen below:
 
-    ```javascript
-    import {mobileMessaging, webRTCUI} from 'infobip-mobile-messaging-react-native-plugin';
-    webRTCUI.enableCalls(
-        () => console.log('WebRTCUI enabled calls'),
-        error => console.log('WebRTCUI could not enable calls, error: ' + error),
-    );
-    ```
+This can be achieved in two ways, depending on your use case:
+* For LiveChat/InAppChat related calls, use the `webRTCUI.enableChatCalls()` method.
+* Otherwise, use the `webRTCUI.enableCalls(identity)` method. For this case, you'll have to control the identity of the calls on your own (either a UUID provided by you, or the push registration ID.
 
-And in a similar manner, you can unsubscribe from incoming calls with the method `webRTCUI.disableCalls`:
+```javascript
+import {mobileMessaging, webRTCUI} from 'infobip-mobile-messaging-react-native-plugin';
+webRTCUI.enableChatCalls( // .enableCalls('your identity')
+    () => console.log('WebRTCUI enabled calls'),
+    error => console.log('WebRTCUI could not enable calls, error: ' + error),
+);
+```
 
-    ```javascript
-    webRTCUI.disableCalls(
-        () => console.log('WebRTCUI disabled calls'),
-        error => console.log('WebRTCUI could not disable calls, error: ' + error),
-    );
-    ```
+And in a similar manner, you can unsubscribe from incoming calls with the `webRTCUI.disableCalls()` method:
 
-And if your user logs in again, you can simply call `webRTCUI.enableCalls` whenever you need. But keep in mind, due to the asynchronous nature of WebRTC events, there could be up to half a minute latency until the methods above take effect. 
+```javascript
+webRTCUI.disableCalls(
+    () => console.log('WebRTCUI disabled calls'),
+    error => console.log('WebRTCUI could not disable calls, error: ' + error),
+);
+```
+
+And if your user logs in again, you can call `webRTCUI.enableCalls` whenever you need. But keep in mind, due to the asynchronous nature of WebRTC events, there could be up to half a minute latency until the methods above take effect. 
 
 # Important iOS notes
 

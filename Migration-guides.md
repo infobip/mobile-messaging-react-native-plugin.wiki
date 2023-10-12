@@ -1,3 +1,4 @@
+* [Migration from `8.x` to `9.x`](#migration-from-8x-to-9x)
 * [Migration from `8.3.x` to `8.4.x`](#migration-from-83x-to-84x)
 * [Migration from `7.x` to `8.x`](#migration-from-7x-to-8x)
 * [Migration from `6.x` to `7.x`](#migration-from-6x-to-7x)
@@ -5,6 +6,39 @@
 * [Migration from `5.x` to `6.x`](#migration-from-5x-to-6x)
 * [Migration from `4.x` to `5.x`](#migration-from-4x-to-5x)
 * [Migration from `3.x` to `4.x`](#migration-from-3x-to-4x)
+
+## Migration from `8.x` to `9.x`
+
+### Changes for the webRTCUI
+
+Because the major release of Infobip WebRTC SDK 2.0, content and setup exclusive of [Infobip WebRTC SDK 1.x will be deprecated](https://www.infobip.com/docs/voice-and-video/webrtc#set-up-web-and-in-app-calls) on 31/10/2023. The previous WebRTC application you used must be replaced with two new separate models: [WebRTC Application](https://www.infobip.com/docs/cpaas-x/application-and-entity-management) and WebRTC Push Configuration.
+
+To enable calls you need to set up [WebRTC Push `configurationId`](https://github.com/infobip/mobile-messaging-react-native-plugin/wiki/webrtc-calls-and-ui#configuration-setup) and pass it to
+`configuration` object instead of deprecated `applicationId`.
+
+Replace old configuration:
+
+```javascript
+configuration = {
+    ...
+    webRTCUI: {
+        applicationId: 'your webrtc application id'
+    },
+    ...
+};
+```
+
+with new:
+
+```javascript
+configuration = {
+    ...
+    webRTCUI: {
+        configurationId: 'your webrtc configuration id'
+    },
+    ...
+};
+```
 
 ## Migration from `8.3.x` to `8.4.x`
 If you used customization previously, you will need to replace:

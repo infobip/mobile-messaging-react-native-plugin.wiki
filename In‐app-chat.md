@@ -97,9 +97,9 @@ We offer an example on chat customization in the [example application](https://g
 
 - `chatInputBackgroundColor` (String) --  in hex format, background color of chat input
 
-- `sendButtonIconUri` (String) --  uri to file (can be obtained by [Image.resolveAssetSource](https://reactnative.dev/docs/image#resolveassetsource), icon which represent send button in chat input
+- `sendButtonIconUri` (String) --  URI to file (can be obtained by [Image.resolveAssetSource](https://reactnative.dev/docs/image#resolveassetsource), icon which represent send button in chat input
 
-- `attachmentButtonIconUri` (String) --  uri to file (can be obtained by [Image.resolveAssetSource](https://reactnative.dev/docs/image#resolveassetsource), icon which represent add attachment button in chat input
+- `attachmentButtonIconUri` (String) --  URI to file (can be obtained by [Image.resolveAssetSource](https://reactnative.dev/docs/image#resolveassetsource), icon which represent add attachment button in chat input
 
 - `chatInputSeparatorVisible` (Bool) --  controls visibility of separator line between chat and chat input
 
@@ -139,45 +139,53 @@ We offer an example on chat customization in the [example application](https://g
 
 ## Android
 
-- `chatNavigationIconTint` (String) -- in hex format, color of a navigation icon
+- `navigationIconTint` (String) -- in hex format, color of a navigation icon
 
-- `chatSubtitleTextColor` (String) -- in hex format, color of subtitle in the top bar
+- `subtitleTextColor` (String) -- in hex format, color of subtitle in the top bar
 
-- `chatInputTextColor` (String) -- in hex format, color of text in input field
+- `inputTextColor` (String) -- in hex format, color of text in input field
 
-- `chatProgressBarColor` (String) -- in hex format, color of a loading indicator
+- `progressBarColor` (String) -- in hex format, color of a loading indicator
 
-- `chatInputAttachmentIconTint` (String) -- in hex format, color of the add attachment icon in the input view
+- `inputAttachmentIconTint` (String) -- in hex format, color of the add attachment icon in the input view
 
-- `chatInputSendIconTint` (String) -- in hex format, color of the send icon in the input view
+- `inputAttachmentBackgroundColor` (String) -- in hex format, background color of the attachment icon in the input view
 
-- `chatInputSeparatorLineColor` (String) -- in hex format, color of a separator between the chat and the chat input
+- `inputAttachmentBackgroundDrawable` (String) -- URI to file (can be obtained by [Image.resolveAssetSource](https://reactnative.dev/docs/image#resolveassetsource), icon which is used as background for attachment button in chat input
 
-- `chatInputHintText` (String) -- text of a chat input placeholder
+- `inputSendIconTint` (String) -- in hex format, color of the send icon in the input view
 
-- `chatSubtitleText;` (String) -- text of the top bar subtitle
+- `inputSendBackgroundColor` (String) -- in hex format, background color of the send icon in the input view
 
-- `chatSubtitleTextAppearanceRes` (String) -- id of text appearance from android styles used for the top bar subtitle, e.g.,: TextAppearance_AppCompat_Subtitle
+- `inputSendBackgroundDrawable` (String) -- URI to file (can be obtained by [Image.resolveAssetSource](https://reactnative.dev/docs/image#resolveassetsource), icon which is used as background for send button in chat input
 
-- `chatSubtitleCentered` (Bool) -- whether the top bar subtitle should be centered horizontally
+- `inputSeparatorLineColor` (String) -- in hex format, color of a separator between the chat and the chat input
 
-- `chatTitleCentered` (Bool) -- whether the top bar title should be centered horizontally
+- `inputHintText` (String) -- text of a chat input placeholder
 
-- `chatInputTextAppearance` (String) -- id of text appearance from android styles used for a chat input text
+- `subtitleText;` (String) -- text of the top bar subtitle
 
-- `chatNetworkConnectionErrorTextAppearanceRes` (String) -- id of text appearance from android styles used for a no connection alert
+- `subtitleTextAppearanceRes` (String) -- ID of text appearance from android styles used for the top bar subtitle, e.g.,: TextAppearance_AppCompat_Subtitle
 
-- `chatNetworkConnectionErrorText` (String) -- text of a no connection alert
+- `subtitleCentered` (Bool) -- whether the top bar subtitle should be centered horizontally
 
-- `chatNavigationIconUri` (String) -- uri to file (can be obtained by [Image.resolveAssetSource](https://reactnative.dev/docs/image#resolveassetsource), top bar navigation icon
+- `titleCentered` (Bool) -- whether the top bar title should be centered horizontally
 
-- `chatStatusBarColorLight` (Bool) -- whether icons in status bar should be light, dark otherwise
+- `inputTextAppearance` (String) -- ID of text appearance from android styles used for a chat input text
 
-- `chatTitleTextAppearanceRes` (String) -- id of text appearance from android styles used for the top bar title
+- `networkConnectionErrorTextAppearanceRes` (String) -- ID of text appearance from android styles used for a no connection alert
 
-- `chatStatusBarBackgroundColor` (String) -- in hex format, color of the status bar
+- `networkConnectionErrorText` (String) -- text of a no connection alert
 
-Note: Same style can be achieved in an xml format of android styles. Define your own [theme](https://github.com/infobip/mobile-messaging-sdk-android/wiki/In%E2%80%90app-chat#theme).
+- `navigationIconUri` (String) -- URI to a file (can be obtained by [Image.resolveAssetSource](https://reactnative.dev/docs/image#resolveassetsource), top bar navigation icon
+
+- `statusBarColorLight` (Bool) -- whether icons in status bar should be light, dark otherwise
+
+- `titleTextAppearanceRes` (String) -- ID of text appearance from android styles used for the top bar title
+
+- `statusBarBackgroundColor` (String) -- in hex format, color of the status bar
+
+Note: Same style can be achieved in a xml format of android styles. Define your own [theme](https://github.com/infobip/mobile-messaging-sdk-android/wiki/In%E2%80%90app-chat#theme).
 
 # Handle notification taps
 Mobile Messaging Plugin has `notificationTapped` event, which will be sent when user opens the app by tapping on the notification alert. Note that chat messages may be recognised by `chat` attribute:
@@ -200,6 +208,8 @@ In-app chat library supports all [core SDK library events](https://github.com/in
 | `inAppChat.availabilityUpdated` | boolean for isConfigurationSynced | Occurs when the connection has been established successfully and chat can be presented (Note: currently iOS only) |
 | `inAppChat.unreadMessageCounterUpdated` | Unread messages count | Triggered when number of unread messages is changed. |
 | `inAppChat.viewStateChanged` | In-app chat view name: `LOADING`, `THREAD_LIST`, `LOADING_THREAD`, `THREAD`, `CLOSED_THREAD`, `SINGLE_MODE_THREAD`, `UNKNOWN` | Triggered when when view in InAppChat is changed. |
+| `inAppChat.configurationSynced` |  | Triggered when chat configuration is synchronized. (Note: Android only) |
+| `inAppChat.livechatRegistrationIdUpdated` | Livechat registration id | Triggered when livechat registration id is updated. (Note: Android only) |
 
 Library events can be subscribed on using the following code snippet:
 
