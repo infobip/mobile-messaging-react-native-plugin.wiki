@@ -72,6 +72,10 @@ Support for RN 0.70.7 version was introduced and iOS minimum deployment target c
 ## Migration from `6.x` to `7.x`
 Added option to register to `POST_NOTIFICATIONS` [permission for Android 13](https://github.com/infobip/mobile-messaging-react-native-plugin/wiki/Android-13-Notification-Permission-Handling). Added [multi-threading feature](https://github.com/infobip/mobile-messaging-react-native-plugin/wiki/In%E2%80%90app-chat#multiple-chat-threads) for in-app chat.
 
+#### Changes in Android SDK versions:
+ * compileSdkVersion was changed from 31 to 33
+ * targetSdkVersion was changed from 31 to 33
+
 ## Migration from `6.1.0` to `6.2.0`, in case you are getting rid of `use_frameworks!` in the `Podfile`
 Starting from the [6.2.0]() plugin version it's not mandatory to have `use_frameworks!` in the `Podfile`. If you want to get rid of `use_frameworks!` you need to :
 1. Remove `use_frameworks!` from the `Podfile`, then from the `ios` folder call `pod deintegrate & pod update`.
