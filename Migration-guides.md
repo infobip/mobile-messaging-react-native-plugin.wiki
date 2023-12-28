@@ -1,3 +1,4 @@
+* [Migration from `9.2.3` to `9.3.0`](#migration-from-92x-to-93x)
 * [Migration from `8.x` to `9.x`](#migration-from-8x-to-9x)
 * [Migration from `8.3.x` to `8.4.x`](#migration-from-83x-to-84x)
 * [Migration from `7.x` to `8.x`](#migration-from-7x-to-8x)
@@ -6,6 +7,20 @@
 * [Migration from `5.x` to `6.x`](#migration-from-5x-to-6x)
 * [Migration from `4.x` to `5.x`](#migration-from-4x-to-5x)
 * [Migration from `3.x` to `4.x`](#migration-from-3x-to-4x)
+
+
+## Migration from `9.2.x` to `9.3.x`
+
+### Changes for Android: Geofencing usage
+
+Geofencing is disabled by default starting from this version. In order to enable usage of Geofencing you need to set `withGeofencingModule` to true in your `build.gradle`. 
+```groovy
+buildscript {
+    ext {
+        ...
+        withGeofencingModule = true
+    }
+```
 
 ## Migration from `8.x` to `9.x`
 
