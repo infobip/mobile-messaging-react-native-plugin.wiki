@@ -13,7 +13,7 @@
 
 ### Changes for Android: Geofencing usage
 
-Geofencing is disabled by default starting from this version. In order to enable usage of Geofencing you need to set `withGeofencingModule` to true in your `build.gradle`. 
+Geofencing is disabled by default starting from this version. In order to enable usage of Geofencing you need to set `withGeofencingModule` to true in your [build.gradle](https://github.com/infobip/mobile-messaging-react-native-plugin/blob/master/Example/android/build.gradle#L10). 
 ```groovy
 buildscript {
     ext {
