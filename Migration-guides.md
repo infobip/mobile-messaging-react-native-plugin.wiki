@@ -1,3 +1,4 @@
+* [Migration from `9.3.x` to `10.0.0`](#migration-from-93x-to-100x)
 * [Migration from `9.2.3` to `9.3.0`](#migration-from-92x-to-93x)
 * [Migration from `8.x` to `9.x`](#migration-from-8x-to-9x)
 * [Migration from `8.3.x` to `8.4.x`](#migration-from-83x-to-84x)
@@ -8,6 +9,10 @@
 * [Migration from `4.x` to `5.x`](#migration-from-4x-to-5x)
 * [Migration from `3.x` to `4.x`](#migration-from-3x-to-4x)
 
+
+## Migration from `9.3.x` to `10.0.x`
+
+Since this version we've added support for [Full-featured In-App notifications](https://github.com/infobip/mobile-messaging-react-native-plugin/wiki/In%E2%80%90app-notifications#full-featured-in-app-notifications).
 
 ## Migration from `9.2.x` to `9.3.x`
 
