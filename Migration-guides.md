@@ -1,3 +1,4 @@
+* [Migration from `10.0.x` to `11.0.0`](#migration-from-100x-to-110x)
 * [Migration from `9.3.x` to `10.0.0`](#migration-from-93x-to-100x)
 * [Migration from `9.2.3` to `9.3.0`](#migration-from-92x-to-93x)
 * [Migration from `8.x` to `9.x`](#migration-from-8x-to-9x)
@@ -9,6 +10,11 @@
 * [Migration from `4.x` to `5.x`](#migration-from-4x-to-5x)
 * [Migration from `3.x` to `4.x`](#migration-from-3x-to-4x)
 
+## Migration from `10.0.x` to `11.0.x`
+
+### Changes for library events
+
+From version 11.0.0 onwards, library events no longer contain `eventName` in the event body. You need to implement distinguished subscriptions to the required events, as described in [Library events](https://github.com/infobip/mobile-messaging-react-native-plugin/wiki/Library-events). 
 
 ## Migration from `9.3.x` to `10.0.x`
 

@@ -15,7 +15,7 @@ To send message with `deeplink` parameter you can use [Portal](https://portal.in
 
 ## Create screens, which will be opened by the deeplink
 In the Example app 2 simple screens for deeplink testing created, you can check them:
-[testDeeplinkingScreen.js](https://github.com/infobip/mobile-messaging-react-native-plugin/blob/master/Example/components/testDeeplinkingScreen.js), [testDeeplinkingScreen2.js](https://github.com/infobip/mobile-messaging-react-native-plugin/blob/master/Example/components/testDeeplinkingScreen2.js)
+[testDeeplinkingScreen.js](https://github.com/infobip/mobile-messaging-react-native-plugin/blob/master/Example/screens/testDeeplinkingScreen.js), [testDeeplinkingScreen2.js](https://github.com/infobip/mobile-messaging-react-native-plugin/blob/master/Example/screens/testDeeplinkingScreen2.js)
 These screens are added to the `NavigationStack` in [App.js](https://github.com/infobip/mobile-messaging-react-native-plugin/blob/master/Example/App.js)
 ```js
     render() {
@@ -23,8 +23,8 @@ These screens are added to the `NavigationStack` in [App.js](https://github.com/
             <NavigationContainer>
                 <Stack.Navigator initialRouteName="Home">
                     <Stack.Screen name="Home" component={HomeScreen}/>
-                    <Stack.Screen name={'TestDeeplinking'} component={TestDeeplinkingScreen}/>
-                    <Stack.Screen name={'TestDeeplinking2'} component={TestDeeplinkingScreen2}/>
+                    <Stack.Screen name={'TestDeeplinkingScreen'} component={TestDeeplinkingScreen}/>
+                    <Stack.Screen name={'TestDeeplinkingScreen2'} component={TestDeeplinkingScreen2}/>
                  </Stack.Navigator>
             </NavigationContainer>
         );
@@ -32,7 +32,7 @@ These screens are added to the `NavigationStack` in [App.js](https://github.com/
 ```
 
 ## Implement deeplinks handling method
-In the Example app `handleDeeplinkEvent` method is implemented in [homeScreen.js](https://github.com/infobip/mobile-messaging-react-native-plugin/blob/master/Example/components/homeScreen.js).
+In the Example app `handleDeeplinkEvent` method is implemented in [homeScreen.js](https://github.com/infobip/mobile-messaging-react-native-plugin/blob/master/Example/screens/HomeScreen.js).
 For parsing url properly `react-native-url-polyfill` dependency was added.
 
 ```js
@@ -48,11 +48,11 @@ For parsing url properly `react-native-url-polyfill` dependency was added.
 
 ## Handle deeplink on `notificationTapped` event.
 ```js
-        mobileMessaging.register("notificationTapped", (message) => {
-            if (!message.deeplink) {
+        mobileMessaging.register("notificationTapped", (eventData) => {
+            if (!eventData[0].deeplink) {
                 return;
             }
-            this.handleDeeplinkEvent(message.deeplink);
+            this.handleDeeplinkEvent(eventData[0].deeplink);
         });
 ```
 Don't forget to unregister from `notificationTapped` event on `componentWillUnmount()` method.
@@ -61,6 +61,8 @@ Don't forget to unregister from `notificationTapped` event on `componentWillUnmo
 ```
 
 ## Handle application opening by the deeplink
+
+[React Native's Linking](https://reactnative.dev/docs/0.70/linking) library is used, check its documentation for additional information.
 
 ### Register iOS application for custom URL scheme as described [here](https://reactnavigation.org/docs/deep-linking#ios)
 
@@ -93,6 +95,6 @@ To handle deeplink if application isn't opened use `Linking.getInitialURL()` met
 Full source code can be found in [example application](https://github.com/infobip/mobile-messaging-react-native-plugin/tree/master/Example).
 It can be tested for Android by calling from command line following code:
 ```
-adb shell am start -a android.intent.action.VIEW -d "com.infobip.mobilemessaging://deeplink/TestDeeplinking/TestDeeplinking2" com.example
+adb shell am start -a android.intent.action.VIEW -d "com.infobip.mobilemessaging://deeplink/TestDeeplinkingScreen/TestDeeplinkingScreen2" com.example
 ```
-for iOS just open link `com.infobip.mobilemessaging://deeplink/TestDeeplinking/TestDeeplinking2` in a browser.
+for iOS just open link `com.infobip.mobilemessaging://deeplink/TestDeeplinkingScreen/TestDeeplinkingScreen2` in a browser.
