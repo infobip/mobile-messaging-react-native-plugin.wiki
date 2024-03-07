@@ -1,5 +1,6 @@
 * [Migration from `10.0.x` to `11.0.0`](#migration-from-100x-to-110x)
-* [Migration from `9.3.x` to `10.0.0`](#migration-from-93x-to-100x)
+* [Migration from `9.4.x` to `10.0.0`](#migration-from-94x-to-100x)
+* [Migration from `9.3.x` to `9.4.x`](#migration-from-93x-to-94x)
 * [Migration from `9.2.3` to `9.3.0`](#migration-from-92x-to-93x)
 * [Migration from `8.x` to `9.x`](#migration-from-8x-to-9x)
 * [Migration from `8.3.x` to `8.4.x`](#migration-from-83x-to-84x)
@@ -16,9 +17,25 @@
 
 From version 11.0.0 onwards, library events no longer contain `eventName` in the event body. You need to implement distinguished subscriptions to the required events, as described in [Library events](https://github.com/infobip/mobile-messaging-react-native-plugin/wiki/Library-events). 
 
-## Migration from `9.3.x` to `10.0.x`
+## Migration from `9.4.x` to `10.0.x`
 
 Since this version we've added support for [Full-featured In-App notifications](https://github.com/infobip/mobile-messaging-react-native-plugin/wiki/In%E2%80%90app-notifications#full-featured-in-app-notifications).
+
+## Migration from `9.3.x` to `9.4.x`
+
+### Changes for Android
+
+To comply with security recommendations the following changes have been made to the backup policy:
+
+Only shared preferences related to the SDK are being backed up to the cloud, along with the database. Device to device transfer is disabled to avoid registration's data processing issues. These rules can be overridden at the application level. For more information check this [Backup-rules page](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Backup-rules).
+
+[`usesCleartextTraffic`](https://developer.android.com/privacy-and-security/security-config#CleartextTrafficPermitted) is now disabled by default: deeplinks, web views and images should utilize https protocol. In case http needs to be enabled, in your application's AndroidManifest file override the value as following:
+```xml
+<application
+    android:usesCleartextTraffic="true"
+    tools:replace="android:usesCleartextTraffic"
+    tools:targetApi="m" />
+```
 
 ## Migration from `9.2.x` to `9.3.x`
 
