@@ -75,117 +75,84 @@ You can define your own custom appearance for chat view. You can do so by passin
 We offer an example on chat customization in the [example application](https://github.com/infobip/mobile-messaging-react-native-plugin/wiki/How-to-start-Example-app).
 ## Common
 
-- `toolbarTitle` (String) -- title for the top bar
-
-- `toolbarTitleColor` (String) -- in hex format, color of top bar title text
-
-- `toolbarTintColor` (String) --  in hex format, tint color of top bar
-
-- `toolbarBackgroundColor` (String) -- in hex format, background of top bar
-
-- `sendButtonTintColor` (String) -- in hex format, tint color of chat input send button
-
-- `chatBackgroundColor` (String) --  in hex format, chat background color
-
-- `noConnectionAlertTextColor` (String) -- in hex format, text color at no internet connection alert
-
-- `noConnectionAlertBackgroundColor` (String) --  in hex format, background color in no internet connection alert
-
-- `chatInputPlaceholderColor` (String) --  in hex format, color of chat input placeholder
-
-- `chatInputCursorColor` (String) -- in hex format, color of chat input cursor
-
-- `chatInputBackgroundColor` (String) --  in hex format, background color of chat input
-
-- `sendButtonIconUri` (String) --  URI to file (can be obtained by [Image.resolveAssetSource](https://reactnative.dev/docs/image#resolveassetsource), icon which represent send button in chat input
-
-- `attachmentButtonIconUri` (String) --  URI to file (can be obtained by [Image.resolveAssetSource](https://reactnative.dev/docs/image#resolveassetsource), icon which represent add attachment button in chat input
-
-- `chatInputSeparatorVisible` (Bool) --  controls visibility of separator line between chat and chat input
+- Top bar:
+  - `toolbarTitle` (String) -- title for the top bar
+  - `toolbarTitleColor` (String) -- in hex format, color of top bar title text
+  - `toolbarTintColor` (String) -- in hex format, tint color of top bar
+  - `toolbarBackgroundColor` (String) -- in hex format, background of top bar
+- Chat:
+  - `widgetTheme` (String) -- name of the Livechat widget theme, you can read more about [Livechat widget themes](#livechat-widget-theme)
+  - `chatBackgroundColor` (String) -- in hex format, chat background color
+  - `noConnectionAlertTextColor` (String) -- in hex format, text color at no internet connection alert
+  - `noConnectionAlertBackgroundColor` (String) -- in hex format, background color in no internet connection alert
+- Input:
+  - `chatInputSeparatorVisible` (Bool) -- controls visibility of separator line between chat and chat input
+  - `attachmentButtonIconUri` (String) -- URI to file (can be obtained by [Image.resolveAssetSource](https://reactnative.dev/docs/image#resolveassetsource), icon which represent add attachment button in chat input
+  - `sendButtonIconUri` (String) -- URI to file (can be obtained by [Image.resolveAssetSource](https://reactnative.dev/docs/image#resolveassetsource), icon which represent send button in chat input
+  - `sendButtonTintColor` (String) -- in hex format, tint color of chat input send button
+  - `chatInputPlaceholderColor` (String) -- in hex format, color of chat input placeholder
+  - `chatInputCursorColor` (String) -- in hex format, color of chat input cursor
+  - `chatInputBackgroundColor` (String) -- in hex format, background color of chat input
 
 ## iOS
 
 - `attachmentPreviewBarsColor` (String) -- in hex format, changes color of background and navigation bar when previewing an attachment
-
-- `attachmentPreviewItemsColor`  (Double) -- in hex format, changes tint color of loading indicator and error alert when previewing an attachment
-
-- `textContainerTopMargin`  (Double) -- top margin of text container
-
+- `attachmentPreviewItemsColor` (Double) -- in hex format, changes tint color of loading indicator and error alert when previewing an attachment
+- `textContainerTopMargin` (Double) -- top margin of text container
 - `textContainerLeftPadding` (Double) -- left padding of text container
-
 - `textContainerCornerRadius` (Double) -- corner radius of text container
-
 - `textViewTopMargin` (Double) -- text view top margin
-
 - `placeholderHeight` (Double) -- height of placeholder
-
 - `placeholderSideMargin` (Double) -- placeholder left and right margins
-
 - `buttonHeight` (Double) -- height of chat input buttons
-
 - `buttonTouchableOverlap` (Double) -- change touchable area of a send button
-
 - `buttonRightMargin` (Double) -- right margin of a send button
-
 - `utilityButtonWidth` (Double) -- width of an attachment button
-
 - `utilityButtonBottomMargin` (Double) -- bottom margin of an attachment button
-
 - `initialHeight` (Double) -- initial height of a chat input
-
 - `mainFont` (String) -- font name without extension, changes text font in:  placeholder, chat input, and no connection alert  views
-
 - `charCountFont` (String) -- font name without extension, changes text font in character counter view
 
 ## Android
-
-- `navigationIconTint` (String) -- in hex format, color of a navigation icon
-
-- `subtitleTextColor` (String) -- in hex format, color of subtitle in the top bar
-
-- `inputTextColor` (String) -- in hex format, color of text in input field
-
-- `progressBarColor` (String) -- in hex format, color of a loading indicator
-
-- `inputAttachmentIconTint` (String) -- in hex format, color of the add attachment icon in the input view
-
-- `inputAttachmentBackgroundColor` (String) -- in hex format, background color of the attachment icon in the input view
-
-- `inputAttachmentBackgroundDrawable` (String) -- URI to file (can be obtained by [Image.resolveAssetSource](https://reactnative.dev/docs/image#resolveassetsource), icon which is used as background for attachment button in chat input
-
-- `inputSendIconTint` (String) -- in hex format, color of the send icon in the input view
-
-- `inputSendBackgroundColor` (String) -- in hex format, background color of the send icon in the input view
-
-- `inputSendBackgroundDrawable` (String) -- URI to file (can be obtained by [Image.resolveAssetSource](https://reactnative.dev/docs/image#resolveassetsource), icon which is used as background for send button in chat input
-
-- `inputSeparatorLineColor` (String) -- in hex format, color of a separator between the chat and the chat input
-
-- `inputHintText` (String) -- text of a chat input placeholder
-
-- `subtitleText;` (String) -- text of the top bar subtitle
-
-- `subtitleTextAppearanceRes` (String) -- ID of text appearance from android styles used for the top bar subtitle, e.g.,: TextAppearance_AppCompat_Subtitle
-
-- `subtitleCentered` (Bool) -- whether the top bar subtitle should be centered horizontally
-
-- `titleCentered` (Bool) -- whether the top bar title should be centered horizontally
-
-- `inputTextAppearance` (String) -- ID of text appearance from android styles used for a chat input text
-
-- `networkConnectionErrorTextAppearanceRes` (String) -- ID of text appearance from android styles used for a no connection alert
-
-- `networkConnectionErrorText` (String) -- text of a no connection alert
-
-- `navigationIconUri` (String) -- URI to a file (can be obtained by [Image.resolveAssetSource](https://reactnative.dev/docs/image#resolveassetsource), top bar navigation icon
-
-- `statusBarColorLight` (Bool) -- whether icons in status bar should be light, dark otherwise
-
-- `titleTextAppearanceRes` (String) -- ID of text appearance from android styles used for the top bar title
-
-- `statusBarBackgroundColor` (String) -- in hex format, color of the status bar
+- Status bar:
+  - `statusBarColorLight` (Bool) -- whether icons in status bar should be light, dark otherwise
+  - `statusBarBackgroundColor` (String) -- in hex format, color of the status bar
+- Top bar:
+  - `navigationIconUri` (String) -- URI to a file (can be obtained by [Image.resolveAssetSource](https://reactnative.dev/docs/image#resolveassetsource), top bar navigation icon
+  - `navigationIconTint` (String) -- in hex format, color of a navigation icon
+  - `subtitleText;` (String) -- text of the top bar subtitle
+  - `subtitleTextColor` (String) -- in hex format, color of subtitle in the top bar
+  - `subtitleTextAppearanceRes` (String) -- ID of text appearance from android styles used for the top bar subtitle, e.g.,: TextAppearance_AppCompat_Subtitle
+  - `subtitleCentered` (Bool) -- whether the top bar subtitle should be centered horizontally
+  - `titleTextAppearanceRes` (String) -- ID of text appearance from android styles used for the top bar title
+  - `titleCentered` (Bool) -- whether the top bar title should be centered horizontally
+  - `menuItemsIconTint` (String) -- in hex format, color of top bar menu items icon
+  - `menuItemSaveAttachmentIcon` (String) -- URI to file (can be obtained by [Image.resolveAssetSource](https://reactnative.dev/docs/image#resolveassetsource), top bar save menu item icon in attachment preview screen
+- Chat:
+  - `progressBarColor` (String) -- in hex format, color of a loading indicator
+  - `networkConnectionErrorText` (String) -- text of a no connection alert
+  - `networkConnectionErrorTextAppearanceRes` (String) -- ID of text appearance from android styles used for a no connection alert
+- Input:
+  - `inputSeparatorLineColor` (String) -- in hex format, color of a separator between the chat and the chat input
+  - `inputHintText` (String) -- text of a chat input placeholder
+  - `inputTextColor` (String) -- in hex format, color of text in input field
+  - `inputTextAppearance` (String) -- ID of text appearance from android styles used for a chat input text
+  - `inputAttachmentIconTint` (String) -- in hex format, color of the add attachment icon in the input view
+  - `inputAttachmentBackgroundColor` (String) -- in hex format, background color of the attachment icon in the input view
+  - `inputAttachmentBackgroundDrawable` (String) -- URI to file (can be obtained by [Image.resolveAssetSource](https://reactnative.dev/docs/image#resolveassetsource), icon which is used as background for attachment button in chat input
+  - `inputSendIconTint` (String) -- in hex format, color of the send icon in the input view
+  - `inputSendBackgroundColor` (String) -- in hex format, background color of the send icon in the input view
+  - `inputSendBackgroundDrawable` (String) -- URI to file (can be obtained by [Image.resolveAssetSource](https://reactnative.dev/docs/image#resolveassetsource), icon which is used as background for send button in chat input
 
 Note: Same style can be achieved in a xml format of android styles. Define your own [theme](https://github.com/infobip/mobile-messaging-sdk-android/wiki/In%E2%80%90app-chat#theme).
+
+## Livechat widget theme
+
+Livechat widget themes are defined on the [Live chat widget setup page](https://portal.infobip.com/apps/livechat/widgets) on Infobip Portal. You can define multiple custom themes and customize various widget attributes, read [Livechat documentation](https://www.infobip.com/docs/live-chat/widget-customization) to get information about all possible widget customization options.
+
+To set Livechat theme in In-app chat you must:
+1. Define the name and values of your theme(s) in a JSON format, under widget section _Theme_ -> _Advanced Customization_, in Infobip Portal.
+2. Once you know the names of your themes, you can use them in configuration passed into `MobileMessaging.setupChatSettings()` function.
 
 # Handle notification taps
 Mobile Messaging Plugin has `notificationTapped` event, which will be sent when user opens the app by tapping on the notification alert. Note that chat messages may be recognised by `chat` attribute:
