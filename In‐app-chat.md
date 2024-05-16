@@ -178,7 +178,6 @@ In-app chat library supports all [core SDK library events](https://github.com/in
 | `inAppChat.viewStateChanged` | In-app chat view name: `LOADING`, `THREAD_LIST`, `LOADING_THREAD`, `THREAD`, `CLOSED_THREAD`, `SINGLE_MODE_THREAD`, `UNKNOWN` | Triggered when when view in InAppChat is changed. |
 | `inAppChat.configurationSynced` |  | Triggered when chat configuration is synchronized. (Note: Android only) |
 | `inAppChat.livechatRegistrationIdUpdated` | Livechat registration id | Triggered when livechat registration id is updated. (Note: Android only) |
-| `chatAvailabilityUpdated` | Boolean telling if chat is available | Triggered when chat availability is updated.|
 
 Library events can be subscribed on using the following code snippet:
 
