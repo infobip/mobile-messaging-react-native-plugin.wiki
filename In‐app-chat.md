@@ -87,6 +87,7 @@ We offer an example on chat customization in the [example application](https://g
   - `noConnectionAlertTextColor` (String) -- in hex format, text color at no internet connection alert
   - `noConnectionAlertBackgroundColor` (String) -- in hex format, background color in no internet connection alert
 - Input:
+  - `inputTextColor` (String) -- in hex format, color of text in input field
   - `chatInputSeparatorVisible` (Bool) -- controls visibility of separator line between chat and chat input
   - `attachmentButtonIconUri` (String) -- URI to file (can be obtained by [Image.resolveAssetSource](https://reactnative.dev/docs/image#resolveassetsource), icon which represent add attachment button in chat input
   - `sendButtonIconUri` (String) -- URI to file (can be obtained by [Image.resolveAssetSource](https://reactnative.dev/docs/image#resolveassetsource), icon which represent send button in chat input
@@ -136,7 +137,6 @@ We offer an example on chat customization in the [example application](https://g
 - Input:
   - `inputSeparatorLineColor` (String) -- in hex format, color of a separator between the chat and the chat input
   - `inputHintText` (String) -- text of a chat input placeholder
-  - `inputTextColor` (String) -- in hex format, color of text in input field
   - `inputTextAppearance` (String) -- ID of text appearance from android styles used for a chat input text
   - `inputAttachmentIconTint` (String) -- in hex format, color of the add attachment icon in the input view
   - `inputAttachmentBackgroundColor` (String) -- in hex format, background color of the attachment icon in the input view
