@@ -70,7 +70,6 @@ Once your app has received the push registration, [personalize your customer](ht
 
 There is also option to [depersonalize](https://github.com/infobip/mobile-messaging-react-native-plugin/wiki/Users-and-installations#depersonalization), that reverts the customer to its original, anonymous state, emptying the chat history. This is a common/suggested practice in log-out flows.
 
-
 # Customize In-app chat view
 You can define your own custom appearance for chat view. You can do so by passing your style attributes to `MobileMessaging.setupChatSettings()`. If it's not defined, these settings will be setup from web widget configuration from Infobip Portal.
 We offer an example on chat customization in the [example application](https://github.com/infobip/mobile-messaging-react-native-plugin/wiki/How-to-start-Example-app).
@@ -207,6 +206,7 @@ function chatScreen() {
   return <ChatView style={{flex: 1}} sendButtonColor={'#FF0000'}/>;
 }
 ```
+
 # Sending attachments
 Starting from [2.1.0 plugin version] we've added sending attachments support, more info in [iOS SDK docs](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/In%E2%80%90app-chat#sending-attachments), [Android SDK docs](https://github.com/infobip/mobile-messaging-sdk-android/wiki/In%E2%80%90app-chat#sending-attachments)
 
@@ -245,15 +245,25 @@ mobileMessaging.setLanguage("es");
 ```
 
 # Sending Contextual Data
-It is possible to send contextual data / metadata to Infobip’s Conversations via mobile messaging SDK's chat. Data can be sent anytime, several times, with only one restriction: the chat must be 
-already loaded and presented, and the communication should have started (meaning, there are messages visible and not the initial “Start the chat” button). Sent data will be automatically linked to 
-the conversationId and accountId internally.
+It is possible to send contextual data / metadata to Infobip’s Conversations via the Mobile Messaging SDK. Data can be sent several times but only last sent data are stored in conversation. Every sent data will overwrite the previously sent contextual data.
 
-There are four parameters:
-1. The mandatory data, sent as string, in the format of Javascript objects and values (for guidance, it must be accepted by JSON.stringify())
-2. Optionally, an "all multithread strategy" that can be left empty, and will use `false` (ACTIVE) as default. Possible values are: metadata sent to "ACTIVE" conversation for the widget (with `false`), or to "ALL" non closed conversations for the widget (with `true`).
-3. Optional callback in case of successful send
-4. Optional callback in case of failure
+There are two possible scenarios:
+
+1. Contextual data is sent **before chat is present and loaded**. Mobile Messaging SDK stores the data and automatically sends it once the chat is loaded.
+2. Contextual data is sent when **chat is present and loaded**. In a single thread, the data will be sent to an open conversation. In [multi-thread](#multiple-chat-threads), LiveChat widget tracks a list of open conversations, and based on the strategy, it will either send it to a currently `ACTIVE` conversation or `ALL` conversations.
+
+### Multi-thread strategy
+In-app chat supports having [multiple conversations](#multiple-chat-threads) between an agent and a customer. Considering this, Mobile Messaging SDK needs to know to which conversations send contextual data:
+- `ACTIVE` - sends metadata to a currently active conversation
+- `ALL` - sends metadata to all conversations between an agent and a customer (This field has no impact in case of a single-thread LiveChat widget.)
+
+Mobile Messaging SDK function to send contextual data has four parameters:
+1. The mandatory data, sent as string, in a format of JavaScript objects and values (for guidance, it must be accepted by JSON.stringify())
+2. A multithread strategy, possible values are:
+   - `true` = metadata sent to `ALL` non-closed conversations for a widget
+   - `false` = metadata sent to `ACTIVE` only conversation for a widget
+3. Callback in case of successful send
+4. Callback in case of failure
 
 Usage:
 ```js
