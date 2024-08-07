@@ -1,3 +1,4 @@
+* [Migration from `11.0.x` to `12.0.0`](#migration-from-110x-to-120x)
 * [Migration from `10.0.x` to `11.0.0`](#migration-from-100x-to-110x)
 * [Migration from `9.4.x` to `10.0.0`](#migration-from-94x-to-100x)
 * [Migration from `9.3.x` to `9.4.x`](#migration-from-93x-to-94x)
@@ -10,6 +11,10 @@
 * [Migration from `5.x` to `6.x`](#migration-from-5x-to-6x)
 * [Migration from `4.x` to `5.x`](#migration-from-4x-to-5x)
 * [Migration from `3.x` to `4.x`](#migration-from-3x-to-4x)
+
+## Migration from `11.0.x` to `12.0.x`
+
+Since this version we've added support for [Inbox](https://github.com/infobip/mobile-messaging-react-native-plugin/wiki/Inbox).
 
 ## Migration from `10.0.x` to `11.0.x`
 
