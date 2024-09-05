@@ -6,6 +6,7 @@
 - [Customer's Chat History](#customers-chat-history)
 - [Customize In-app chat view](#customize-in-app-chat-view)
 - [Handle notification taps](#handle-notification-taps)
+- [Customize notifications title and body](#customize-notifications)
 - [In-app chat events](#in-app-chat-events)
 - [In-app chat view usage as React component](#in-app-chat-view-usage-as-react-component)
 - [Sending attachments](#sending-attachments)
@@ -163,6 +164,19 @@ mobileMessaging.register('notificationTapped', (eventData) => {
         console.log('Chat message tapped', eventData);
       }
 });
+```
+
+# Customize notifications
+
+Set title and message body in in-app chat notifications and override default values.
+Default value for title is `Chat message`.
+Default value for body is original message content from push notification.
+To use default values again you have to set `setChatPushTitle(null)` and `setChatPushBody(null)`.
+Supported only by Android platform.
+
+```javascript
+mobileMessaging.setChatPushBody('Custom Chat Body');
+mobileMessaging.setChatPushTitle('Custom Chat Title');
 ```
 
 ## In-app chat events
