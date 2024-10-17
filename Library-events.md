@@ -19,7 +19,6 @@ where `<event name>` is the name of event listed in the table.
 | `notificationTapped` | message object | Occurs when notification is tapped. |
 | `tokenReceived` | Cloud token | Occurs when an APNs device token is received. Contains device token - a hex-encoded string received from APNS. Returns device token as hex-encoded string.|
 | `registrationUpdated` | Infobip internal ID | Occurs when the registration is updated on backend server. Returns internalId - string for the registered user.|
-| `geofenceEntered` | geo object | Occurs when device enters a geofence area. |
 | `actionTapped` | message, actionId, text | Occurs when user taps on action inside notification or enters text as part of the notification response. |
 | `installationUpdated` | installation | Occurs when save request to the server is successfully sent. |
 | `userUpdated` | user | Occurs when save request to the server is successfully sent. |
@@ -43,7 +42,6 @@ message: {
     contentUrl: <media content url if media provided>,
     seen: <true/false, was message seen or not>,
     seenDate: <absolute timestamp in milliseconds that indicates when the message was seen>,
-    geo: <true/false, indicates was message triggered by geo event or not>,
     chat: <true/false, indicates is it in-app chat message or not>,
     browserUrl: <string, url to open in browser>,
     deeplink: <string, deeplink url>,
@@ -53,19 +51,5 @@ message: {
 }
 ```
 
-Supported `geo` object fields are described below:
-```
-geo: 
-    area: {
-        id: <area id>,
-        center: 
-            lat: <area latitude>,
-            lon: <area longitude>
-        },
-        radius: <area radius>,
-        title: <area title>
-    }
-}
-```
 
 In this wiki you can also find support for [users and installations](Users-and-installations) objects.

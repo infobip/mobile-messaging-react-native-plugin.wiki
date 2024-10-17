@@ -1,3 +1,4 @@
+* [Migration from `12.2.x` to `12.3.x`](#migration-from-122x-to-123x)
 * [Migration from `11.0.x` to `12.0.0`](#migration-from-110x-to-120x)
 * [Migration from `10.0.x` to `11.0.0`](#migration-from-100x-to-110x)
 * [Migration from `9.4.x` to `10.0.0`](#migration-from-94x-to-100x)
@@ -11,6 +12,14 @@
 * [Migration from `5.x` to `6.x`](#migration-from-5x-to-6x)
 * [Migration from `4.x` to `5.x`](#migration-from-4x-to-5x)
 * [Migration from `3.x` to `4.x`](#migration-from-3x-to-4x)
+
+## Migration from `12.2.x` to `12.3.x`
+
+As of this version Geofencing feature has been removed.
+
+If you used this feature you might have geo messages table remain in the device's database. To remove it consult [Android SDK documentation](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Migration-guide#deprecated-geofencing-feature).
+
+Scheduled jobs for Geofencing are no longer supported, more info in [Android SDK documentation](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Migration-guide#deprecated-geofencing-feature).
 
 ## Migration from `11.0.x` to `12.0.x`
 

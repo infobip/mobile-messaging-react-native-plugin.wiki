@@ -14,7 +14,6 @@
   - [In-app notifications](In-app-notifications)
 * [Inbox](Inbox)
   - [Inbox authorization](Inbox-authorization)
-* [Geofencing](Geofencing)
 * [Privacy settings](Privacy-settings)
 * [In‐app chat](In‐app-chat)
 * [WebRTC Calls and UI](webrtc-calls-and-ui)

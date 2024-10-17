@@ -37,7 +37,7 @@ mobileMessaging.saveUser(
 | NO_REGISTRATION                  | Registration does not exist                                       | In most cases the error means that the current push registration was expired and is no longer valid. We detect when the FCM token becomes invalid and we expire the push registration accordingly                                                                                                                                                                                                     |
 | PERSON_DELETED                   | Person for provided registration was deleted                      | This error occurs when an installation is personalized with a person profile, and that particular person profile is deleted either via an API ([single](https://www.infobip.com/docs/api/customer-engagement/people/delete-a-person) or [batch](https://www.infobip.com/docs/api/customer-engagement/people/batch-people-delete)), or through the `People -> Persons` section in your Infobip account |
 
-### Other APIs (seen, messages sync, message sending, geo event reporting)
+### Other APIs (seen, messages sync, message sending)
 
 | Error code                 | Error message                  | Explanations                                                                                                                                                                            |
 |----------------------------|--------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
