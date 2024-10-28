@@ -8,7 +8,7 @@ As the first step, you will need to have an [Mobile Messaging application profil
 ### Android
 1. Prepare your [Firebase Cloud Messaging](https://github.com/infobip/mobile-messaging-sdk-android/wiki/Firebase-Cloud-Messaging) to get `google-services.json` file and Server API Key.
 2. Prepare your Infobip account to get your `application code`:
-    1. [Create new application](https://www.infobip.com/docs/mobile-app-messaging/create-mobile-application-profile) on Infobip portal.
+    1. [Create new application](https://www.infobip.com/docs/mobile-app-messaging/getting-started#create-and-enable-a-mobile-application-profile) on Infobip portal.
     2. Navigate to your Application where you will get the `application code`.
     3. Mark the "Available on Android" checkbox.
     4. Insert previously obtained FCM Server Key (Server API Key).
@@ -18,7 +18,7 @@ As the first step, you will need to have an [Mobile Messaging application profil
 ### iOS
 1. Prepare your App ID, provisioning profiles and APNs certificate ([APNs Certificate Guide](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/APNs-Certificate-guide)).
 2. Prepare your Infobip account to get your `application code`:
-    1. [Create new application](https://www.infobip.com/docs/mobile-app-messaging/create-mobile-application-profile) on Infobip Push portal.
+    1. [Create new application](https://www.infobip.com/docs/mobile-app-messaging/getting-started#create-and-enable-a-mobile-application-profile) on Infobip Push portal.
     2. Navigate to your Application where you will get the `application code`.
     3. Mark the "Available on iOS" checkbox.
     4. Click on "UPLOAD" under "APNS Certificates" and locate the .p12 certificate you exported from your Keychain earlier.
