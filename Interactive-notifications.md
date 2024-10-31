@@ -5,8 +5,8 @@ Tapping the action should trigger `actionTapped` event where you can act upon th
 ### Predefined categories
 
 Mobile Messaging SDK provides only one predefined interaction category for now, but this list will be extended in future.
- 
-Displaying of Interactive Notifications with predefined categories can be tested without any additional implementation on application side through Push API.
+
+Interactive notifications can be tested through our [Single PUSH message](https://www.infobip.com/docs/api/channels/mobile-app-messagings) and [Multiple PUSH messages](https://www.infobip.com/docs/api/channels/mobile-app-messaging/send-multiple-push-notifications) APIs by using `category` parameter.
 
 > A = action
 

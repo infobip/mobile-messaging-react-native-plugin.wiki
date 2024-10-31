@@ -33,7 +33,7 @@ From version 11.0.0 onwards, library events no longer contain `eventName` in the
 
 ## Migration from `9.4.x` to `10.0.x`
 
-Since this version we've added support for [Full-featured In-App notifications](https://github.com/infobip/mobile-messaging-react-native-plugin/wiki/In%E2%80%90app-notifications#full-featured-in-app-notifications).
+Since this version we've added support for [In-App messages](In-app-messages).
 
 ## Migration from `9.3.x` to `9.4.x`
 
