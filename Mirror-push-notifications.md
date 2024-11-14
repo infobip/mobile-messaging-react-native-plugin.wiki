@@ -50,10 +50,15 @@ For [interactive notifications](Interactive-notifications), actions defined for 
 #### Customize button text color
 
 ##### Android
-Button text color on Mirror push dialog is managed by global style attribute `colorAccent`, such as:
+Button text color on Mirror push dialog can be defined in a style named `InAppDialog`, such as:
 ```xml
-<style name="AppTheme" parent="Theme.AppCompat.Light.DarkActionBar">
-    <item name="colorAccent">@color/colorAccent</item>
+<style name="InAppDialog" parent="Theme.AppCompat.Light.Dialog.Alert">
+    <item name="buttonBarNegativeButtonStyle">@style/DialogButtonStyle</item>
+    <item name="buttonBarPositiveButtonStyle">@style/DialogButtonStyle</item>
+</style>
+
+<style name="DialogButtonStyle" parent="Widget.AppCompat.Button.ButtonBar.AlertDialog">
+    <item name="android:textColor">@android:color/black</item>
 </style>
 ```
 
