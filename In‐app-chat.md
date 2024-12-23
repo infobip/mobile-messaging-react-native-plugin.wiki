@@ -245,26 +245,30 @@ There are two possible scenarios:
 2. Contextual data is sent when **chat is present and loaded**. In a single thread, the data will be sent to an open conversation. In [multi-thread](#multiple-chat-threads), LiveChat widget tracks a list of open conversations, and based on the strategy, it will either send it to a currently `ACTIVE` conversation or `ALL` conversations.
 
 ### Multi-thread strategy
-In-app chat supports having [multiple conversations](#multiple-chat-threads) between an agent and a customer. Considering this, Mobile Messaging SDK needs to know to which conversations send contextual data:
-- `ACTIVE` - sends metadata to a currently active conversation
-- `ALL` - sends metadata to all conversations between an agent and a customer (This field has no impact in case of a single-thread LiveChat widget.)
+In-app chat supports having  [multiple conversations](#multiple-chat-threads)  between an agent and a customer. Considering this, Mobile Messaging SDK needs to know to which conversations send contextual data:
+- `ACTIVE`  - sends metadata to a currently active conversation
+- `ALL`  - sends metadata to all conversations between an agent and a customer (This field has no impact in case of a single-thread LiveChat widget.)
+- `ALL_PLUS_NEW` -  sends metadata to all non-closed conversations for the widget and to any newly created conversations within the current session. If you send an event of a different type in the same session after using  `ALL_PLUS_NEW`, it will override the previous metadata settings, and newly created chats will no longer receive metadata from the earlier usage of  `ALL_PLUS_NEW`.
+    
 
 Mobile Messaging SDK function to send contextual data has four parameters:
 1. The mandatory data, sent as string, in a format of JavaScript objects and values (for guidance, it must be accepted by JSON.stringify())
 2. A multithread strategy, possible values are:
-   - `true` = metadata sent to `ALL` non-closed conversations for a widget
-   - `false` = metadata sent to `ACTIVE` only conversation for a widget
+   - `ALL` = metadata sent to `ALL` non-closed conversations for a widget
+   - `ACTIVE` = metadata sent to `ACTIVE` only conversation for a widget. Callback in case of successful send
+   - `ALL_PLUS_NEW` = metadata sent to all non-closed and new conversations
 3. Callback in case of successful send
 4. Callback in case of failure
 
 Usage:
 ```js
+
 mobilemessaging.sendContextualData(
-  "{ exampleKey: 'InAppChat Metadata Value Example' }", 
-  false,
+  "{ exampleKey: 'InAppChat Metadata Value Example' }",
+  "ALL_PLUS_NEW",
   () => console.log('Success'),
   (error) => console.log(error)
-); 
+);
 ```
 
 # Multiple chat threads
