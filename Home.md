@@ -42,3 +42,4 @@ Mobile Messaging SDK is designed and developed to easily enable push notificatio
 * [How to build application for Huawei with mobile messaging plugin](How-to-build-application-for-Huawei-with-mobile-messaging-plugin)
 * [Android 13 notification permission handling](Android-13-Notification-Permission-Handling)
 * [How can I add privacy manifest file for iOS application](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/How-can-I-add-privacy-manifest-file)
+* [How to integrate plugin while using Expo tools](Integration-while-using-Expo-tools.md)
