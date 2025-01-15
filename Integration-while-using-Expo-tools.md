@@ -82,7 +82,7 @@ NS_ASSUME_NONNULL_END
 }
  
 - (void)application:(UIApplication *)application didReceiveRemoteNotification:(NSDictionary *)userInfo fetchCompletionHandler:(void (^)(UIBackgroundFetchResult))completionHandler {
-  if ([MobileMessagingCustomWrapper isCorrectPayload:userInfo]) {
+  if ([MobileMessagingCustomWrapper isMessagePayloadCorrect:userInfo]) {
     [MobileMessagingCustomWrapper didReceiveRemoteNotification:userInfo fetchCompletionHandler:completionHandler];
   } else {
     completionHandler(UIBackgroundFetchResultNoData);
