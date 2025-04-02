@@ -1,3 +1,4 @@
+* [Migration from `13.1.x` to `13.2.x`](#migration-from-131x-to-13xx)
 * [Migration from `12.x.x` to `13.0.x`](#migration-from-12xx-to-130x)
 * [Migration from `12.2.x` to `12.3.x`](#migration-from-122x-to-123x)
 * [Migration from `11.0.x` to `12.0.0`](#migration-from-110x-to-120x)
@@ -13,6 +14,9 @@
 * [Migration from `5.x` to `6.x`](#migration-from-5x-to-6x)
 * [Migration from `4.x` to `5.x`](#migration-from-4x-to-5x)
 * [Migration from `3.x` to `4.x`](#migration-from-3x-to-4x)
+
+## Migration from `13.1.x` to `13.2.x`
+Since React Native plugin version 13.2.0, minimum deployment target for iOS is changed to 13.0.
 
 ## Migration from `12.x.x` to `13.0.x`
 
