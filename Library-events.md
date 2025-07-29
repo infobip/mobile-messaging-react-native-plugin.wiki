@@ -51,5 +51,4 @@ message: {
 }
 ```
 
-
 In this wiki you can also find support for [users and installations](Users-and-installations) objects.

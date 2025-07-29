@@ -1,4 +1,5 @@
-* [Migration from `13.1.x` to `13.2.x`](#migration-from-131x-to-13xx)
+* [Migration from `13.2.x` to `13.7.x`](#migration-from-132x-to-137x)
+* [Migration from `13.1.x` to `13.2.x`](#migration-from-131x-to-132x)
 * [Migration from `12.x.x` to `13.0.x`](#migration-from-12xx-to-130x)
 * [Migration from `12.2.x` to `12.3.x`](#migration-from-122x-to-123x)
 * [Migration from `11.0.x` to `12.0.0`](#migration-from-110x-to-120x)
@@ -15,12 +16,15 @@
 * [Migration from `4.x` to `5.x`](#migration-from-4x-to-5x)
 * [Migration from `3.x` to `4.x`](#migration-from-3x-to-4x)
 
+## Migration from `13.2.x` to `13.7.x`
+From this version onwards, we've updated the way cold-start events are being handled.
+
 ## Migration from `13.1.x` to `13.2.x`
-Since React Native plugin version 13.2.0, minimum deployment target for iOS is changed to 13.0.
+From the React Native plugin version 13.2.0 onwards, minimum deployment target for iOS has changed to 13.0.
 
 ## Migration from `12.x.x` to `13.0.x`
 
-Since this version we've added support for [ReactNative 0.75.4](https://github.com/facebook/react-native/releases/tag/v0.75.4).
+From this version onwards, we've added support for [ReactNative 0.75.4](https://github.com/facebook/react-native/releases/tag/v0.75.4).
 This is a major version update, so you may need to update your project to be compatible with the new version of ReactNative.
 For the update of your project, you might find useful [React Native Upgrade Helper](https://react-native-community.github.io/upgrade-helper/) as we updated from previous 0.70 to 0.75, and it is considered bigger version update.
 
