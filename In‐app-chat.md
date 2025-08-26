@@ -4,7 +4,7 @@
 - [Example application](https://github.com/infobip/mobile-messaging-react-native-plugin/wiki/How-to-start-Example-app)
 - [Display In-app chat view](#display-in-app-chat-view)
 - [Customer's Chat History](#customers-chat-history)
-- [Customize In-app chat view](#customize-in-app-chat-view)
+- [Customize In-app chat view](#customize-in-app-chat)
 - [Handle notification taps](#handle-notification-taps)
 - [Customize notifications title and body](#customize-notifications)
 - [In-app chat events](#in-app-chat-events)
@@ -82,8 +82,8 @@ We offer an example on chat customization in the [example application](https://g
 - Toolbar
   - `chatToolbar` (Object) --  a [Toolbar Json fields](##toolbar-json-fields), used in chat screen
   - `attachmentPreviewToolbar` (Object) --  a [Toolbar Json fields](##toolbar-json-fields), used in attachment preview screen
-  - `attachmentPreviewSaveMenuItemIcon` (String) -- save icon resource (path to file) in attachment preview screen
-  - `attachmentPreviewMenuItemsIconTint` (String) -- in hex format, icons tint in attachment preview screen
+  - `attachmentPreviewToolbarSaveMenuItemIcon` (String) -- save icon resource (path to file) in attachment preview screen
+  - `attachmentPreviewToolbarMenuItemsIconTint` (String) -- in hex format, icons tint in attachment preview screen
 - Network error
   - `networkErrorText` (String) -- text of network error alert
   - `networkErrorTextColor` (String) -- in hex format, text color of network error alert
