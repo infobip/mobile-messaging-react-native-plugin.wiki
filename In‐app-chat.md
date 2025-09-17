@@ -2,6 +2,7 @@
 
 - [Intro](#intro)
 - [Example application](https://github.com/infobip/mobile-messaging-react-native-plugin/wiki/How-to-start-Example-app)
+- [Display In-app chat screen](#display-in-app-chat-screen)
 - [Display In-app chat view](#display-in-app-chat-view)
 - [Customer's Chat History](#customers-chat-history)
 - [Customize In-app chat view](#customize-in-app-chat)
@@ -17,6 +18,7 @@
 - [Sending Contextual Data](#sending-contextual-data)
 - [Multiple chat threads](#multiple-chat-threads)
 - [Chat and push notifications](#chat-and-push-notifications)
+- [Handle chat errors](#handle-chat-errors)
 - [Authenticated chat](#authenticated-chat)
 - [Troubleshooting](#troubleshooting)
 
@@ -39,8 +41,9 @@ mobileMessaging.init({
 });
 ```
 
-# Display In-app chat view
-By default In-app chat screen will be displayed with toolbar and back button at the left corner for closing the screen.
+# Display In-app chat screen
+In-app chat provides a built-in chat screen which you can quickly embed into your own application. It contains a **navigation toolbar**, a **messages list** and the **message text and attachment input**. For a more flexible and customizable approach to show chat, such as hiding the toolbar, check the next section [Display In-app chat view](#display-in-app-chat-view). Together with chat [customization options](#customize-in-app-chat) you can integrate In-app chat to perfectly fit all your design needs. If instead you prefer to use our provided components, initialize In-app chat screen with just one line of code:
+
 ```javascript
 MobileMessaging.showChat()
 ```
@@ -51,6 +54,9 @@ MobileMessaging.showChat()
 </tr>
 <caption align="bottom"><b>Examples of android and iOS in-app-chat</b></caption>
 </table>
+
+It will immediately open the chat screen on top of the current screen. It is a quick and simple to integrate full screen end-to-end chat solution.
+
 You can configure presenting options for iOS, so that In-app chat screen will be displayed with toolbar and x button for iOS.
 
 ```javascript
@@ -59,6 +65,47 @@ MobileMessaging.showChat({
          shouldBePresentedModally: true
     }
 });
+```
+
+# Display In-app chat view
+You can use `ChatView` from Mobile Messaging plugin like any other React component in your app. Using this approach, you have more flexibility for how In-app chat presented and displayed. In this approach top bar isn't managed by Mobile Messaging plugin, so you need to setup it by yourself. `sendButtonColor` property can be customized (not supported for Android).
+
+Use the chat component reference `chatViewRef` to use chat [public functions](#chatview-react-component-public-functions).
+
+```javascript
+import {
+  ChatView,
+  mobileMessaging,
+} from 'infobip-mobile-messaging-react-native-plugin';
+
+function chatScreen() {
+  const chatViewRef = useRef(null);
+  
+  chatViewRef.current?.setChatExceptionHandler((exception) => {
+    console.log("ChatView exception occurred:", exception);
+  });
+  
+  return <ChatView ref={chatViewRef} style={{flex: 1}} sendButtonColor={'#FF0000'}/>;
+}
+```
+
+## `ChatView` React component public functions
+
+```javascript
+/**
+ * Navigates to THREAD_LIST view in multithread widget.
+ * @name showThreadsList
+ */
+showThreadsList: ()
+
+/**
+ * Sets the chat exception handler in case you want to intercept and
+ * display the errors coming from the chat on your own (instead of relying on the prebuild error banners).
+ * 
+ * @param exceptionHandler A function that receives an ChatException when it happens. Passing `null` will remove the previously set handler.
+ * @param onError Optional error handler for catching exceptions thrown when listening for exceptions.
+ */
+setExceptionHandler(exceptionHandler, onError)
 ```
 
 # Customer's Chat History
@@ -182,21 +229,6 @@ mobileMessaging.subscribe(
         console.log('Event received', eventData);
     }
 );
-```
-
-# In-app chat view usage as React component
-You can use `ChatView` from Mobile Messaging plugin like any other React component in your app. Using this approach, you have more flexibility for how In-app chat presented and displayed.
-In this approach top bar isn't managed by Mobile Messaging plugin, so you need to setup it by yourself. 
-`sendButtonColor` property can be customized (not supported for Android).
-```javascript
-import {
-  ChatView,
-  mobileMessaging,
-} from 'infobip-mobile-messaging-react-native-plugin';
-
-function chatScreen() {
-  return <ChatView style={{flex: 1}} sendButtonColor={'#FF0000'}/>;
-}
 ```
 
 # Sending attachments
@@ -365,6 +397,23 @@ mobileMessaging.stopConnection();
 // Push notifications for new message events will start coming to the device
 // When you detect that a chat is visible again to a user, you can reload the chat and stop push notifications by invoking: 
 mobileMessaging.restartConnection();
+```
+
+# Handle chat errors
+
+You can handle chat-related errors by setting exception handler before [showing the chat screen](#display-in-app-chat-view).
+
+**Typical use cases:**
+- **User Notifications:** Show friendly error messages if chat fails to load or send.
+- **Error Logging:** Report errors to remote logging services for monitoring.
+- **Fallback Actions:** Redirect users to alternative support channels if chat is unavailable.
+
+```javascript
+mobileMessaging.setChatExceptionHandler(
+  (exception: ChatException) => console.log('Chat exception received: ' + JSON.stringify(exception)),
+  (error: Error) => console.log('Chat exception handler error: ' + error)
+);
+mobileMessaging.showChat();
 ```
 
 # Troubleshooting
