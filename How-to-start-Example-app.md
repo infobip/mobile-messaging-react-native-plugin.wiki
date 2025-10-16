@@ -65,33 +65,3 @@ In order to test the In-app chat with calls in example application follow instru
 
 Our calls UI has different list of options: ability to capture video through both, front and back camera, option to mute and use the speaker, ability to capture and share the screen of your mobile device, option to minimise the call UI in a picture-in-picture mode, and more. We invite you to 
 play with it and discover everything Livechat calls have to offer.
-
-## BasicExample
-
-The [basic example](https://github.com/infobip/mobile-messaging-react-native-plugin/tree/master/BasicExample) app is created to test basic push notifications' functionality and [Library events](https://github.com/infobip/mobile-messaging-react-native-plugin/wiki/Library-events).
-
-Use the following code to subscribe to the desired event, in this case, `notificationTapped`:
- ```js
-  useEffect(() => {
-    let subscription = mobileMessaging.subscribe(
-      'notificationTapped',
-      eventData => handleMobileMessagingEvent(eventData),
-    );
-    subscriptions.push(subscription);
-  }, [subscriptions]);
-
-  // this is required to unsubscribe from events
-  useEffect(() => {
-    return () => {
-      subscriptions.forEach(subscription => {
-        mobileMessaging.unsubscribe(subscription);
-      });
-    };
-  }, [subscriptions]);
-
-  // open a web page on notificationTapped event
-  let handleMobileMessagingEvent = (value: any) => {
-    Linking.openURL('https://www.infobip.com');
-  };
-
-```

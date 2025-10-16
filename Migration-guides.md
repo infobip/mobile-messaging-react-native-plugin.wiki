@@ -1,3 +1,4 @@
+* [Migration from `13.x.x` to `14.0.0`](#migration-from-13xx-to-1400)
 * [Migration from `13.x.x` to `13.11.x`](#migration-from-13xx-to-1311x)
 * [Migration from `13.2.x` to `13.7.x`](#migration-from-132x-to-137x)
 * [Migration from `13.1.x` to `13.2.x`](#migration-from-131x-to-132x)
@@ -16,6 +17,9 @@
 * [Migration from `5.x` to `6.x`](#migration-from-5x-to-6x)
 * [Migration from `4.x` to `5.x`](#migration-from-4x-to-5x)
 * [Migration from `3.x` to `4.x`](#migration-from-3x-to-4x)
+
+## Migration from `13.x.x` to `14.0.0`
+From this version onwards, we've started support of React Native with new architecture. On this page you can learn how to [Switch beetween the React Native architectures](https://github.com/infobip/mobile-messaging-react-native-plugin/wiki/Switching-Between-React-Native-Architectures).
 
 ## Migration from `13.x.x` to `13.11.x`
 From this version onwards, we've started support of React Native 0.79 without new architecture. 
