@@ -21,7 +21,7 @@
 
 Mobile Messaging SDK employs specific terms in order to address different type of information that you can synchronize towards Infobip Platform. You will see `User` and `Installation` terms in the SDK similarly to what you can see at [People section](https://portal.infobip.com/people/people) at Infobip Portal.
 
-<center><img src="images/UserAndInstallation.png" alt="Seaching for user profile"></center>
+<center><img src="images/UserAndInstallation.png" alt="Searching for user profile"></center>
 
 * `Installation` is a specific installation of your application. Each application installation on a device receives unique installation ID - `pushRegistrationId`. `pushRegistrationId` is a permanent ID assigned to the app once it’s launched up until the moment it’s uninstalled from the device. In this documentation, the terms 'installation' and 'push registration' are used interchangeably and denote the same concept. You can see it as `Mobile App Messaging (Push Notifications)` destination under `Contact Information` tab of a user profile. A single user can have zero or more installations of different applications. You can change some specific settings of each installation of a user, add `Custom attributes` to it or do a remote `Logout` of a specific installation.
 * `User` represents a single person profile with `Standard attributes`, `Custom attributes` and `Tags` which you can set via the SDK.
@@ -45,7 +45,7 @@ mobileMessaging.fetchInstallation(
 Moreover all current user installations are available under user profile.
 
 ```javascript
-var user = ...;
+var user = mobileMessaging.getUser();
 
 var installations = user.installations;
 ```
@@ -74,7 +74,7 @@ mobileMessaging.getInstallation(installation => {
 
 On the Infobip account, a single user profile can have one or more mobile devices with the application installed. You might want to mark one of these devices as the primary device and send push messages only to this device (e.g. receive bank authorization codes only on one device). To achieve this and similar use-cases, you can utilize the APIs provided by the Mobile Messaging SDK.
 
-For this feature to work, the API request for sending the push notification must include a special parameter `targetOnlyPrimaryDevices` set to `true`. Parameters for sending a single push notification can be checked in the [Infobip API Docs](https://www.infobip.com/docs/api/channels/mobile-app-messaging/send-single-push-notification). With this parameter, push notifications will not be sent to any installations that are not marked as **primary**. This means that for this feature to work, **both** the mobile implementation and the API request parameter must be used in conjunction.
+For this feature to work, the API request for sending the push notification must include a special parameter `targetOnlyPrimaryDevices` set to `true`. Parameters for sending a single push notification can be checked in the [Infobip API Docs](https://www.infobip.com/docs/api/channels/mobile-app-messaging/send-push/send-push-notifications). With this parameter, push notifications will not be sent to any installations that are not marked as **primary**. This means that for this feature to work, **both** the mobile implementation and the API request parameter must be used in conjunction.
 
 By default, all installations are marked as non-primary. Note that the primary setting is being reset for installation after depersonalization. 
 
@@ -125,7 +125,7 @@ These custom attributes can be seen under push destination on portal:
 
 ## User
 
-You can provide additional user's data to the server, so that you will be able to send personalised targeted messages to exact user and have other nice features. Library supports a set of predefined attributes as well as custom ones.
+You can provide additional user's data to the server, so that you will be able to send personalized targeted messages to exact user and have other nice features. Library supports a set of predefined attributes as well as custom ones.
 
 You can always get current user data from server via the SDK API. The request produce an HTTP call, so make sure to handle failures if any.
 
@@ -277,15 +277,14 @@ mobileMessaging.personalize(
 
 ### Standard attributes
 
-You can set different standard attributes of a user, such as `First name`, `Last name`, `Birthday` etc.:
+You can set different standard attributes of a user, such as `First name`, `Last name`, `Birthday` etc. For editing any attributes of the existing user, perform `fetchUser` first to get server data. Setting values to null (and saving user afterwards) will remove them from the user.
 
 ```javascript
-var user = {
-    firstName: "John",
-    lastName: "Doe",
-    gender: "Male",
-    birthday: "1968-02-10",
-};
+var user = MobileMessaging.getUser();
+user.firstName = "John";
+user.lastName = "Doe";
+user.gender = "Male";
+user.birthday = "1968-02-10";
 
 mobileMessaging.saveUser(
     user,
@@ -297,8 +296,6 @@ mobileMessaging.saveUser(
 
 Please note that `saveUser()` may return a `USER_MERGE_INTERRUPTED` error if you have provided an already existing Phone number, Email, or External User Id that are already taken by another existing user profile. In other words, that particular phone/email/externalUserId is a unique identifier of an already existing user, different from the one that this installation is currently personalized with. You can find more details about this, and other possible errors at [Server errors](Server-errors). If you wish to personalize the app installation with another existing user, that is, merge current user with another one, please use our [Personalize API](https://www.infobip.com/docs/api/customer-engagement/people/personalize-push-instance) or [SDK method](#personalization-external-user-id-emails-and-phone-numbers).
 
-For editing any attributes of the existing user, perform `fetchUser` first to get server data. Setting values to null (and saving user afterwards) will remove them from the user.
-
 ### Custom attributes
 
 Apart from a list of standard attributes, each `User` can have a set of custom ones. These are commonly used to cover any use-cases for targeting and segmentation that are not covered by the platform out of the box. Custom attributes are key-value pairs. Keys are of `string` type, values can be of `string`, `number` (converted all to `Decimal number` type), `boolean`, `date`, `datetime` or `list of objects` data type. The SDK allows both getting and setting these custom attributes.
@@ -306,8 +303,8 @@ Apart from a list of standard attributes, each `User` can have a set of custom o
 Difference between `date` and `datetime` types is that usage of `date` doesn't sync time to the server (e.g. "2020-11-30"), but with `datetime` we provide timestamp as well, which can be visible on the web.
 
 ```javascript
-var user = {
-    customAttributes: {
+var user = MobileMessaging.getUser();
+user.customAttributes = {
         favoriteMeal: "pizza",
         bootSize: 9,
         installationDate: "2019-01-01",
@@ -324,7 +321,6 @@ var user = {
             price: 149.99,
             sale: false
         }]
-    }
 };
 
 mobileMessaging.saveUser(
@@ -353,9 +349,8 @@ Mobile implementation specifics:
 You can add or remove `Tags` from users based on their preferences or interests. Using `Tags` you can easily segment users which are interested in any specific topic and send messages only to such users.
 
 ```javascript
-var user = {
-    tags: ["Promotions", "Transactions"]
-};
+var user = MobileMessaging.getUser();
+user.tags.push("another tag");
 
 mobileMessaging.saveUser(
     user,

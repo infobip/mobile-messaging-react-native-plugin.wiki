@@ -9,7 +9,7 @@ It uses references to Example app, to configure it for your applicationCode use 
 First you will need to identify the schema for your deep link, usually it is reverse DNS notation:
 `com.infobip.mobilemessaging://deeplink/`. And also define screens that you want to open as part of deep link such as `testDeeplinkingScreen`, `testDeeplinkingScreen2`. And then it will be possible to send deep link over push message and to handle `notificationTapped` event.
 
-To send message with `deeplink` parameter you can use [Portal](https://portal.infobip.com/broadcast/) or [HTTP API](https://www.infobip.com/docs/api/channels/mobile-app-messaging/send-single-push-notification), ask your account manager in case of further questions. For our example deep link parameter will be following `com.infobip.mobilemessaging://deeplink/testDeeplinkingScreen/testDeeplinkingScreen2`
+To send message with `deeplink` parameter you can use [Portal](https://portal.infobip.com/broadcast/) or [HTTP API](https://www.infobip.com/docs/api/channels/mobile-app-messaging/send-push/send-push-notifications), ask your account manager in case of further questions. For our example deep link parameter will be following `com.infobip.mobilemessaging://deeplink/testDeeplinkingScreen/testDeeplinkingScreen2`
 
 # Example of the code implementation
 
