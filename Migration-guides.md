@@ -22,13 +22,13 @@
 From this version onwards, we've started support of React Native with new architecture. On this page you can learn how to [Switch beetween the React Native architectures](https://github.com/infobip/mobile-messaging-react-native-plugin/wiki/Switching-Between-React-Native-Architectures).
 
 ## Migration from `13.x.x` to `13.11.x`
-From this version onwards, we've started support of React Native 0.79 without new architecture. 
+From this version onwards, we've started support of React Native 0.79 without new architecture. As result, the minimum deployment target for iOS has changed to 15.1.
 
 ## Migration from `13.2.x` to `13.7.x`
 From this version onwards, we've updated the way cold-start events are being handled.
 
 ## Migration from `13.1.x` to `13.2.x`
-From the React Native plugin version 13.2.0 onwards, minimum deployment target for iOS has changed to 13.0.
+From the React Native plugin version 13.2.0 onwards, minimum deployment target for iOS has changed to 13.4.
 
 ## Migration from `12.x.x` to `13.0.x`
 
