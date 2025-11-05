@@ -1,4 +1,8 @@
 #  Switching Between React Native Architectures
+
+> ### Notice
+>Since the version 14.0.0 we are supporting React Native new architecture.
+
 The plugin supports both the legacy bridge architecture and the new architecture (TurboModules/Fabric). You can switch between architectures depending on your needs.
 
 
