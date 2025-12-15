@@ -80,11 +80,11 @@ import {
 
 function chatScreen() {
   const chatViewRef = useRef(null);
-  
+
   chatViewRef.current?.setChatExceptionHandler((exception) => {
     console.log("ChatView exception occurred:", exception);
   });
-  
+
   return <ChatView ref={chatViewRef} style={{flex: 1}} sendButtonColor={'#FF0000'}/>;
 }
 ```
@@ -101,7 +101,7 @@ showThreadsList: ()
 /**
  * Sets the chat exception handler in case you want to intercept and
  * display the errors coming from the chat on your own (instead of relying on the prebuild error banners).
- * 
+ *
  * @param exceptionHandler A function that receives an ChatException when it happens. Passing `null` will remove the previously set handler.
  * @param onError Optional error handler for catching exceptions thrown when listening for exceptions.
  */
@@ -156,6 +156,9 @@ We offer an example on chat customization in the [example application](https://g
   - `chatInputSeparatorLineColor` (String) -- in hex format, color of a separator between the chat and the chat input
   - `chatInputSeparatorLineVisible` (Boolean) -- indicating if separator line is visible
   - `chatInputCursorColor` (String) -- in hex format, color of chat input cursor
+  - `chatInputCharCounterTextAppearance` (String) -- text appearance for char counter
+  - `chatInputCharCounterDefaultColor` (String) -- in hex format, color for char counter when count is in limit
+  - `chatInputCharCounterAlertColor` (String) -- in hex format, color for char counter when count is out of limit
 
 ## Toolbar Json fields
 - `backgroundColor` (String) -- in hex format, background of toolbar
@@ -281,7 +284,7 @@ In-app chat supports having  [multiple conversations](#multiple-chat-threads)  b
 - `ACTIVE`  - sends metadata to a currently active conversation
 - `ALL`  - sends metadata to all conversations between an agent and a customer (This field has no impact in case of a single-thread LiveChat widget.)
 - `ALL_PLUS_NEW` -  sends metadata to all non-closed conversations for the widget and to any newly created conversations within the current session. If you send an event of a different type in the same session after using  `ALL_PLUS_NEW`, it will override the previous metadata settings, and newly created chats will no longer receive metadata from the earlier usage of  `ALL_PLUS_NEW`.
-    
+
 
 Mobile Messaging SDK function to send contextual data has four parameters:
 1. The mandatory data, sent as string, in a format of JavaScript objects and values (for guidance, it must be accepted by JSON.stringify())
@@ -328,7 +331,7 @@ When the [setting](https://www.infobip.com/docs/live-chat/getting-started#multit
 The functionality for multiple chat threads works out of the box: there is no need for extra implementation in the mobile integrator's side. But there is something you may need to consider regarding navigation bar and the back button:
 
 When multiple threads are in use, the SDK needs to take control over the back button to allow a return to the threads list. In other words: In-app chat will handle internal back navigation logic.
-On the other hand, if you [show In-app chat as React component](https://github.com/infobip/mobile-messaging-react-native-plugin/wiki/In%E2%80%90app-chat#in-app-chat-view-usage-as-react-component) 
+On the other hand, if you [show In-app chat as React component](https://github.com/infobip/mobile-messaging-react-native-plugin/wiki/In%E2%80%90app-chat#in-app-chat-view-usage-as-react-component)
 without navigation bar, you have to handle back navigation from thread into threads list. You can observe current chat view by [subscribing](https://github.com/infobip/mobile-messaging-react-native-plugin/wiki/In%E2%80%90app-chat#chat-events) to the `inAppChat.viewStateChanged` event and implement back navigation by yourself.
 
 ```js
@@ -395,7 +398,7 @@ mobileMessaging.showChat();
 // Hide the chat, e.g., by displaying a new modal on top of it
 mobileMessaging.stopConnection();
 // Push notifications for new message events will start coming to the device
-// When you detect that a chat is visible again to a user, you can reload the chat and stop push notifications by invoking: 
+// When you detect that a chat is visible again to a user, you can reload the chat and stop push notifications by invoking:
 mobileMessaging.restartConnection();
 ```
 
