@@ -47,6 +47,7 @@ In-app chat provides a built-in chat screen which you can quickly embed into you
 ```javascript
 MobileMessaging.showChat()
 ```
+
 <table class="image">
 <tr>
 <td width=50%><img src="images/InAppChat-Android.png?raw=true" alt="android_chat_screen"/></td>
@@ -66,6 +67,23 @@ MobileMessaging.showChat({
     }
 });
 ```
+
+## Check chat availability before displaying
+
+Before displaying the chat, you may want to verify that the chat is ready to be shown (otherwise blank page is shown). In-app chat is considered ready when the widget configuration has been synced and Infobip's unique push registration ID has been issued. Use the `isChatAvailable()` method to check availability:
+
+```javascript
+MobileMessaging.isChatAvailable((isAvailable) => {
+  if (isAvailable) {
+    MobileMessaging.showChat();
+  } else {
+    // Handle unavailable chat - show message to user or retry later
+    console.log('Chat is not available yet');
+  }
+});
+```
+
+You can also monitor chat availability changes in real-time by subscribing to the `inAppChat.chatAvailabilityUpdated` event. See [In-app chat events](#in-app-chat-events) for more details.
 
 # Display In-app chat view
 You can use `ChatView` from Mobile Messaging plugin like any other React component in your app. Using this approach, you have more flexibility for how In-app chat presented and displayed. In this approach top bar isn't managed by Mobile Messaging plugin, so you need to setup it by yourself. `sendButtonColor` property can be customized (not supported for Android).
@@ -212,14 +230,13 @@ mobileMessaging.setChatPushTitle('Custom Chat Title');
 
 In-app chat library supports all [core SDK library events](https://github.com/infobip/mobile-messaging-react-native-plugin/wiki/Library-events) plus following chat specific events:
 
-| Event | Parameters | Description |
-| --- | --- | --- |
-| `inAppChat.availabilityUpdated` | boolean for isConfigurationSynced | Occurs when the connection has been established successfully and chat can be presented (Note: currently iOS only) |
-| `inAppChat.unreadMessageCounterUpdated` | Unread messages count | Triggered when number of unread messages is changed. |
-| `inAppChat.viewStateChanged` | In-app chat view name: `LOADING`, `THREAD_LIST`, `LOADING_THREAD`, `THREAD`, `CLOSED_THREAD`, `SINGLE_MODE_THREAD`, `UNKNOWN` | Triggered when when view in InAppChat is changed. |
-| `inAppChat.configurationSynced` |  | Triggered when chat configuration is synchronized. (Note: Android only) |
+| Event                                     | Parameters | Description |
+|-------------------------------------------| --- | --- |
+| `inAppChat.unreadMessageCounterUpdated`   | Unread messages count | Triggered when number of unread messages is changed. |
+| `inAppChat.viewStateChanged`              | In-app chat view name: `LOADING`, `THREAD_LIST`, `LOADING_THREAD`, `THREAD`, `CLOSED_THREAD`, `SINGLE_MODE_THREAD`, `UNKNOWN` | Triggered when when view in InAppChat is changed. |
+| `inAppChat.configurationSynced`           |  | Triggered when chat configuration is synchronized. (Note: Android only) |
 | `inAppChat.livechatRegistrationIdUpdated` | Livechat registration id | Triggered when livechat registration id is updated. (Note: Android only) |
-| `chatAvailabilityUpdated` | Boolean telling if chat is available | Triggered when chat availability is updated.|
+| `inAppChat.availabilityUpdated`           | Boolean telling if chat is available | Triggered when chat availability is updated.|
 
 Library events can be subscribed on using the following code snippet:
 
