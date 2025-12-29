@@ -39,7 +39,7 @@ Mobile Messaging SDK is designed and developed to easily enable push notificatio
 * [[Deprecated] Manual plugin integration for iOS (in case your dependencies do not support `use_frameworks!`)](Manual-plugin-integration-for-iOS-(in-case-your-dependencies-do-not-support-`use_frameworks!`))
 * [How to define specific action on notification or in-app primary button tap(open url, deeplink)?](How-to-define-specific-action-on-notification-or-in-app-primary-button-tap(open-url,-deeplink)%3F)
 * [How to use "deeplink" to land user to a particular app page?](How-to-use-%22deeplink%22-to-land-user-to-a-particular-app-page%3F)
-* [How to enable logging on iOS](How-to-enable-logging-on-iOS)
+* [How to enable logging](How-to-enable-logging)
 * [Applying Firebase configuration in MobileMessaging plugin](Applying-Firebase-configuration-in-MobileMessaging-SDK)
 * [How to build application for Huawei with mobile messaging plugin](How-to-build-application-for-Huawei-with-mobile-messaging-plugin)
 * [Android 13 notification permission handling](Android-13-Notification-Permission-Handling)
