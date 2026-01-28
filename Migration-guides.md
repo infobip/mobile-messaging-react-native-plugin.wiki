@@ -1,3 +1,4 @@
+* [Migration from `14.3.x` to `14.4.0`](#migration-from-142x-to-1430)
 * [Migration from `14.1.x` to `14.2.0`](#migration-from-141x-to-1420)
 * [Migration from `13.x.x` to `14.0.0`](#migration-from-13xx-to-1400)
 * [Migration from `13.x.x` to `13.11.x`](#migration-from-13xx-to-1311x)
@@ -18,6 +19,10 @@
 * [Migration from `5.x` to `6.x`](#migration-from-5x-to-6x)
 * [Migration from `4.x` to `5.x`](#migration-from-4x-to-5x)
 * [Migration from `3.x` to `4.x`](#migration-from-3x-to-4x)
+
+## Migration from `14.3.x` to `14.4.0`
+
+See the detailed migration guide: [Migration-from-14.3.x-to-14.4.0](migration-from-14.3.x-to-14.4.0)
 
 ## Migration from `14.1.x` to `14.2.0`
 
@@ -68,7 +73,7 @@ This is a major version update, so you may need to update your project to be com
 For the update of your project, you might find useful [React Native Upgrade Helper](https://react-native-community.github.io/upgrade-helper/) as we updated from previous 0.70 to 0.75, and it is considered bigger version update.
 
 ### Changes for Android
-Updated build tools from 7.2.2 to 8.5.2. Also, updated gradle from 7.3.3 to 8.9 (gradle wrapper). 
+Updated build tools from 7.2.2 to 8.5.2. Also, updated gradle from 7.3.3 to 8.9 (gradle wrapper).
 
 ## Migration from `12.2.x` to `12.3.x`
 
@@ -86,7 +91,7 @@ Since this version we've added support for [Inbox](https://github.com/infobip/mo
 
 ### Changes for library events
 
-From version 11.0.0 onwards, library events no longer contain `eventName` in the event body. You need to implement distinguished subscriptions to the required events, as described in [Library events](https://github.com/infobip/mobile-messaging-react-native-plugin/wiki/Library-events). 
+From version 11.0.0 onwards, library events no longer contain `eventName` in the event body. You need to implement distinguished subscriptions to the required events, as described in [Library events](https://github.com/infobip/mobile-messaging-react-native-plugin/wiki/Library-events).
 
 ## Migration from `9.4.x` to `10.0.x`
 
@@ -112,7 +117,7 @@ Only shared preferences related to the SDK are being backed up to the cloud, alo
 
 ### Changes for Android: Geofencing usage
 
-Geofencing is disabled by default starting from this version. In order to enable usage of Geofencing you need to set `withGeofencingModule` to true in your [build.gradle](https://github.com/infobip/mobile-messaging-react-native-plugin/blob/master/Example/android/build.gradle#L10). 
+Geofencing is disabled by default starting from this version. In order to enable usage of Geofencing you need to set `withGeofencingModule` to true in your [build.gradle](https://github.com/infobip/mobile-messaging-react-native-plugin/blob/master/Example/android/build.gradle#L10).
 ```groovy
 buildscript {
     ext {
@@ -164,7 +169,7 @@ mobileMessaging.setupiOSChatSettings({
         navigationBarColor: '#FFFF00',
         navigationBarTitleColor: '#FF0000',
 })
-``` 
+```
 with:
 ```javascript
 MobileMessaging.setupChatSettings(
@@ -178,7 +183,7 @@ MobileMessaging.setupChatSettings(
 this settings will be applied for both platform instead of iOS only.
 
 > ## Notice:
-> If you used Android settings in the styles.xml or string.xml, they will be overridden by `Mobile Messaging.setupChatSettings` method. 
+> If you used Android settings in the styles.xml or string.xml, they will be overridden by `Mobile Messaging.setupChatSettings` method.
 
 ## Migration from `7.x` to `8.x`
 Support for RN 0.70.7 version was introduced and iOS minimum deployment target changed to 12.4.
@@ -210,7 +215,7 @@ We've migrated Android MobileMessaging SDK used within the plugin to [AndroidX](
 #### Changes in Android SDK versions:
  * compileSdkVersion was changed from 29 to 31
  * targetSdkVersion was changed from 29 to 31
- 
+
 #### Changes in registering for push notifications in Firebase:
 
 Please check [Registration for push notifications in Firebase documentation](https://github.com/infobip/mobile-messaging-react-native-plugin/wiki/Applying-Firebase-configuration-in-MobileMessaging-SDK)
@@ -239,7 +244,7 @@ Additionally following permissions will be added automatically to the `AndroidMa
 In case you aren't using geo, you can add it to the `/android/app/src/main/AndroidManifest.xml` so permissions won't be requested:
 ```
 <manifest ... xmlns:tools="http://schemas.android.com/tools">
-    ...    
+    ...
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" tools:node="remove"  />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" tools:node="remove"  />
     <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" tools:node="remove"  />
@@ -254,7 +259,7 @@ Starting from [5.0.0](https://github.com/infobip/mobile-messaging-react-native-p
 
 ### Deprecations:
 - `register(eventName, handler)` is deprecated, for react-native version >= 0.65 `subscribe(eventName, handler) : EmitterSubscription` should be used.
-- `unregister(eventName, handler)` is deprecated, for react-native version >= 0.65 `unsubscribe(subscription)` should be used. 
+- `unregister(eventName, handler)` is deprecated, for react-native version >= 0.65 `unsubscribe(subscription)` should be used.
 
 ```diff
 
@@ -279,7 +284,7 @@ target 'Example' do
   ...
   post_install do |installer|
     react_native_post_install(installer)
-    
+
     #fix for issue https://github.com/facebook/react-native/issues/31034
     installer.pods_project.targets.each do |target|
         if (target.name&.eql?('FBReactNativeSpec'))

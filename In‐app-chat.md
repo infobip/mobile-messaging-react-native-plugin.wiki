@@ -149,11 +149,32 @@ We offer an example on chat customization in the [example application](https://g
   - `attachmentPreviewToolbar` (Object) --  a [Toolbar Json fields](##toolbar-json-fields), used in attachment preview screen
   - `attachmentPreviewToolbarSaveMenuItemIcon` (String) -- save icon resource (path to file) in attachment preview screen
   - `attachmentPreviewToolbarMenuItemsIconTint` (String) -- in hex format, icons tint in attachment preview screen
-- Network error
+- Network Connection Error (displayed as banner when internet connection is lost)
   - `networkErrorText` (String) -- text of network error alert
   - `networkErrorTextColor` (String) -- in hex format, text color of network error alert
   - `networkErrorTextAppearance` (String) -- text appearance of network error alert
   - `networkErrorLabelBackgroundColor` (String) -- in hex format, background of text in network error alert
+  - `networkErrorIcon` (String) -- icon resource (path to file) in network error alert, android only
+  - `networkErrorIconTint` (String) -- in hex format, icon tint in network error alert, android only
+- Chat Error Banner (displayed for chat operation errors)
+  - `chatBannerErrorTextColor` (String) -- in hex format, text color for chat error banner
+  - `chatBannerErrorTextAppearance` (String) -- text appearance for chat error banner
+  - `chatBannerErrorBackgroundColor` (String) -- in hex format, background color for chat error banner
+  - `chatBannerErrorIcon` (String) -- icon resource (path to file) for chat error banner, android only
+  - `chatBannerErrorIconTint` (String) -- in hex format, icon tint color for chat error banner, android only
+- Full Screen Error (displayed when chat fails to load)
+  - `chatFullScreenErrorTitleText` (String) -- title text of full screen error
+  - `chatFullScreenErrorTitleTextColor` (String) -- in hex format, title text color of full screen error
+  - `chatFullScreenErrorTitleTextAppearance` (String) -- title text appearance of full screen error
+  - `chatFullScreenErrorDescriptionText` (String) -- description text of full screen error
+  - `chatFullScreenErrorDescriptionTextColor` (String) -- in hex format, description text color of full screen error
+  - `chatFullScreenErrorDescriptionTextAppearance` (String) -- description text appearance of full screen error
+  - `chatFullScreenErrorBackgroundColor` (String) -- in hex format, background color of full screen error
+  - `chatFullScreenErrorIcon` (String) -- icon resource (path to file) in full screen error
+  - `chatFullScreenErrorIconTint` (String) -- in hex format, icon tint in full screen error
+  - `chatFullScreenErrorRefreshButtonText` (String) -- refresh button text of full screen error
+  - `chatFullScreenErrorRefreshButtonTextColor` (String) -- in hex format, refresh button text color of full screen error
+  - `chatFullScreenErrorRefreshButtonVisible` (Boolean) -- indicating if refresh button is visible in full screen error
 - Chat
   - `chatBackgroundColor` (String) -- in hex format, chat background color
   - `chatProgressBarColor` (String) -- in hex format, chat's loading progress bar's color
@@ -427,6 +448,34 @@ You can handle chat-related errors by setting exception handler before [showing 
 - **User Notifications:** Show friendly error messages if chat fails to load or send.
 - **Error Logging:** Report errors to remote logging services for monitoring.
 - **Fallback Actions:** Redirect users to alternative support channels if chat is unavailable.
+
+**Error types:**
+
+The In-app chat SDK displays three types of errors to users:
+
+1. **Full Screen Error** - Displayed as a full-screen view when the chat fails to load completely. Users can tap a "Refresh" button to retry loading the chat.
+    - **Behavior:** This error is fully handled by the In-app chat SDK and will always be displayed when a critical loading failure occurs.
+    - **Customization:** You can only customize its appearance using [chat customization options](#customize-in-app-chat). You cannot prevent it from being shown.
+
+2. **Network Connection Error** - Displayed as a warning banner when the device loses internet connectivity.
+    - **Behavior:** This error is shown by the default error handler.
+    - **Customization:** You can either:
+        - Use a custom exception handler to handle network errors yourself (the banner will not be shown)
+        - Use the default error handler and customize the banner appearance using [chat customization options](#customize-in-app-chat)
+
+3. **Chat Error Banner** - Displayed as a banner for chat operation errors such as message send failures, API errors, or other non-critical issues.
+    - **Behavior:** This error is shown by the default error handler.
+    - **Customization:** You can either:
+        - Use a custom exception handler to handle chat errors yourself (the banner will not be shown)
+        - Use the default error handler and customize the banner appearance using [chat customization options](#customize-in-app-chat)
+
+<p align="center">
+  <img src="images/ChatFullScreenError.jpeg" alt="Full Screen Error" width="250"/>
+  <img src="images/ChatNetworkError.jpeg" alt="Network Connection Error" width="250"/>
+  <img src="images/ChatBannerError.jpeg" alt="Chat Error Banner" width="250"/>
+</p>
+
+**Setting a custom exception handler:**
 
 ```javascript
 mobileMessaging.setChatExceptionHandler(
