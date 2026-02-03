@@ -22,22 +22,25 @@ As a prerequisite, you need to register a new App Group with a unique **App Grou
 
 ### Setting up Xcode project
 
-1. Install and run Ruby Gem [mmine](https://rubygems.org/gems/mmine/versions/0.12.0), passing appropriate parameters:
+1. Install and run Ruby Gem [mmine](https://rubygems.org/gems/mmine/versions/1.0.0), passing appropriate parameters:
     
     ```bash
     $ sudo gem install mmine
     $ mmine integrate \
-    --application-code <your Push Application Code from Infobip portal> \
     --project <absolute path to your Xcode project (.xcodeproj file)> \
     --app-group <your App Group Id from previous section> \
     --target <name of your projects main target> \
     --static-linkage \
     --react-native
     ```
-    This tool will automatically integrate Mobile Messaging Notification Extension into your Xcode project. Your Application Code will be automatically injected into `NotificationService.swift` source file as a hardcoded string parameter for `MobileMessagingNotificationServiceExtension.startWithApplicationCode(_)` method call.
+    This tool will automatically integrate Mobile Messaging Notification Extension into your Xcode project.
 
 > ### Notice
-> Linking of the MobileMessaging static library is supported starting from [6.2.0 version of the plugin](https://github.com/infobip/mobile-messaging-react-native-plugin/releases/tag/6.2.0), for the lower plugin versions `--static-linkage` parameter shouldn't be provided into the `mmine integrate` command and `use_frameworks!` should be added to the `Podfile` 
+> Linking of the MobileMessaging static library is supported starting from [6.2.0 version of the plugin](https://github.com/infobip/mobile-messaging-react-native-plugin/releases/tag/6.2.0), for the lower plugin versions `--static-linkage` parameter shouldn't be provided into the `mmine integrate` command and `use_frameworks!` should be added to the `Podfile`
+
+> ### Notice 
+> Starting from version 1.0.0 of [mmine](https://rubygems.org/gems/mmine/versions/1.0.0) tool, you no longer need to pass Application Code
+> as a parameter to `mmine integrate` command.
 
 2. Add settings for `MobileMessagingNotificationExtension` target to your Podfile as follows:
 

@@ -91,3 +91,16 @@ NS_ASSUME_NONNULL_END
  
 @end
 ```
+
+## Integrating Notification Service Extension while using Expo tools
+1. First follow this guide: [Delivery improvements and rich content notifications](Delivery-improvements-and-rich-content-notifications).
+2. Perform a clean build, run the application and test rich notifications.
+3. If you encounter any issues during build process, please check Xcode and make sure that your build phases for
+Notification Extension target look like this:
+   <img src="./images/ExpoNSEBuildPhases.png" alt="NSE Build Phases"/>
+It is possible that Expo added some extra build phases that are not needed for Notification Extension target, so you can remove them.
+Please also check that Infobip Mobile Messaging SDK is properly added in Frameworks and Libraries section
+under General tab of Notification Extension target settings:
+   <img src="./images/NSELibrary.png" alt="NSE Frameworks and Libraries"/>
+
+
