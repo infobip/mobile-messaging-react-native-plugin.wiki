@@ -1,4 +1,4 @@
-* [Migration from `14.4.x` to `14.5.0`](#migration-from-144x-to-1450)
+* [Migration from `14.4.x` to `14.7.0`](#migration-from-144x-to-1470)
 * [Migration from `14.3.x` to `14.4.0`](#migration-from-143x-to-1440)
 * [Migration from `14.1.x` to `14.2.0`](#migration-from-141x-to-1420)
 * [Migration from `13.x.x` to `14.0.0`](#migration-from-13xx-to-1400)
@@ -21,7 +21,7 @@
 * [Migration from `4.x` to `5.x`](#migration-from-4x-to-5x)
 * [Migration from `3.x` to `4.x`](#migration-from-3x-to-4x)
 
-## Migration from `14.4.x` to `14.5.0`
+## Migration from `14.4.x` to `14.7.0`
 
 From this version onwards, we've added support for [ReactNative 0.84.0](https://github.com/facebook/react-native/releases/tag/v0.84.0), also we've added support for Android 16.
 This is a major version update, so you may need to update your project to be compatible with the new version of ReactNative.
