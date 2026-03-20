@@ -1,3 +1,4 @@
+* [Migration from `14.7.x` to `14.8.x`](#migration-from-147x-to-148x)
 * [Migration from `14.4.x` to `14.7.0`](#migration-from-144x-to-1470)
 * [Migration from `14.3.x` to `14.4.0`](#migration-from-143x-to-1440)
 * [Migration from `14.1.x` to `14.2.0`](#migration-from-141x-to-1420)
@@ -20,6 +21,59 @@
 * [Migration from `5.x` to `6.x`](#migration-from-5x-to-6x)
 * [Migration from `4.x` to `5.x`](#migration-from-4x-to-5x)
 * [Migration from `3.x` to `4.x`](#migration-from-3x-to-4x)
+
+## Migration from `14.7.x` to `14.8.x`
+
+Starting from [version 14.8.0](https://github.com/infobip/mobile-messaging-react-native-plugin/releases/tag/14.8.0), the Notification Service Extension has been separated into a standalone module called `MobileMessagingNotificationExtension`. This lightweight module has **zero dependencies** on the main `MobileMessaging` SDK, resulting in a significantly smaller extension binary and improved extension reliability.
+
+### What changed
+
+- The extension no longer imports the full `MobileMessaging` SDK. Instead, it uses the standalone `MobileMessagingNotificationExtension` module.
+- The `mmine` Ruby Gem (version 2.0.0+) now generates extension code that imports `MobileMessagingNotificationExtension` instead of `MobileMessaging`.
+- The `--application-code` and `--static-linkage` flags have been removed from `mmine` — they are no longer needed.
+
+### Migration steps
+
+#### 1. Update the Infobip Mobile Messaging React Native Plugin version to the latest one
+
+```bash
+$ npm install infobip-mobile-messaging-react-native-plugin@latest --save
+```
+
+#### 2. Update/install mmine gem
+
+```bash
+$ sudo gem install mmine
+```
+
+Verify you have version **2.0.0** or later:
+```bash
+$ gem list mmine
+```
+
+#### 3. Remove the old Notification Service Extension
+
+In Xcode:
+1. Select the `MobileMessagingNotificationServiceExtension` target in your project navigator.
+2. Delete the target (select the target, press **Delete** or right-click > Delete).
+3. Remove all files associated with the extension group: `NotificationService.swift`, `Info.plist`, and the `.entitlements` file.
+4. Remove the extension target entry from your Podfile (the block containing `MobileMessagingNotificationExtension` or `inherit! :search_paths`), then run `pod deintegrate` followed by `pod install` to clean up stale build settings.
+
+#### 4. Re-integrate the extension
+
+Follow the [Delivery improvements and rich content notifications](Delivery-improvements-and-rich-content-notifications) guide to set up the new extension using `mmine integrate`.
+
+### Custom NotificationService.swift
+
+If you have customised your `NotificationService.swift` (e.g. modifying notification content, handling badge counts, or supporting multiple push providers), you will need to update your code after re-integration:
+
+| Old (14.7.x) | New (14.8.x) |
+| --- | --- |
+| `import MobileMessaging` | `import MobileMessagingNotificationExtension` |
+| `MM_MTMessage.isCorrectPayload(userInfo)` | `MobileMessagingNotificationServiceExtension.isCorrectPayload(userInfo as? [String: Any] ?? [:])` |
+
+The `MobileMessagingNotificationServiceExtension.didReceive` and `serviceExtensionTimeWillExpire` APIs remain the same.
+
 
 ## Migration from `14.4.x` to `14.7.0`
 
