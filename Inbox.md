@@ -59,12 +59,14 @@ As a return for a call to `fetchInboxMessages` or `fetchInboxMessagesWithoutToke
     {
       "messages": "<# list of messages #>",
       "countTotal":1,
-      "countUnread":0
+      "countUnread":0,
+      "countTotalFiltered":1,
+      "countUnreadFiltered":0
   }
 ```
 
-So, as a result, aside of list of messages, you will also receive two additional fields:
-`countTotal` and `countUnread`.
+In addition to the list of messages, the API response includes four additional fields:
+`countTotal`, `countUnread`, `countTotalFiltered` and `countUnreadFiltered`.
 
 You can access fields in response as:
 ```javascript
@@ -73,7 +75,11 @@ You can access fields in response as:
         "<# externalUserId - some user Id #>",
         filterOptions, // for more details about this field visit Filtering options section below
         inbox => {
-            console.log('Successfully fetched inbox messages'), 
+            console.log('Successfully fetched inbox messages'),
+            console.log(inbox.countTotal);
+            console.log(inbox.countUnread);
+            console.log(inbox.countTotalFiltered);
+            console.log(inbox.countUnreadFiltered);
             inbox.messages.forEach(message => {});
         },
         error =>
@@ -82,7 +88,7 @@ You can access fields in response as:
 ```
 
 
-### Possible errors responses
+### Possible error responses
 
 You need to be very cautious about the Infobip server response when fetching users messages using JWT token based authorization.
 
@@ -105,7 +111,7 @@ The following example demonstrates, how you can recognize and handle the "UNAUTH
             "<# externalUserId - some user Id #>",
             filterOptions, // for more details about this field visit Filtering options section below
             inbox => {
-                console.log('Successfully fetched inbox messages'), 
+                console.log('Successfully fetched inbox messages'),
                 inbox.messages.forEach(message => {});
             },
             error =>
@@ -137,15 +143,16 @@ You can specify the following filtering options to fetch Inbox messages. Expecte
         fromDateTime: "2024-03-11T12:00:00+01:00",
         toDateTime: "2024-03-20T12:00:00+01:00",
         topic: null,
+        topics: null,
         limit: null,
     };
 
     mobileMessaging.fetchInboxMessages(
         "<# token - your JWT in Base64 #>",
         "<# externalUserId - some user Id #>",
-        filterOptions, 
+        filterOptions,
         inbox => {
-            console.log('Successfully fetched inbox messages'), 
+            console.log('Successfully fetched inbox messages'),
             inbox.messages.forEach(message => {});
         },
         error =>
@@ -153,28 +160,57 @@ You can specify the following filtering options to fetch Inbox messages. Expecte
     );
 ```
 
-- filtering by a specific topic can be handy if you have a specific UI/UX approach to separate messages by different topics. By default or in case of `null`, filter by topic is not applied.
+- filtering by a specific topic can be handy if you have a specific UI/UX approach to separate messages by different topics. By default or in case of `null`, filter by topic is not applied. **Important:** `topic` and `topics` are mutually exclusive - if `topic` is provided, `topics` must be null, and vice versa.
 
 ```javascript
     let filterOptions = {
         fromDateTime: null,
         toDateTime: null,
         topic: "myPromoTopic",
+        topics: null,
         limit: null,
     };
 
     mobileMessaging.fetchInboxMessages(
         "<# token - your JWT in Base64 #>",
         "<# externalUserId - some user Id #>",
-        filterOptions, 
+        filterOptions,
         inbox => {
-            console.log('Successfully fetched inbox messages'), 
+            console.log('Successfully fetched inbox messages'),
             inbox.messages.forEach(message => {});
         },
         error =>
             console.log('Error fetching inbox messages: ' + error.description),
     );
 ```
+
+- filtering by multiple topics can be handy if you have a specific UI/UX approach to show messages from multiple topics in the same place. By default, or in case of `null`, filter by topics is not applied. **Important:** `topic` and `topics` are mutually exclusive - if `topics` is provided, `topic` must be null, and vice versa.
+
+```javascript
+    let filterOptions = {
+        fromDateTime: null,
+        toDateTime: null,
+        topic: null,
+        topics: ["myPromoTopic", "myOffersTopic"],
+        limit: null,
+    };
+
+    mobileMessaging.fetchInboxMessages(
+        "<# token - your JWT in Base64 #>",
+        "<# externalUserId - some user Id #>",
+        filterOptions,
+        inbox => {
+            console.log('Successfully fetched inbox messages'),
+            inbox.messages.forEach(message => {});
+        },
+        error =>
+            console.log('Error fetching inbox messages: ' + error.description),
+    );
+```
+
+> Important: When using single topic filtering without specifying a limit, the default limit is 20 messages.
+> When using multiple topics filtering, no default limit is applied unless explicitly specified.
+> When a limit is specified with multiple topics, it applies to the total number of messages returned, not per topic.
 
 - limiting the maximum number of messages that will be returned by Infobip server. By default or in case of `null`, server returns 20 messages as maximum. This one together with filtering by `toDateTime` is useful when you need to implement pagination that might help reducing mobile data usage and fetch messages by chunks. For example, the following listing shows how to fetch whole inbox by chunks of 10 messages, one by one, from the most recent to the oldest:
 
@@ -183,15 +219,16 @@ You can specify the following filtering options to fetch Inbox messages. Expecte
         fromDateTime: null,
         toDateTime: "2024-03-20T12:00:00+01:00",//for example: if we take as this date to be oldest message timestamp
         topic: null,
+        topics: null,
         limit: 10,
     };
 
     mobileMessaging.fetchInboxMessages(
         "<# token - your JWT in Base64 #>",
         "<# externalUserId - some user Id #>",
-        filterOptions, 
+        filterOptions,
         inbox => {
-            console.log('Successfully fetched inbox messages'), 
+            console.log('Successfully fetched inbox messages'),
             inbox.messages.forEach(message => {});
         },
         error =>
