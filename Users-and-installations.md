@@ -13,6 +13,7 @@
     + [Depersonalization](#depersonalization)
     + [Personalize with force depersonalization](#personalize-with-force-depersonalization)
     + [Personalize but keep profile as Lead](#personalize-but-keep-profile-as-lead)
+    + [Personalize and set installation as primary](#personalize-and-set-installation-as-primary)
   * [Standard attributes](#standard-attributes)
   * [Custom attributes](#custom-attributes-1)
   * [Tags](#tags)
@@ -199,13 +200,15 @@ mobileMessaging.personalize(
         userIdentity: userIdentity,
         userAttributes: userAttributes,
         forceDepersonalize: <true/false>,
+        keepAsLead: <true/false>,
+        setDeviceAsPrimary: <true/false>,
+    },
+    () => {
+        // Here you can use updated user instance
+        console.log('Success' + JSON.stringify(user));
+    }, (error) => {
+        console.log('Error' + JSON.stringify(error));
     }
-        () => {
-            // Here you can use updated user instance
-            console.log('Success' + JSON.stringify(user));
-          }, (error) => {
-            console.log('Error' + JSON.stringify(error));
-        }
 );
 ```
 
@@ -271,6 +274,22 @@ mobileMessaging.personalize(
     { userIdentity: userIdentity, keepAsLead: true },
     () => {
          // Success callback
+    }
+);
+```
+
+#### Personalize and set installation as primary
+
+You can mark this installation as primary at the same time as personalizing it by setting `setDeviceAsPrimary` to `true`. This is equivalent to setting `isPrimaryDevice` via `saveInstallation` after personalization, but does it in a single request.
+
+```javascript
+var userIdentity = {
+    externalUserId: "ExternalId",
+};
+mobileMessaging.personalize(
+    { userIdentity: userIdentity, forceDepersonalize: true, setDeviceAsPrimary: true },
+    () => {
+        // Success callback — installation is now primary
     }
 );
 ```
