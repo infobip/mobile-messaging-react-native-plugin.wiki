@@ -93,7 +93,43 @@ import { mobileMessaging } from 'infobip-mobile-messaging-react-native-plugin';
 ```
 
 The required structure of the JWT and an example of how to generate it can be found in the [JSON Web Token (JWT) structure and generation example](JSON-Web-Token-(JWT)-structure-and-generation-example) article.
-The SDK functionalities that require JWT authorization are `fetchUser`, `patchUser`, and `personalize`.
+The SDK functionalities that require JWT authorization are `fetchUser`, `saveUser`, and `personalize`.
+
+### Typical personalization flow with JWT
+
+It is not required to pass the JWT during initialization. You can supply it later using the `setUserDataJwt` method before calling any method that requires it.
+
+```javascript
+import { mobileMessaging } from 'infobip-mobile-messaging-react-native-plugin';
+
+// 1. Initialize without JWT (JWT can be supplied later)
+mobileMessaging.init(
+    { applicationCode: 'APP_CODE' },
+    () => console.log('MobileMessaging started'),
+    (error) => console.log('MobileMessaging error: ' + JSON.stringify(error))
+);
+
+// 2. When user logs in — generate JWT on your backend and supply it to the SDK
+const jwt = await fetchJwtFromBackend(externalUserId);
+mobileMessaging.setUserDataJwt(jwt);
+
+// 3. Personalize the installation
+mobileMessaging.personalize(
+    { userIdentity: { externalUserId: externalUserId } },
+    () => console.log('Personalized'),
+    (error) => console.log('Personalize error: ' + JSON.stringify(error))
+);
+
+// 4. When user logs out — depersonalize (JWT is automatically cleared)
+mobileMessaging.depersonalize(
+    () => console.log('Depersonalized'),
+    (error) => console.log('Depersonalize error: ' + JSON.stringify(error))
+);
+```
+
+> **Note:** When `depersonalize` is called, the SDK automatically clears the JWT supplier. If the user logs in again, you must supply a new JWT before calling `personalize` or other JWT-protected methods.
+>
+> If your application profile is configured to require JWT authorization and no JWT is provided, `personalize` will fail. Other SDK methods will continue to work with API key authorization, but `externalUserId` cannot be updated without personalization.
 
 ## Disallow all mobile SDK requests
 
