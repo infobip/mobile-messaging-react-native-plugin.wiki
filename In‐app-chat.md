@@ -20,6 +20,7 @@
 - [Chat and push notifications](#chat-and-push-notifications)
 - [Handle chat errors](#handle-chat-errors)
 - [Authenticated chat](#authenticated-chat)
+- [Voice and video calls](#voice-and-video-calls)
 - [Troubleshooting](#troubleshooting)
 
 # Intro
@@ -484,6 +485,10 @@ mobileMessaging.setChatExceptionHandler(
 );
 mobileMessaging.showChat();
 ```
+
+# Voice and video calls
+
+A chat user can receive voice and video calls, triggered by [Infobip Inbox](https://www.infobip.com/docs/inbox) agents, if your account and mobile app are properly configured for WebRTC. In order to apply the needed setup, please follow the guide and instructions of our [WebRTCUI component](https://github.com/infobip/mobile-messaging-react-native-plugin/wiki/webrtc-calls-and-ui). 
 
 # Troubleshooting
 
