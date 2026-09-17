@@ -1,3 +1,4 @@
+* [Migration from `14.x.x` to `15.0.0`](#migration-from-14xx-to-1500)
 * [Migration from `14.7.x` to `14.8.x`](#migration-from-147x-to-148x)
 * [Migration from `14.4.x` to `14.7.0`](#migration-from-144x-to-1470)
 * [Migration from `14.3.x` to `14.4.0`](#migration-from-143x-to-1440)
@@ -21,6 +22,11 @@
 * [Migration from `5.x` to `6.x`](#migration-from-5x-to-6x)
 * [Migration from `4.x` to `5.x`](#migration-from-4x-to-5x)
 * [Migration from `3.x` to `4.x`](#migration-from-3x-to-4x)
+
+## Migration from `14.x.x` to `15.0.0`
+Starting from [version 15.0.0](https://github.com/infobip/mobile-messaging-react-native-plugin/releases/tag/15.0.0), support for React Native version 0.86.0 is provided.
+Minimum supported version for Android is 24. 
+
 
 ## Migration from `14.7.x` to `14.8.x`
 
