@@ -25,17 +25,16 @@ As the first step, you will need to have a [Mobile Messaging application profile
 
 ## Run example application
 
-1. Provide your `application code` in `/Example/App.js` and `/Example/ios/NotificationExtension/NotificationService.swift` files:
+1. Provide your `application code` in `/Example/App.tsx`:
 ```js
   configuration = {
     applicationCode: 'Your application code',
     ...
   };
 ```
-(iOS only)
-```swift
- MobileMessagingNotificationServiceExtension.startWithApplicationCode( <# Your Application Code #> )
-```
+The iOS notification extension uses the main app's shared configuration; no separate application code is needed. Configure signing and App Groups for both targets as described below.
+
+To test deep links after setup, follow the [deep-link guide](How-to-use-%22deeplink%22-to-land-user-to-a-particular-app-page%3F).
 
 ### Android
 

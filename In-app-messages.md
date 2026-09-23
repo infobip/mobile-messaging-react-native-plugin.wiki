@@ -32,6 +32,12 @@ mobileMessaging.init({
 });
 ```
 
+### Deep-link button actions
+
+To open an application screen from an in-app button, configure its deep-link action and handle `actionTapped` in your app. Navigation happens when the user taps the button, not when the message is received.
+
+Follow the [deep-link guide](How-to-use-%22deeplink%22-to-land-user-to-a-particular-app-page%3F) for setup and a cross-platform example.
+
 ### Android
 
 For more information about In-App messages on Android platform, please refer to [Android SDK In-App messages documentation](https://github.com/infobip/mobile-messaging-sdk-android/wiki/In-app-messages)

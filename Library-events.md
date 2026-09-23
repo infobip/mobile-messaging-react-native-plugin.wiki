@@ -25,6 +25,8 @@ where `<event name>` is the name of event listed in the table.
 | `personalized` | | Occurs when request for personalization is successfully sent to the server. |
 | `depersonalized` | | Occurs when request for depersonalization is successfully sent to the server. |
 
+For deep-link navigation, handle both `notificationTapped` and `actionTapped`. See the [deep-link guide](How-to-use-%22deeplink%22-to-land-user-to-a-particular-app-page%3F) for a cross-platform example.
+
 Supported `message` object fields are described below:
 ```
 message: {
