@@ -32,6 +32,7 @@ Mobile Messaging SDK is designed and developed to easily enable push notificatio
 
 ## FAQ
 
+* [How to display messages when app is running in the foreground?](How-to-display-messages-when-app-is-running-in-the-foreground%3F)
 * [How do I get Infobip's unique (push registration) ID](How-do-I-get-Infobip's-unique-(push-registration)-ID)
 * [How to archive my app with command line](How-to-archive-my-app-with-command-line)
 * [How do I handle Google services - related errors on Android during initialization](How-do-I-handle-Google-services---related-errors-on-Android-during-initialization)
