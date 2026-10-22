@@ -37,8 +37,7 @@ Android dependencies are specified in [`android/build.gradle`](https://github.co
 
 ## iOS Native Dependencies
 
-iOS dependencies are specified in [`ios/infobip_mobilemessaging.podspec`](https://github.com/infobip/mobile-messaging-react-native-plugin/blob/master/infobip-mobile-messaging-react-native-plugin.
-podspec):
+iOS dependencies are specified in [`infobip-mobile-messaging-react-native-plugin.podspec`](https://github.com/infobip/mobile-messaging-react-native-plugin/blob/master/infobip-mobile-messaging-react-native-plugin.podspec) for CocoaPods, and in [`ios/Package.swift`](https://github.com/infobip/mobile-messaging-react-native-plugin/blob/master/ios/Package.swift) for Swift Package Manager (where the equivalent products are `MobileMessaging`, `InAppChat`, `MobileMessagingInbox`, `MobileMessagingLogging` and the optional `WebRTCUI`):
 
 | Library                                                                          | License    | Links                                                                                           |
 |----------------------------------------------------------------------------------|------------|-------------------------------------------------------------------------------------------------|

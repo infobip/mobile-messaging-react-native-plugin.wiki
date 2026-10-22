@@ -6,6 +6,7 @@ Mobile Messaging SDK is designed and developed to easily enable push notificatio
 * [Quick start guide](https://github.com/infobip/mobile-messaging-react-native-plugin#quick-start-guide)
 * [Migration guides](Migration-guides)
 * [Example application guide](How-to-start-Example-app)
+* [Swift Package Manager integration](Swift-Package-Manager-integration)
 
 ## Features and APIs
 

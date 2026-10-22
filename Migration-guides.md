@@ -1,3 +1,4 @@
+* [Migration from `15.0.x` to `15.1.0`](#migration-from-150x-to-1510)
 * [Migration from `14.x.x` to `15.0.0`](#migration-from-14xx-to-1500)
 * [Migration from `14.7.x` to `14.8.x`](#migration-from-147x-to-148x)
 * [Migration from `14.4.x` to `14.7.0`](#migration-from-144x-to-1470)
@@ -22,6 +23,17 @@
 * [Migration from `5.x` to `6.x`](#migration-from-5x-to-6x)
 * [Migration from `4.x` to `5.x`](#migration-from-4x-to-5x)
 * [Migration from `3.x` to `4.x`](#migration-from-3x-to-4x)
+
+## Migration from `15.0.x` to `15.1.0`
+
+Starting from [version 15.1.0](https://github.com/infobip/mobile-messaging-react-native-plugin/releases/tag/15.1.0), the iOS side of the plugin supports **Swift Package Manager (SPM)** as an alternative to CocoaPods. There are no breaking changes, and React Native 0.87.0 is supported as well.
+
+### Swift Package Manager support (iOS)
+
+This is an additive change, as existing CocoaPods-based apps keep working with no changes required. The plugin will still get CocoaPods updates until the CocoaPods Trunk is scheduled to become permanently read-only on December 2nd, 2026. After that date, the iOS side of the plugin will only be updated via Swift Package Manager.
+
+- **Stay on CocoaPods (no action required):** update the plugin version and run `pod install` from the `ios` folder as before.
+- **Migrate to SPM (recommended):** requires React Native 0.87.0 or higher and NodeJS 22.13.0 or higher. See the full guide: [Swift Package Manager integration](Swift-Package-Manager-integration).
 
 ## Migration from `14.x.x` to `15.0.0`
 Starting from [version 15.0.0](https://github.com/infobip/mobile-messaging-react-native-plugin/releases/tag/15.0.0), support for React Native version 0.86.0 is provided.

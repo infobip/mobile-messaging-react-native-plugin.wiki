@@ -20,6 +20,7 @@
 * [In‐app chat](In‐app-chat)
 * [WebRTC Calls and UI](webrtc-calls-and-ui)
 * [Migration guides](Migration-guides)
+* [Swift Package Manager integration](Swift-Package-Manager-integration)
 * [JSON Web Token (JWT) structure and generation example](JSON-Web-Token-(JWT)-structure-and-generation-example)
 
 #### [FAQ](https://github.com/infobip/mobile-messaging-react-native-plugin/wiki#faq)

@@ -48,7 +48,13 @@ To test deep links after setup, follow the [deep-link guide](How-to-use-%22deepl
 ### iOS
 
 1. Run `npm install` from the Example app folder to install dependencies.
-2. Install CocoaPods dependencies — run `cd Example/ios` & `pod install`.
+2. Install the native iOS dependencies. The Example app supports both CocoaPods and Swift Package Manager, so you can choose which approach to use:
+   - **CocoaPods**: 
+	   - Run `cd Example/ios && bundle install && bundle exec pod install`, then open `Example.xcworkspace`.
+   - **Swift Package Manager**: 
+    - Run the command: `npx react-native spm add --deintegrate` from the Example app folder. 
+      - The missing `Package.swift` manifests for dependencies such as `AsyncStorage` are kept in `Example/patches/` and applied by `npm install`, so `npx react-native spm scaffold` is not needed.
+    -  Open `Example.xcodeproj` and add the `MobileMessagingNotificationExtension` product from https://github.com/infobip/mobile-messaging-sdk-ios to the `MobileMessagingNotificationServiceExtension` target (**File > Add Package Dependencies…**). See the [Example README](https://github.com/infobip/mobile-messaging-react-native-plugin/tree/master/Example#ios-setup) for switching between the two, and [Swift Package Manager integration](Swift-Package-Manager-integration) for more details.
 3. Open Xcode and select your development team for signing the app for both the `Example` and `MobileMessagingNotificationServiceExtension` targets.
     <center><img src="https://github.com/infobip/mobile-messaging-react-native-plugin/wiki/images/xCodeExampleSigning.png" alt="xCode Signing"/></center>
 
