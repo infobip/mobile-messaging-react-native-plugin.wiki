@@ -4,6 +4,7 @@ Mobile Messaging SDK is designed and developed to easily enable push notificatio
 
 ## Getting started guides
 * [Quick start guide](https://github.com/infobip/mobile-messaging-react-native-plugin#quick-start-guide)
+* To integrate the Infobip Mobile Messaging SDK using Expo, see the [Expo plugin](https://github.com/infobip/mobile-messaging-expo-plugin).
 * [Migration guides](Migration-guides)
 * [Example application guide](How-to-start-Example-app)
 * [Swift Package Manager integration](Swift-Package-Manager-integration)

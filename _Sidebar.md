@@ -21,6 +21,7 @@
 * [WebRTC Calls and UI](webrtc-calls-and-ui)
 * [Migration guides](Migration-guides)
 * [Swift Package Manager integration](Swift-Package-Manager-integration)
+* [Expo plugin](https://github.com/infobip/mobile-messaging-expo-plugin)
 * [JSON Web Token (JWT) structure and generation example](JSON-Web-Token-(JWT)-structure-and-generation-example)
 
 #### [FAQ](https://github.com/infobip/mobile-messaging-react-native-plugin/wiki#faq)
