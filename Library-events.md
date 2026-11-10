@@ -15,8 +15,8 @@ where `<event name>` is the name of event listed in the table.
 
 | Event name | Event data | Description |
 | --- | --- | --- |
-| `messageReceived` | message object | Occurs when new message arrives, see separate section for all available message fields |
-| `notificationTapped` | message object | Occurs when notification is tapped. |
+| `messageReceived` | Array containing the message at `eventData[0]` | Occurs when new message arrives, see separate section for all available message fields |
+| `notificationTapped` | Array containing the tapped message at `eventData[0]` | Occurs when notification is tapped. |
 | `tokenReceived` | Cloud token | Occurs when an APNs device token is received. Contains device token - a hex-encoded string received from APNS. Returns device token as hex-encoded string.|
 | `registrationUpdated` | Infobip internal ID | Occurs when the registration is updated on backend server. Returns internalId - string for the registered user.|
 | `actionTapped` | message, actionId, text | Occurs when user taps on action inside notification or enters text as part of the notification response. |
