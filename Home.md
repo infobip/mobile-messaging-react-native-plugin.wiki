@@ -28,6 +28,7 @@ Mobile Messaging SDK is designed and developed to easily enable push notificatio
 * [Inbox](Inbox)
   - [Inbox authorization](Inbox-authorization)
 * [Privacy settings](Privacy-settings)
+* [Trusted Domains Security](Trusted-Domains-Security)
 * [In-app-Chat](In‐app-chat)
 * [WebRTC Calls and UI](webrtc-calls-and-ui)
 * [JSON Web Token (JWT) structure and generation example](JSON-Web-Token-(JWT)-structure-and-generation-example)
