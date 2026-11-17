@@ -37,6 +37,18 @@ mobileMessaging.saveUser(
 | NO_REGISTRATION                  | Registration does not exist                                       | In most cases the error means that the current push registration was expired and is no longer valid. We detect when the FCM token becomes invalid and we expire the push registration accordingly                                                                                                                                                                                                     |
 | PERSON_DELETED                   | Person for provided registration was deleted                      | This error occurs when an installation is personalized with a person profile, and that particular person profile is deleted either via an API ([single](https://www.infobip.com/docs/api/customer-engagement/people/delete-a-person) or [batch](https://www.infobip.com/docs/api/customer-engagement/people/batch-people-delete)), or through the `Customer Profiles -> Persons (formerly People -> Persons)` section in your Infobip account |
 
+### Inbox APIs
+
+The following Inbox errors are passed to the error callback in `error.code`. Match these string values to identify the error; `error.description` provides details.
+
+| Error code | Cause | Handling |
+|------------|-------|----------|
+| `"20013"` | Local Inbox validation failed: a blank JWT or External User Id, an empty delete list, a blank message Id, or a nonblank cursor with nonempty `topics` when singular `topic` is omitted or `null`. No request is sent. | Correct the parameters. Use singular `topic` for cursor pagination. |
+| `"INVALID_CURSOR"` | The server rejected the cursor, for example because it was reused with different filters. | Restart pagination without a cursor. |
+| `"BAD_REQUEST"` | Invalid request, including a delete request with more than 100 message Ids. The server counts all supplied Ids, including duplicates. | Check the request. Split larger delete selections into calls of at most 100 Ids. |
+
+See [Inbox](Inbox) for authorization errors and usage examples.
+
 ### Other APIs (seen, messages sync, message sending)
 
 | Error code                 | Error message                  | Explanations                                                                                                                                                                            |
