@@ -249,6 +249,8 @@ mobileMessaging.depersonalizeInstallation(
 * you don't want a newly logged in (signed up) user to be targeted by other user's data (such as phone numbers, first name, custom attributes etc.) and receive personalized messages
 * you want logged out (signed out) user to still receive broadcast notifications (if not, you need to [disable push registration](#enabledisable-push-installation))
 
+To configure app-managed FCM token handling on Android, see [FCM token handling on depersonalization](FCM-token-handling-on-depersonalization).
+
 #### Personalize with force depersonalization
 
 If you want previous personalization to be reset, in other words, depersonalize this particular installation, provide a special argument `forceDepersonalize`:

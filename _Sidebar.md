@@ -8,6 +8,7 @@
   - [User data authorization](User-data-authorization)
   - [User data field validation](User-data-field-validation)
   - [Application code change behavior](Application-code-change-behavior)
+  - [FCM token handling on depersonalization](FCM-token-handling-on-depersonalization)
 * Messages and notifications management
   - [Message seen status](Message-seen-status)
   - [Message storage](Message-storage)
