@@ -17,46 +17,40 @@ As the first step, you will need to have a [Mobile Messaging application profile
     <img src="https://github.com/infobip/mobile-messaging-sdk-android/wiki/images/fcmapiv1/UploadPrivateKeyJson.png" alt="CUP Settings Android"/>
 
 ### iOS
-1. Prepare your App ID, provisioning profiles and APNs certificate ([APNs Certificate Guide](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/APNs-Certificate-guide)).
+
+1. Prepare your App ID, provisioning profiles, and APNs certificate ([APNs Certificate Guide](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/APNs-Certificate-guide)).
 2. Mark the "Available on iOS" checkbox in your application profile.
-3. Click on "UPLOAD" under "APNS Certificates" and locate the .p12 certificate you exported from your Keychain earlier.
+3. Click "UPLOAD" under "APNS Certificates" and select the `.p12` certificate you exported from Keychain.
 
     <img src="https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Images/CUPCertificate.png?raw=true" alt="CUP Settings iOS"/>
 
 ## Run example application
 
-1. Provide your `application code` in `/Example/App.tsx`:
-```js
-  configuration = {
-    applicationCode: 'Your application code',
-    ...
-  };
-```
-The iOS notification extension uses the main app's shared configuration; no separate application code is needed. Configure signing and App Groups for both targets as described below.
+Set `applicationCode` in `Example/constants/MobileMessagingConfig.ts`. The iOS notification extension uses the main app's shared configuration; it does not need a separate application code. Configure signing and App Groups for both targets as described below.
 
 To test deep links after setup, follow the [deep-link guide](How-to-use-%22deeplink%22-to-land-user-to-a-particular-app-page%3F).
 
 ### Android
 
-1. Add `google-services.json` you obtained in previous step to the `Example/android/app` folder as described in <a href="https://firebase.google.com/docs/android/setup#add-config-file" target="_blank">`Firebase documentation`</a>.
-2. Run `npm install` from the Example app folder to install dependencies.
-3. Run `npx react-native run-android` from the Example app folder to run example application.
+1. Add the `google-services.json` file you obtained earlier to `Example/android/app/`. See the [Firebase documentation](https://firebase.google.com/docs/android/setup#add-config-file).
+2. Run `npm install` from `Example/` to install dependencies.
+3. Run `npx react-native run-android` from `Example/` to build and launch the app.
 
 > **Warning**
-> The `google-services.json` file must match the **application ID** configured in `Example/android/app/build.gradle` (the `applicationId` field). If you change the application ID, you need to download a new `google-services.json` from the [Firebase Console](https://console.firebase.google.com/) that matches the updated package name.
+> The `google-services.json` file must match the `applicationId` in `Example/android/app/build.gradle`. If you change the application ID, download a new `google-services.json` from the [Firebase Console](https://console.firebase.google.com/) that matches it.
 
 ### iOS
 
-1. Run `npm install` from the Example app folder to install dependencies.
-2. Install the native iOS dependencies. The Example app supports both CocoaPods and Swift Package Manager, so you can choose which approach to use:
-   - **CocoaPods**: 
-	   - Run `cd Example/ios && bundle install && bundle exec pod install`, then open `Example.xcworkspace`.
-   - **Swift Package Manager**: 
-    - Run the command: `npx react-native spm add --deintegrate` from the Example app folder. 
-      - The missing `Package.swift` manifests for dependencies such as `AsyncStorage` are kept in `Example/patches/` and applied by `npm install`, so `npx react-native spm scaffold` is not needed.
-    -  Open `Example.xcodeproj` and add the `MobileMessagingNotificationExtension` product from https://github.com/infobip/mobile-messaging-sdk-ios to the `MobileMessagingNotificationServiceExtension` target (**File > Add Package Dependencies…**). See the [Example README](https://github.com/infobip/mobile-messaging-react-native-plugin/tree/master/Example#ios-setup) for switching between the two, and [Swift Package Manager integration](Swift-Package-Manager-integration) for more details.
-3. Open Xcode and select your development team for signing the app for both the `Example` and `MobileMessagingNotificationServiceExtension` targets.
-    <center><img src="https://github.com/infobip/mobile-messaging-react-native-plugin/wiki/images/xCodeExampleSigning.png" alt="xCode Signing"/></center>
+1. From `Example/`, run `npm install`. It applies the Swift package manifests in `patches/` for dependencies such as AsyncStorage.
+2. Run `npx react-native spm --yes` from `Example/` 
+3. Open the `ios/Example.xcodeproj` project directly (not the legacy CocoaPods workspace). 
+    - The current Example links the app and notification extension to products from the same native SDK package. 
+    - See [Swift Package Manager integration](Swift-Package-Manager-integration) if migrating an existing app.
+4. Start Metro from `Example/` with `npm start`, then run the **Example** scheme in Xcode. For device builds, select your development team for both `Example` and `MobileMessagingNotificationServiceExtension`.
+
+For the dual SwiftPM/CocoaPods Example in plugin 15.1.0–15.x, see the [15.4.0 Example README](https://github.com/infobip/mobile-messaging-react-native-plugin/blob/15.4.0/Example/README.md).
+
+<center><img src="https://github.com/infobip/mobile-messaging-react-native-plugin/wiki/images/xCodeExampleSigning.png" alt="xCode Signing"/></center>
 
 > **Warning**
 > Before running the example app on iOS, make sure:

@@ -1,5 +1,8 @@
 # Using Prebuilt React Native Core
 
+> ### Notice
+> CocoaPods integration is **DEPRECATED** and not supported from plugin version `16.0.0` onwards. This page (the `RCT_USE_PREBUILT_RNCORE` option of the plugin's `.podspec`) applies only to plugin versions before `16.0.0` integrated with CocoaPods. From `16.0.0`, see [Swift Package Manager integration](Swift-Package-Manager-integration).
+
 ## Overview
 
 By default, this plugin depends only on `React-Core`, which means React Native is built from source during `pod install`. If your project uses prebuilt React Native binaries, you can opt in to the `React-Core-prebuilt` dependency by setting the `RCT_USE_PREBUILT_RNCORE` environment variable.

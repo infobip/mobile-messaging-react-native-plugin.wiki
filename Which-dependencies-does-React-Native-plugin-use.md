@@ -37,15 +37,16 @@ Android dependencies are specified in [`android/build.gradle`](https://github.co
 
 ## iOS Native Dependencies
 
-iOS dependencies are specified in [`infobip-mobile-messaging-react-native-plugin.podspec`](https://github.com/infobip/mobile-messaging-react-native-plugin/blob/master/infobip-mobile-messaging-react-native-plugin.podspec) for CocoaPods, and in [`ios/Package.swift`](https://github.com/infobip/mobile-messaging-react-native-plugin/blob/master/ios/Package.swift) for Swift Package Manager (where the equivalent products are `MobileMessaging`, `InAppChat`, `MobileMessagingInbox`, `MobileMessagingLogging` and the optional `WebRTCUI`):
+iOS dependencies are specified in [`ios/Package.swift`](https://github.com/infobip/mobile-messaging-react-native-plugin/blob/master/ios/Package.swift) for Swift Package Manager, the only supported integration from plugin version `16.0.0`. Plugin versions before `16.0.0` also shipped a CocoaPods `.podspec` (**DEPRECATED**), which used the `MobileMessaging/Core`, `MobileMessaging/InAppChat`, `MobileMessaging/Inbox` and `MobileMessaging/WebRTCUI` subspecs instead of the products below.
 
 | Library                                                                          | License    | Links                                                                                           |
 |----------------------------------------------------------------------------------|------------|-------------------------------------------------------------------------------------------------|
 | [React Native](https://github.com/facebook/react-native)                         | MIT        | [License](https://github.com/facebook/react-native/blob/main/LICENSE)                           |
-| [MobileMessaging/Core](https://github.com/infobip/mobile-messaging-sdk-ios)      | Apache 2.0 | [License](https://github.com/infobip/mobile-messaging-sdk-ios/blob/master/LICENSE)              |
-| [MobileMessaging/InAppChat](https://github.com/infobip/mobile-messaging-sdk-ios) | Apache 2.0 | [License](https://github.com/infobip/mobile-messaging-sdk-ios/blob/master/LICENSE)              |
-| [MobileMessaging/Inbox](https://github.com/infobip/mobile-messaging-sdk-ios)     | Apache 2.0 | [License](https://github.com/infobip/mobile-messaging-sdk-ios/blob/master/LICENSE)              |
-| [MobileMessaging/WebRTCUI](https://github.com/infobip/mobile-messaging-sdk-ios)  | Apache 2.0 | [License](https://github.com/infobip/mobile-messaging-sdk-ios/blob/master/LICENSE) *(optional)* |
+| [MobileMessaging](https://github.com/infobip/mobile-messaging-sdk-ios)           | Apache 2.0 | [License](https://github.com/infobip/mobile-messaging-sdk-ios/blob/master/LICENSE)              |
+| [MobileMessagingLogging](https://github.com/infobip/mobile-messaging-sdk-ios)    | Apache 2.0 | [License](https://github.com/infobip/mobile-messaging-sdk-ios/blob/master/LICENSE)              |
+| [InAppChat](https://github.com/infobip/mobile-messaging-sdk-ios)                 | Apache 2.0 | [License](https://github.com/infobip/mobile-messaging-sdk-ios/blob/master/LICENSE)              |
+| [MobileMessagingInbox](https://github.com/infobip/mobile-messaging-sdk-ios)      | Apache 2.0 | [License](https://github.com/infobip/mobile-messaging-sdk-ios/blob/master/LICENSE)              |
+| [WebRTCUI](https://github.com/infobip/mobile-messaging-sdk-ios)                  | Apache 2.0 | [License](https://github.com/infobip/mobile-messaging-sdk-ios/blob/master/LICENSE) *(optional)* |
 
 **Note**: The MobileMessaging iOS SDK includes vendored dependencies in its repository. For details about iOS SDK dependencies including the vendor folder, see [Which dependencies does iOS SDK use?](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Which-dependencies-does-iOS-SDK-use)
 

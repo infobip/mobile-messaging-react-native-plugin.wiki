@@ -1,3 +1,4 @@
+* [Migration from `15.x` to `16.0.0`](#migration-from-15x-to-1600)
 * [Migration from `15.0.x` to `15.1.0`](#migration-from-150x-to-1510)
 * [Migration from `14.x.x` to `15.0.0`](#migration-from-14xx-to-1500)
 * [Migration from `14.7.x` to `14.8.x`](#migration-from-147x-to-148x)
@@ -24,16 +25,61 @@
 * [Migration from `4.x` to `5.x`](#migration-from-4x-to-5x)
 * [Migration from `3.x` to `4.x`](#migration-from-3x-to-4x)
 
+## Migration from `15.x` to `16.0.0`
+
+Starting from plugin 16.0.0, iOS supports **Swift Package Manager (SPM) only**. This is a breaking change for apps integrated with CocoaPods. The plugin’s `ios/Package.swift` declares the compatible native SDK dependency.
+
+### What changed
+
+- **CocoaPods integration is DEPRECATED** and not supported from this version onwards, because CocoaPods Trunk is read-only from December 2nd, 2026. The plugin no longer ships a `.podspec`. Plugin versions before `16.0.0` keep working with CocoaPods, but receive no updates.
+- **Requirements:** React Native 0.87.0 or higher and NodeJS 22.13.0 or higher.
+- **`MobileMessagingPluginApplicationDelegate` moved to the native SDK:** it is now provided by the Mobile Messaging iOS SDK's `MobileMessaging` module instead of the plugin's `MobileMessagingReactNative` module. Its API is unchanged.
+- **Objective-C `AppDelegate.m` is no longer supported:** SPM integration requires a Swift `AppDelegate.swift`.
+
+### Migration steps
+
+#### 1. Migrate to Swift Package Manager
+
+Follow the [SwiftPM setup for 16.x](Swift-Package-Manager-integration#use-plugin-16x) and choose plugin version `^16.0.0`. If your app still uses CocoaPods, deintegrate it during migration. If it already uses SwiftPM on 15.x, refresh the package integration after updating the plugin.
+
+#### 2. Update the AppDelegate import
+
+In `AppDelegate.swift`, import `MobileMessaging` (and remove `import MobileMessagingReactNative` or the `#if canImport(MobileMessagingReactNative)` conditional import, if you used them):
+
+| Old (15.1.0–15.x with SPM) | New (16.0.0) |
+| --- | --- |
+| `import MobileMessagingReactNative` | `import MobileMessaging` |
+
+The call itself stays the same: `MobileMessagingPluginApplicationDelegate.install()`.
+
+#### 3. Notification Service Extension
+
+If your Notification Service Extension was integrated with CocoaPods, re-link it with SPM as described in the [iOS SDK migration guide](https://github.com/infobip/mobile-messaging-sdk-ios/wiki/Migration-guides#migration-guide-from-15x-to-16x).
+
+### In-App messages
+
+Since this version, you can pause the display of [In-App messages](In-app-messages) and allow it again while the app is running, for example to show them only after the user has logged in. Use `fullFeaturedInAppDisplayEnabled` in the `init` configuration for the initial value, and `setFullFeaturedInAppDisplayEnabled(enabled, onSuccess, onError)` / `getFullFeaturedInAppDisplayEnabled(onResult)` at runtime. While paused, only the most recent In-App message (by send time) is kept, in memory, and it is shown once the display is allowed again. No changes are needed if you don't use it: the display is allowed by default. See [Pausing In-App messages display](In-app-messages#pausing-in-app-messages-display).
+
+Other changes to In-App messages:
+- Android: In-App messages are now also shown in the first session after the app was started, before it went to the background and back once.
+- Android: an In-App message that arrives while the app is in the background is kept in memory only, so it is no longer shown after the app process was killed.
+- Android: a pop-up or fullscreen In-App message closed by tapping outside it no longer blocks In-App messages and Mirror push notifications that are waiting to be shown.
+- iOS: an In-App message is marked as seen only when it is actually shown, no longer as soon as its content has loaded.
+- iOS: a Mirror push notification with an image no longer blocks In-App messages and Mirror push notifications that are waiting to be shown.
+
 ## Migration from `15.0.x` to `15.1.0`
 
 Starting from [version 15.1.0](https://github.com/infobip/mobile-messaging-react-native-plugin/releases/tag/15.1.0), the iOS side of the plugin supports **Swift Package Manager (SPM)** as an alternative to CocoaPods. There are no breaking changes, and React Native 0.87.0 is supported as well.
 
 ### Swift Package Manager support (iOS)
 
+> ### Notice
+> From version `16.0.0`, CocoaPods integration is **DEPRECATED** and not supported. See [Migration from `15.x` to `16.0.0`](#migration-from-15x-to-1600).
+
 This is an additive change, as existing CocoaPods-based apps keep working with no changes required. The plugin will still get CocoaPods updates until the CocoaPods Trunk is scheduled to become permanently read-only on December 2nd, 2026. After that date, the iOS side of the plugin will only be updated via Swift Package Manager.
 
 - **Stay on CocoaPods (no action required):** update the plugin version and run `pod install` from the `ios` folder as before.
-- **Migrate to SPM (recommended):** requires React Native 0.87.0 or higher and NodeJS 22.13.0 or higher. See the full guide: [Swift Package Manager integration](Swift-Package-Manager-integration).
+- **Migrate to SPM (recommended):** requires React Native 0.87.0 or higher and NodeJS 22.13.0 or higher. See the [15.x Swift Package Manager setup](Swift-Package-Manager-integration#stay-on-plugin-15x).
 
 ## Migration from `14.x.x` to `15.0.0`
 Starting from [version 15.0.0](https://github.com/infobip/mobile-messaging-react-native-plugin/releases/tag/15.0.0), support for React Native version 0.86.0 is provided.

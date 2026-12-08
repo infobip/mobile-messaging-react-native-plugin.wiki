@@ -1,20 +1,19 @@
 # Swift Package Manager Integration
 
-Starting from plugin version **15.1.0**, the iOS side of the Mobile Messaging React Native plugin supports **Swift Package Manager (SPM)** as the dependency manager, in addition to the existing CocoaPods integration.
+Swift Package Manager (SPM) support starts with plugin **15.1.0**. Choose the instructions for your plugin version:
 
-> **CocoaPods will still be fully supported until December 2nd, 2026, when CocoaPods Trunk is scheduled to become permanently read-only.** If you are not ready to migrate, you can continue using CocoaPods and will receive all plugin updates as before. Until then, no action is required. After December 2nd, the iOS side of the plugin will only be updated with Swift Package Manager.
+| Plugin version | Dependency manager on iOS | Swift delegate import with SPM |
+|---|---|---|
+| [15.1.0 through 15.x](#stay-on-plugin-15x) | SwiftPM (experimental) or [CocoaPods](#staying-on-cocoapods) | `MobileMessagingReactNative` |
+| [16.x](#use-plugin-16x) | SwiftPM only | `MobileMessaging` |
 
-> **Notice:** SPM support in React Native is **experimental**. It is provided by the `react-native spm` command, introduced in React Native 0.87.
+> SwiftPM support uses the experimental `react-native spm` command, introduced in **React Native 0.87**. A 15.x app can switch to SwiftPM without upgrading the plugin major version. To upgrade the plugin itself, see the [15.x → 16.0.0 migration guide](Migration-guides#migration-from-15x-to-1600).
+
 ---
 
 ## Background
 
-The plugin now ships both a `Package.swift` manifest (for SPM, under `ios/Package.swift`) and a `.podspec` (for CocoaPods, `infobip-mobile-messaging-react-native-plugin.podspec`). Which one is used depends on how your app's iOS project is set up:
-
-| Configuration | Dependency manager used |
-|---|---|
-| `ios/Podfile` present and `pod install` executed | CocoaPods |
-| `npx react-native spm` executed | Swift Package Manager |
+The plugin ships a `Package.swift` manifest under `ios/Package.swift`, which is integrated by running `npx react-native spm`. From version `16.0.0`, the plugin no longer ships a `.podspec`.
 
 - The `react-native spm` command reads the `Package.swift` of every native dependency and injects them, together with the React Native core, into your `.xcodeproj`.
 - The plugin's `Package.swift` fetches the Mobile Messaging native SDK from the [mobile-messaging-sdk-ios](https://github.com/infobip/mobile-messaging-sdk-ios) repository.
@@ -29,7 +28,7 @@ To use SPM you need:
 - **NodeJS 22.13.0 or higher**
 - **Xcode 16 or higher**
 - **iOS deployment target 15.1 or higher**
-- **Swift `AppDelegate`** (Objective-C `AppDelegate.m` is only supported with the CocoaPods integration)
+- **Swift `AppDelegate`**
 
 ---
 
@@ -37,12 +36,27 @@ To use SPM you need:
 
 ### 1. Update the plugin
 
-In your project's `package.json`, make sure you're on React Native **0.87.0** and plugin version **15.1.0 or above**:
+Both paths require React Native **0.87.0 or newer** for SwiftPM. Choose one plugin version in your project's `package.json`:
+
+#### Stay on plugin 15.x
+
+Use plugin **15.1.0 or later in the 15.x line**. You do not need to upgrade to 16.x to migrate the app to SwiftPM:
 
 ```json
 "dependencies": {
     "react-native": "^0.87.0",
-    "infobip-mobile-messaging-react-native-plugin": "^15.1.0" // or above
+    "infobip-mobile-messaging-react-native-plugin": "^15.1.0"
+}
+```
+
+#### Use plugin 16.x
+
+For the SwiftPM-only release:
+
+```json
+"dependencies": {
+    "react-native": "^0.87.0",
+    "infobip-mobile-messaging-react-native-plugin": "^16.0.0"
 }
 ```
 
@@ -66,7 +80,7 @@ module.exports = {
 
 ### 3. (Optional) Enable WebRTC UI
 
-Just like the CocoaPods integration (where `MobileMessaging/WebRTCUI` is only added when `$WebRTCUIEnabled` is set in the `Podfile`), the SPM integration does **not** download or link WebRTCUI by default. To enable it, add the following to your app's `package.json`:
+The SPM integration does **not** download or link WebRTCUI by default (it replaces the deprecated CocoaPods `$WebRTCUIEnabled` setting in the `Podfile`). To enable it, add the following to your app's `package.json`:
 
 ```json
 "infobipMobileMessaging": {
@@ -94,13 +108,13 @@ Generated manifests may need manual fixes. See [A generated `Package.swift` does
 
 ### 5. Remove CocoaPods and add the SPM packages
 
-From the project root, run:
+If migrating an existing CocoaPods project, run from the project root:
 
 ```bash
 npx react-native spm add --deintegrate
 ```
 
-The `--deintegrate` flag runs `pod deintegrate` and removes the React Native integration from your `Podfile` before injecting the Swift packages into your `.xcodeproj`.
+The `--deintegrate` flag runs `pod deintegrate` and removes the React Native integration from your `Podfile` before injecting the Swift packages into your `.xcodeproj`. On an app already using SwiftPM, run `npx react-native spm --yes` instead.
 
 If you get errors from the CocoaPods cache, remove the leftover CocoaPods files and run the command again:
 
@@ -113,14 +127,17 @@ cd ..
 
 ### 6. Update the AppDelegate
 
-Open `ios/YourApp.xcodeproj` in Xcode, go to `AppDelegate.swift` where `MobileMessagingPluginApplicationDelegate` is installed, and change the import from `MobileMessaging` to `MobileMessagingReactNative`.
+Open `ios/YourApp.xcodeproj` in Xcode. Use a Swift `AppDelegate.swift` and call `MobileMessagingPluginApplicationDelegate.install()` once in the existing `application(_:didFinishLaunchingWithOptions:)` implementation, keeping your React Native startup code.
 
-The `AppDelegate.swift` should now look like this:
+- **15.1.0 through 15.x with SwiftPM:** add `import MobileMessagingReactNative`. The plugin provides the delegate.
+- **16.x:** add `import MobileMessaging`. The native SDK provides the delegate.
+
+For example, on **16.x**:
 
 ```swift
 import UIKit
 import React
-import MobileMessagingReactNative
+import MobileMessaging
 
 @main
 class AppDelegate: UIResponder, UIApplicationDelegate {
@@ -134,9 +151,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
 }
 ```
 
-If you also use other `MobileMessaging` APIs in your native code (for example `MobileMessaging.messageHandlingDelegate`), keep the `import MobileMessaging` as well.
-
-If you may need to switch back to CocoaPods later, use conditional imports instead (see [Switching back from SPM to CocoaPods](#switching-back-from-spm-to-cocoapods)).
+The same `import MobileMessaging` gives you the other `MobileMessaging` APIs in your native code (for example `MobileMessaging.messageHandlingDelegate`). Objective-C `AppDelegate.m` is not supported from version `16.0.0`.
 
 ### 7. Build and run
 
@@ -160,13 +175,13 @@ npx react-native spm --yes
 
 ## What changes with SPM
 
-| | CocoaPods | SPM |
+| | CocoaPods (**DEPRECATED**, plugin < 16.0.0) | SPM |
 |---|---|---|
 | Dependency resolution | `pod install` | `npx react-native spm` + Xcode resolves packages at build time |
 | Lockfile | `Podfile.lock` | `Package.resolved` |
 | Project to open | `YourApp.xcworkspace` | `YourApp.xcodeproj` |
 | WebRTC UI opt-in | `$WebRTCUIEnabled = true` in the `Podfile` | `"infobipMobileMessaging": { "webRTCUI": true }` in `package.json` |
-| AppDelegate import | `MobileMessaging` | `MobileMessagingReactNative` |
+| AppDelegate import | `MobileMessaging` | `MobileMessagingReactNative` on 15.1.0–15.x; `MobileMessaging` on 16.x |
 
 ---
 
@@ -178,16 +193,17 @@ To integrate the Notification Service Extension for Rich Notifications and bette
 
 ## Staying on CocoaPods
 
-If you are not ready to migrate, keep the existing `ios/Podfile` in your project and run:
+> ### Notice
+> CocoaPods integration is **DEPRECATED** and not supported from plugin version `16.0.0` onwards. This section applies only to plugin versions before `16.0.0`, which receive no further updates.
+
+If you are not ready to migrate, stay on a plugin version before `16.0.0`, keep the existing `ios/Podfile` in your project and run:
 
 ```bash
 cd ios
 bundle exec pod install
 ```
 
-No changes to the plugin are needed, as the `.podspec` remains published and CocoaPods will continue to be used exactly as before.
-
-The plugin will receive updates, including new features and bug fixes with the CocoaPods integration, until the official CocoaPods Trunk becomes permanently read-only. After that period, the iOS part of the plugin will receive regular updates only via Swift Package Manager.
+Plugin versions before `16.0.0` keep their `.podspec` and keep working with CocoaPods, but the iOS part of the plugin receives updates only via Swift Package Manager.
 
 ### Switching back from SPM to CocoaPods
 
@@ -197,9 +213,9 @@ git checkout ios/Podfile # restore the Podfile, since --deintegrate removed the 
 cd ios && bundle exec pod install
 ```
 
-Then, in `AppDelegate.swift`, change the import from `MobileMessagingReactNative` back to `MobileMessaging`, since the `MobileMessagingReactNative` module is only available with SPM. Open `ios/YourApp.xcworkspace` (not the `.xcodeproj`) again.
+This only works with a plugin version before `16.0.0`. Then, in `AppDelegate.swift`, make sure you import `MobileMessaging` (in plugin 15.1.0–15.x, the `MobileMessagingReactNative` module is only available with SPM). Open `ios/YourApp.xcworkspace` (not the `.xcodeproj`) again.
 
-To be able to switch between SPM and CocoaPods without editing the `AppDelegate`, use conditional imports instead, as the [Example app](https://github.com/infobip/mobile-messaging-react-native-plugin/blob/master/Example/ios/Example/AppDelegate.swift) does:
+To be able to switch between SPM and CocoaPods without editing the `AppDelegate`, use conditional imports instead, as the [Example app](https://github.com/infobip/mobile-messaging-react-native-plugin/blob/15.4.0/Example/ios/Example/AppDelegate.swift) does:
 
 ```swift
 import MobileMessaging
@@ -219,7 +235,7 @@ MobileMessagingPluginApplicationDelegate.install()
 
 Ensure you have a stable internet connection the first time Xcode resolves packages, since it needs to fetch packages from GitHub.
 
-### `No such module 'MobileMessagingReactNative'`
+### `No such module 'MobileMessaging'` or `No such module 'MobileMessagingReactNative'`
 
 This usually means that the SPM packages were not injected into the project, or the `.xcworkspace` was opened instead of the `.xcodeproj`. Run `npx react-native spm --yes` from the project root and open `ios/YourApp.xcodeproj`.
 
@@ -230,6 +246,21 @@ Make sure `automaticPodsInstallation: false` is set in your `react-native.config
 ### WebRTC UI is missing after changing the `webRTCUI` flag
 
 The flag is read when the package manifest is resolved, not at app runtime. After toggling it, re-run `npx react-native spm --yes`. If Xcode still uses the old resolution, use **File > Packages > Reset Package Caches** in Xcode.
+
+### The CLI does not discover the iOS app or the plugin
+
+With React Native 0.87.1 and Community CLI 20.2.0, the Swift Package Manager integration still relies on the CLI's CocoaPods-based discovery:
+
+- The iOS app is only detected when `ios/Podfile` exists (it is not used for `pod install`, but it must be present).
+- A library is only autolinked when it ships a podspec. The Mobile Messaging plugin therefore keeps its `.podspec`, even though its native code is built with Swift Package Manager from `ios/Package.swift`.
+
+If either file is missing, `npx react-native spm add` silently leaves the app or the plugin out of the generated package. The project may still build, but without Mobile Messaging.
+
+Do not delete `ios/Podfile` or the plugin's podspec. To check discovery with your exact CLI version, run:
+
+    npx react-native config
+
+and verify that `project.ios` is not `null` and that `dependencies["infobip-mobile-messaging-react-native-plugin"].platforms.ios` is not `null`.
 
 ### `MissingManifestError` after `npm install`
 

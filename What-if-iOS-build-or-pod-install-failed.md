@@ -1,3 +1,6 @@
+> ### Notice
+> CocoaPods integration is **DEPRECATED** and not supported from plugin version `16.0.0` onwards. This page applies only to plugin versions before `16.0.0` integrated with CocoaPods. From `16.0.0`, see [Swift Package Manager integration](Swift-Package-Manager-integration).
+
 Since React Native v0.62.0 was introduced, iOS build fails with when `use_frameworks!` is enabled in `Podfile` ([react-native issue](https://github.com/facebook/react-native/issues/28478)) or you may see following error after doing `pod install`
 -`target has transitive dependencies that include statically linked binaries: (Flipper-Boost-iOSX and Flipper-RSocket)`
 

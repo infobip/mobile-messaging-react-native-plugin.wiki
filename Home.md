@@ -41,7 +41,7 @@ Mobile Messaging SDK is designed and developed to easily enable push notificatio
 * [How do I get Infobip's unique (push registration) ID](How-do-I-get-Infobip's-unique-(push-registration)-ID)
 * [How to archive my app with command line](How-to-archive-my-app-with-command-line)
 * [How do I handle Google services - related errors on Android during initialization](How-do-I-handle-Google-services---related-errors-on-Android-during-initialization)
-* [What if iOS build or `pod install` failed](What-if-iOS-build-or-pod-install-failed)
+* [[Deprecated] What if iOS build or `pod install` failed](What-if-iOS-build-or-pod-install-failed)
 * [How to start Example app](How-to-start-Example-app)
 * [[Deprecated] Manual plugin integration for iOS (in case your dependencies do not support `use_frameworks!`)](Manual-plugin-integration-for-iOS-(in-case-your-dependencies-do-not-support-`use_frameworks!`))
 * [How to define specific action on notification or in-app primary button tap(open url, deeplink)?](How-to-define-specific-action-on-notification-or-in-app-primary-button-tap(open-url,-deeplink)%3F)

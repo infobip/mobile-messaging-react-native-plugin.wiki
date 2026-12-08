@@ -4,7 +4,7 @@ that notifications will not be delivered after the validity period has passed.
 
 As a workaround, you can send silent push notifications as described in [API documentation](https://www.infobip.com/docs/api/channels/mobile-app-messaging/send-push-notifications).
 After that, in your [didReceiveRemoteNotification](https://developer.apple.com/documentation/uikit/uiapplicationdelegate/application(_:didreceiveremotenotification:fetchcompletionhandler:))
-method - either in `ios/pods/MobileMessaging/Classes/MobileMessagingObjC/Core/Plugins/MobileMessagingPluginApplicationDelegate.m`, or your own AppDelegate - 
+method in your own AppDelegate (or, in plugin versions before `16.0.0` integrated with CocoaPods, in `ios/pods/MobileMessaging/Classes/MobileMessagingObjC/Core/Plugins/MobileMessagingPluginApplicationDelegate.m`; from `16.0.0`, `MobileMessagingPluginApplicationDelegate` is part of the Mobile Messaging iOS SDK package and can't be modified) -
 you should check if the notification is expired and, if so, prevent it from being displayed.
 
 > ### Notice:

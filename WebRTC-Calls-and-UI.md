@@ -37,11 +37,22 @@ See [`Example/android/build.gradle`](https://github.com/infobip/mobile-messaging
 
     <img width="364" alt="backgroundModes" src="images/WebrtcuiIosBgModes.png">
 
-3. Then, you will need to add few lines in your `Podfile`. The first is to declare, within the definition of your Pod Target, a variable called `WebRTCUIEnabled`, needed for downloading the required dependencies when triggering pod install (or pod update):
+3. Then, enable WebRTC UI in your app's `package.json`, and re-run `npx react-native spm --yes` (see [Swift Package Manager integration](Swift-Package-Manager-integration#3-optional-enable-webrtc-ui)):
+    ```json
+    "infobipMobileMessaging": {
+      "webRTCUI": true
+    }
+    ```
+
+> ### Notice
+> CocoaPods integration is **DEPRECATED** and not supported from plugin version `16.0.0` onwards. The following `Podfile` setup applies only to plugin versions before `16.0.0` integrated with CocoaPods.
+
+For CocoaPods (plugin versions before `16.0.0`), you will need to add few lines in your `Podfile`. The first is to declare, within the definition of your Pod Target, a variable called `WebRTCUIEnabled`, needed for downloading the required dependencies when triggering pod install (or pod update):
     ```javascript
     $WebRTCUIEnabled = true
     ```
-    
+- The example can be found [here](https://github.com/infobip/mobile-messaging-react-native-plugin/blob/15.4.0/Example/ios/Podfile#L19).
+
 The second change, as important, is to set a preprocessor macro/flag for all your pod targets, as seen below:
 ```javascript
 if (target.name&.eql?('infobip-mobile-messaging-react-native-plugin'))
