@@ -468,7 +468,13 @@ In-app chat supports two UI designs. The active design is selected in the LiveCh
 
 ## New design
 
-The new design provides a modern appearance shared by the native In-app chat components and the LiveChat widget. Enable it using the **Use new widget design** option under **Appearance** on the [Live Chat widget setup page](https://portal.infobip.com/apps/livechat/widgets). Configure the primary colors for its light and dark appearances in the same place.
+The new design is available starting with React Native plugin version **16.1.0**. This version requirement also applies to Expo apps.
+
+The new design provides a modern appearance shared by the native In-app chat components and the LiveChat widget.
+
+To keep using the legacy design, leave your app code and widget settings as they are.
+
+To switch to the new design, update the plugin to a supported version and enable **Use new widget design** under **Appearance** on the [Live Chat widget setup page](https://portal.infobip.com/apps/livechat/widgets). Configure the primary colors for its light and dark appearances in the same place.
 
 ### Set the UI mode
 
